@@ -61,7 +61,7 @@ dialog input{width:100%}
 <body>
 <header>
   <h1 id="crumb">Studio Cerita</h1>
-  <nav style="display:flex;gap:6px;margin-left:14px"><button class="sm" onclick="location.hash='';home()">Proyek</button><button class="sm" onclick="location.hash='ide';ideaPage()">Ide cerita</button></nav>
+  <nav style="display:flex;gap:6px;margin-left:14px"><button class="sm" onclick="location.hash='';home()">Proyek</button><button class="sm" onclick="location.hash='ide';ideaPage()">Ide cerita</button><button class="sm" onclick="location.hash='suara';voicePage()">Suara</button></nav>
   <span class="sp"></span>
   <span id="who" class="mut" style="font-size:13px"></span>
   <button id="btnSet" class="sm">Pengaturan</button>
@@ -311,7 +311,59 @@ $('#btnSaveSet').onclick = () => {
   setLS('repo', cfg.repo); setLS('branch', cfg.branch); setLS('token', cfg.token); dlgSet.close(); showWho(); route();
 };
 function showWho() { $('#who').textContent = (cfg.repo || 'repo belum diatur') + (cfg.token ? ' · bisa edit' : ' · hanya baca'); }
-function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug === 'ide' ? ideaPage() : slug ? openProj(slug, tab) : home(); }
+function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug === 'ide' ? ideaPage() : slug === 'suara' ? voicePage() : slug ? openProj(slug, tab) : home(); }
+
+/* ---------- Suara narator ---------- */
+async function voicePage() {
+  state.slug = null; $('#crumb').textContent = 'Studio Cerita · Suara narator';
+  const app = $('#app'); app.innerHTML = '<p class="mut">Memuat…</p>';
+  let conf = {}, kand = null;
+  try { conf = JSON.parse((await readText('config.json')).text); } catch { }
+  try { kand = JSON.parse((await readText('voice/kandidat.json')).text); } catch { }
+  const su = conf.suara || {}; state.kand = kand;
+  const snippet = `!wget -q -O suara_colab.py https://raw.githubusercontent.com/${cfg.repo || 'afriyoe/studio-cerita'}/${cfg.branch}/tools/suara_colab.py\n%run suara_colab.py`;
+  app.innerHTML = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0 0 6px;font-size:18px">Suara narator (dipakai di semua video)</h2>
+    ${su.ref ? `<p style="margin:4px 0">Sekarang: <b>${esc(su.label || su.ref)}</b></p><audio controls src="${mediaURL(su.ref)}?t=${Date.now()}" style="width:100%;max-width:520px"></audio>
+      <p class="mut" style="font-size:12px">Kalimat referensi: "${esc(su.ref_text || '')}"</p>` : '<p style="color:var(--warn)">Belum ada suara narator. Buat kandidat di Colab atau unggah rekaman sendiri, lalu pilih salah satu.</p>'}
+    <p class="mut" style="font-size:13px">Rekaman ini dipakai sebagai referensi OmniVoice (voice cloning) untuk <b>setiap</b> kalimat di <b>setiap</b> video, jadi warna suara dan gaya berceritanya tetap sama. Tokoh utama ${esc((conf.tokoh_utama || {}).nama || 'Orna')} di pengaturan adalah cowok; kalau suaranya cewek, cerita tetap jalan, hanya suaranya tidak sesuai tokoh.</p></div>
+    <div class="card" style="margin-bottom:16px"><b>1. Buat kandidat suara cewek (Colab, GPU T4)</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">Membuat 10 suara: remaja/anak/muda dengan nada tinggi, semuanya membaca kalimat cerita yang sama. Tempel di satu sel Colab:</p>
+      <pre style="background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:12.5px">${esc(snippet)}</pre>
+      <button class="sm" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);toast('Disalin')">Salin</button>
+      <a class="sm" style="margin-left:8px;color:var(--blue)" href="https://colab.research.google.com/#create=true" target="_blank">Buka Colab baru</a></div>
+    <div class="card" style="margin-bottom:16px"><b>2. Pilih kandidat</b>
+      ${kand ? `<div class="grid" style="margin-top:10px">${kand.kandidat.map(c => `<div class="card" style="padding:10px"><b>${esc(c.id)}</b><div class="mut" style="font-size:12px">${esc(c.instruct)}</div>
+        <audio controls preload="none" src="${mediaURL(c.file)}" style="width:100%;margin:6px 0"></audio>
+        ${su.label === c.id ? '<span class="badge b-klip_siap">dipakai</span>' : `<button class="sm pri" onclick="pickVoice(${kand.kandidat.indexOf(c)})">Pakai suara ini</button>`}</div>`).join('')}</div>` : '<p class="mut" style="font-size:13px">Belum ada kandidat. Jalankan langkah 1 dulu.</p>'}</div>
+    <div class="card"><b>Atau unggah rekaman sendiri (.wav, 5–10 detik)</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">Baca dengan gaya bercerita, tanpa musik/derau. Tulis juga kalimat yang diucapkan.</p>
+      <input type="file" id="vFile" accept=".wav,audio/wav"> <input id="vText" style="width:100%;margin-top:8px" placeholder="Kalimat yang diucapkan di rekaman">
+      <button class="sm pri" style="margin-top:8px" onclick="uploadVoice()">Unggah & pakai</button></div>`;
+}
+async function setNarrator(b64, ref_text, label) {
+  let sha = null; try { sha = (await gh(`/repos/${cfg.repo}/contents/voice/narator.wav?ref=${cfg.branch}`)).sha; } catch { }
+  await gh(`/repos/${cfg.repo}/contents/voice/narator.wav`, { method: 'PUT', body: JSON.stringify({ message: `Suara narator: ${label}`, content: b64, branch: cfg.branch, ...(sha ? { sha } : {}) }) });
+  await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), ref: 'voice/narator.wav', ref_text, label }; return d; }, `Pakai suara narator ${label}`);
+}
+async function pickVoice(i) {
+  if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
+  const c = state.kand.kandidat[i], ref_text = state.kand.ref_text;
+  try {
+    const j = await gh(`/repos/${cfg.repo}/contents/${c.file}?ref=${cfg.branch}`);
+    const b64 = j.content ? j.content.replace(/\n/g, '') : await fetch(j.download_url).then(r => r.blob()).then(b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(b); }));
+    await setNarrator(b64, ref_text, c.id); toast('Suara narator diganti: ' + c.id); voicePage();
+  } catch (e) { toast('Gagal: ' + e.message, 6000); }
+}
+async function uploadVoice() {
+  const f = $('#vFile').files[0], t = $('#vText').value.trim();
+  if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
+  if (!f || !t) { toast('Pilih file .wav dan isi kalimatnya.'); return; }
+  if (f.size > 8e6) { toast('File terlalu besar, cukup 5–10 detik.'); return; }
+  try {
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+    await setNarrator(b64, t, 'rekaman sendiri'); toast('Rekaman dipakai sebagai suara narator.'); voicePage();
+  } catch (e) { toast('Gagal: ' + e.message, 6000); }
+}
 
 /* ---------- Ide cerita (pekerja ChatGPT) ---------- */
 async function updateJSON(path, fn, msg) {

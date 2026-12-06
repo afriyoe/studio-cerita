@@ -56,14 +56,26 @@ P = f"projects/{SLUG}"
 proj = json.loads(get_bytes(f"{P}/project.json"))
 voice = proj.get("voice", {})
 os.makedirs("ref", exist_ok=True)
-refs = {}
-for mood in {sc["mood"] for sc in proj["scenes"]}:
-    b = get_bytes(f"{P}/audio/ref_{mood}.wav")
+refs, ref_text, any_ref = {}, None, None
+# 1) suara narator global (dipilih di dashboard → Suara): dipakai untuk SEMUA kalimat agar konsisten
+conf = json.loads(get_bytes("config.json") or b"{}")
+su = conf.get("suara", {})
+if su.get("ref"):
+    b = get_bytes(su["ref"])
     if b:
-        open(f"ref/{mood}.wav", "wb").write(b)
-        refs[mood] = os.path.abspath(f"ref/{mood}.wav")
-any_ref = next(iter(refs.values()), None)
-print("Rekaman referensi:", refs or "tidak ada, pakai suara rancangan:", voice.get("instruct"))
+        open("ref/narator.wav", "wb").write(b)
+        any_ref = os.path.abspath("ref/narator.wav")
+        ref_text = su.get("ref_text") or None
+        print("Suara narator:", su.get("label") or su["ref"])
+# 2) kalau belum ada, rekaman per mood di proyek (ref_<mood>.wav)
+if any_ref is None:
+    for mood in {sc["mood"] for sc in proj["scenes"]}:
+        b = get_bytes(f"{P}/audio/ref_{mood}.wav")
+        if b:
+            open(f"ref/{mood}.wav", "wb").write(b)
+            refs[mood] = os.path.abspath(f"ref/{mood}.wav")
+    any_ref = next(iter(refs.values()), None)
+    print("Rekaman referensi:", refs or "tidak ada, pakai suara rancangan:", voice.get("instruct"))
 
 
 def clean(t):
@@ -80,10 +92,13 @@ def clean(t):
 
 with open("vo.jsonl", "w") as f:
     for sc in proj["scenes"]:
-        row = {"id": sc["id"], "text": sc["text"], "language_id": proj.get("language", "id"), "speed": sc.get("speed", 1)}
+        # kecepatan dibatasi supaya gaya bercerita tetap sama dari awal sampai akhir
+        row = {"id": sc["id"], "text": sc["text"], "language_id": proj.get("language", "id"), "speed": min(1.08, max(0.9, sc.get("speed", 1)))}
         ref = refs.get(sc["mood"]) or any_ref
         if ref:
             row["ref_audio"] = ref
+            if ref_text and not refs:
+                row["ref_text"] = ref_text
         else:
             row["instruct"] = voice.get("instruct", "male, young adult, low pitch")
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
