@@ -6,7 +6,7 @@
  },
  "tiktok": {
   "akun": [],
-  "otomatis_harian": false,
+  "otomatis_harian": true,
   "jumlah_dicek": 15
  }
 }
