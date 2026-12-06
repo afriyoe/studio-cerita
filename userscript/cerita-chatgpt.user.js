@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.1.0
+// @version      1.1.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -188,9 +188,12 @@
   }
 
   /* ---- ChatGPT ---- */
-  const q = sels => { for (const s of sels) { const e = document.querySelector(s); if (e) return e; } return null; };
+  const visible = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const q = sels => { for (const s of sels) { const e = [...document.querySelectorAll(s)].find(visible); if (e) return e; } return null; };
   const composer = () => q(['#prompt-textarea', 'div[contenteditable="true"][role="textbox"]', 'textarea#mobile-composer-prompt', 'form textarea', 'textarea[placeholder]']);
-  const sendBtn = () => q(['[data-testid="send-button"]', 'button[aria-label="Kirim pesan"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send message"]', 'button[aria-label*="Kirim"]']);
+  // tombol kirim: cari yang terlihat dan paling dekat dengan kolom pesan (ChatGPT kadang punya beberapa kolom tersembunyi)
+  const isSend = x => visible(x) && (x.getAttribute('data-testid') === 'send-button' || x.id === 'composer-submit-button' || /^(kirim|send)/i.test(x.getAttribute('aria-label') || ''));
+  const sendBtn = () => { let r = composer(); for (let i = 0; i < 8 && r; i++) { r = r.parentElement; const b = r && [...r.querySelectorAll('button')].find(isSend); if (b) return b; } return [...document.querySelectorAll('button')].find(isSend) || null; };
   const stopBtn = () => q(['[data-testid="stop-button"]', 'button[aria-label*="Stop"]', 'button[aria-label*="Hentikan"]']);
   const answers = () => [...document.querySelectorAll('[data-message-author-role="assistant"]')];
 
@@ -217,8 +220,17 @@
     }
     const before = answers().length;
     await sleep(800);
-    const btn = await waitFor(() => { const b = sendBtn(); return b && !b.disabled ? b : null; }, 60000, 'tombol kirim');
-    btn.click();
+    const btn = await waitFor(() => { const b = sendBtn(); return b && !b.disabled ? b : null; }, 20000, 'tombol kirim').catch(() => null);
+    if (btn) btn.click();
+    // cadangan: kalau belum terkirim, tekan Enter lalu kirim formnya
+    await sleep(2000);
+    const sent = () => answers().length > before || stopBtn() || !(box.innerText || box.value || '').trim();
+    if (!sent()) {
+      log('Tombol kirim tidak bereaksi, mencoba Enter…');
+      box.focus(); box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+      await sleep(2000);
+      if (!sent()) { const f = box.closest('form'); if (f && f.requestSubmit) f.requestSubmit(); }
+    }
     await waitFor(() => answers().length > before || stopBtn(), 60000, 'balasan dimulai');
     // selesai = tombol stop hilang dan teks tidak berubah selama 5 detik
     let last = '', stable = 0; const t0 = Date.now();

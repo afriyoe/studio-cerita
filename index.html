@@ -406,6 +406,7 @@ async function ideaPage() {
   let jobs = { jobs: [] }, worker = null, batches = [], conf = {}, ttStat = null;
   try { jobs = JSON.parse((await readText('jobs/chatgpt.json')).text); } catch { }
   try { conf = JSON.parse((await readText('config.json')).text); } catch { }
+  if (state.confOverride) { conf = state.confOverride; state.confOverride = null; } // tampilkan hasil simpan terakhir langsung
   try { ttStat = JSON.parse((await readText('refs/tiktok_status.json')).text); } catch { }
   state.conf = conf;
   const tok = conf.tokoh_utama || { nama: 'Orna', visual_en: '' }, akun = (conf.tiktok && conf.tiktok.akun) || [];
@@ -466,7 +467,7 @@ function srcUI() {
 }
 const normAkun = s => { s = (s || '').trim(); const m = s.match(/tiktok\.com\/@([\w.\-]+)/); return (m ? m[1] : s.replace(/^@/, '').split(/[/?]/)[0]).trim(); };
 async function editConf(fn, msg) {
-  try { await updateJSON('config.json', d => { d = d || {}; d.tokoh_utama = d.tokoh_utama || { nama: 'Orna', visual_en: '' }; d.tiktok = d.tiktok || { akun: [], otomatis_harian: false, jumlah_dicek: 15 }; fn(d); return d; }, msg); toast('Tersimpan.'); ideaPage(); }
+  try { state.confOverride = await updateJSON('config.json', d => { d = d || {}; d.tokoh_utama = d.tokoh_utama || { nama: 'Orna', visual_en: '' }; d.tiktok = d.tiktok || { akun: [], otomatis_harian: false, jumlah_dicek: 15 }; fn(d); return d; }, msg); toast(msg + ' ✓', 4000); ideaPage(); }
   catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
 }
 function addAkun() { const a = normAkun($('#ttNew').value); if (!/^[\w.\-]{2,}$/.test(a)) { toast('Isi username atau link profil TikTok.'); return; } editConf(d => { if (!d.tiktok.akun.includes(a)) d.tiktok.akun.push(a); }, `Tambah akun TikTok @${a}`); }
