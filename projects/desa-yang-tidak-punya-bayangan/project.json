@@ -1,0 +1,566 @@
+{
+ "slug": "desa-yang-tidak-punya-bayangan",
+ "title": "DESA YANG TIDAK PUNYA BAYANGAN",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": ""
+  },
+  {
+   "id": "nara",
+   "name": "Nara",
+   "desc": "Roblox-style blocky little girl avatar with a classic blocky body, square head, long black twin braids, curious dark eyes, simple flat cartoon face, oversized cream sweater, brown shorts, dark boots, and carrying a small wooden lantern.",
+   "ref": ""
+  },
+  {
+   "id": "kakek-sora",
+   "name": "Kakek Sora",
+   "desc": "Roblox-style blocky elderly male avatar with a classic blocky body, square head, long white beard, thick grey eyebrows, simple flat cartoon face with gentle but mysterious eyes, dark brown traditional robe, wooden sandals, and holding a carved wooden walking stick.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-20261206152527.json",
+  "idea_index": 2,
+  "judul": "DESA YANG TIDAK PUNYA BAYANGAN"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Aku pernah masuk ke desa yang penduduknya punya wajah, tapi tidak punya bayangan!",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna, a teenage blocky boy avatar with messy dark brown hair and one strand sticking up, oversized black hoodie with a small white four-point star on the chest, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace, stands terrified in the middle of an eerie mountain village. Behind him, dozens of blocky villagers with friendly faces have absolutely no shadows. Dramatic wide shot, thick mountain fog, bright midday sunlight, vivid colors contrasting with unsettling atmosphere, smooth plastic materials, soft global illumination, cinematic depth of field.",
+     "motion_prompt": "Orna slowly turns around, looking at the villagers in disbelief. The villagers remain perfectly still while the camera slowly pushes toward Orna's frightened face.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Vertical 9:16 low-angle cinematic shot of Orna standing under an intensely bright midday sun in an empty village square. His chunky white sneakers and the villagers' feet are clearly visible, but the ground is completely shadowless. Traditional wooden houses and foggy mountain peaks surround the square. Roblox-style 3D game render, smooth plastic materials, vivid saturated colors, mysterious glowing atmosphere.",
+     "motion_prompt": "Camera tilts from the bright sun down toward Orna's feet, revealing the completely shadowless ground. Orna cautiously steps backward.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 0.96,
+   "pause": 0.5,
+   "text": "Awalnya aku mengira ini cuma desa pegunungan biasa, sampai kusadari matahari tepat di atas kepala, tetapi tak satu pun orang memiliki bayangan.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic wide establishing shot. Orna walks along a narrow stone pathway entering a remote mountain village filled with traditional wooden houses, misty pine-covered mountains, and drifting white fog. Warm sunlight illuminates colorful rooftops. Orna wears his consistent black hoodie, grey cargo pants, white sneakers, messy dark brown hair, and silver chain. Beautiful yet mysterious fantasy atmosphere.",
+     "motion_prompt": "Orna walks slowly along the stone pathway while the camera follows behind him with a gentle cinematic tracking movement. Mountain fog drifts across the houses.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Vertical 9:16 top-down cinematic Roblox-style render. Orna stands in the middle of the village square looking down at the bright stone pavement. Several villagers stand nearby, all without shadows despite the strong sunlight directly overhead. Long wooden house roofs frame the composition. Highly detailed blocky environment, soft plastic materials, eerie atmospheric lighting.",
+     "motion_prompt": "Camera slowly descends from an overhead view toward Orna and the villagers. Orna moves his feet and looks around, searching for even the smallest shadow.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Anehnya, mereka semua tersenyum ramah kepadaku, bahkan seorang anak bernama Nara memberiku tempat menginap di rumah kayunya.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Vertical 9:16 medium cinematic shot. Orna stands awkwardly in front of a group of smiling blocky villagers wearing traditional colorful mountain clothing. Every villager has a friendly simple flat face and absolutely no shadow. Orna looks confused but tries to smile. Traditional wooden houses and misty mountain village in the background, bright warm daylight, Roblox-style 3D render.",
+     "motion_prompt": "The villagers simultaneously wave at Orna with exaggerated friendly gestures. Orna gives a hesitant wave back as the camera gently moves sideways.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Vertical 9:16 medium two-shot. Nara, a Roblox-style blocky little girl with long black twin braids, curious dark eyes, oversized cream sweater, brown shorts, and dark boots, stands beside Orna outside a cozy traditional wooden house. Nara smiles warmly and gestures toward the open doorway. Orna looks relieved. Soft golden afternoon sunlight, cinematic depth of field.",
+     "motion_prompt": "Nara gently takes Orna's hand and leads him toward the wooden house. Orna follows with a grateful smile while the camera tracks beside them.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.4,
+   "text": "Tapi saat malam tiba, semua penduduk mengunci pintu dan berbisik dari balik jendela, menyuruhku menemukan bayanganku sebelum matahari terbit.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Vertical 9:16 cinematic wide shot of a mountain village at night. Orna stands alone in the middle of a narrow wooden-house street. Every house has its doors shut and windows glowing faintly with warm orange light. Thick blue fog covers the ground, a large pale moon hangs above the mountains, and the atmosphere feels deeply unsettling. Roblox-style 3D game render.",
+     "motion_prompt": "The camera slowly tracks toward Orna as wooden doors slam shut one after another in the background. Orna turns sharply toward each sound.",
+     "model": "omni",
+     "seconds": 3,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Vertical 9:16 extreme close-up cinematic shot. Orna's bright eyes are visible through a narrow gap in a wooden window. Behind the window, several mysterious blocky villagers whisper to each other in the darkness, their smiling faces barely illuminated by candlelight. Blue moonlight and orange interior lighting create dramatic contrast.",
+     "motion_prompt": "Orna slowly leans closer to listen. The villagers whisper urgently and one points toward Orna before the wooden shutters suddenly close.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.5,
+   "text": "Aku mendatangi Kakek Sora, tetua desa berjanggut putih, tetapi dia hanya menatap kakiku dan berkata, 'Kau sudah terlalu lama meninggalkannya, Orna.'",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Vertical 9:16 cinematic medium shot inside an old traditional wooden house. Orna faces Kakek Sora, an elderly Roblox-style blocky man with a long white beard, thick grey eyebrows, dark brown traditional robe, wooden sandals, and a carved wooden walking stick. The elderly man sits beside an old wooden table illuminated by a flickering oil lamp. Mysterious warm lighting and deep shadows.",
+     "motion_prompt": "Orna leans forward and gestures while questioning Kakek Sora. The elderly man slowly raises his head and stares directly at Orna.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Vertical 9:16 dramatic close-up of Kakek Sora's wrinkled blocky face, long white beard, grey eyebrows, and deeply emotional eyes. His carved wooden walking stick is visible in the foreground. Orna's black hoodie appears blurred in the background. Warm flickering candlelight illuminates half of the elderly man's face.",
+     "motion_prompt": "Kakek Sora slowly moves his lips as he speaks mysteriously. His eyes shift downward toward Orna's feet while the camera gradually pushes closer.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Aku langsung merinding, karena aku bahkan belum pernah menyebutkan namaku kepadanya.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Vertical 9:16 extreme close-up of Orna's face. His messy dark brown hair with one strand sticking up frames his wide bright eyes. His expression changes from confusion to sudden fear. Kakek Sora is faintly visible behind him in a dim wooden room. Cinematic warm and cold lighting contrast, Roblox-style 3D plastic avatar render.",
+     "motion_prompt": "Orna's eyes widen and his head slowly pulls backward in shock. The camera rapidly pushes toward his eyes before settling into a tense close-up.",
+     "model": "omni",
+     "seconds": 3,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Vertical 9:16 over-the-shoulder shot from behind Orna. Kakek Sora sits silently in the wooden house, staring at Orna with a mysterious expression. An oil lamp flickers between them, casting unsettling light across the wooden walls. The room feels strangely familiar and abandoned.",
+     "motion_prompt": "Orna slowly turns his head toward Kakek Sora. The elderly man remains motionless as the camera subtly pulls backward.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.5,
+   "text": "Malam itu, Nara datang membawa lentera kecil dan mengajakku diam-diam melewati rumah-rumah kayu menuju sebuah sumur batu tua di pinggir desa.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Vertical 9:16 cinematic medium shot at night. Nara, a little blocky girl with long black twin braids, oversized cream sweater, brown shorts, and dark boots, stands outside Orna's wooden bedroom door holding a small glowing wooden lantern. Orna opens the door wearing his consistent black hoodie and grey cargo pants. Warm lantern light contrasts with the cold blue fog outside.",
+     "motion_prompt": "Nara raises her lantern and gestures for Orna to follow. Orna looks left and right before quietly stepping outside.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Vertical 9:16 wide cinematic rear tracking composition. Orna follows Nara along a narrow stone trail between old wooden houses toward a distant abandoned stone well. Nara's tiny wooden lantern glows golden in the thick blue mountain fog. Dark silhouettes of mountain trees surround the pathway. Atmospheric Roblox-style fantasy horror render.",
+     "motion_prompt": "Nara walks ahead while her lantern swings gently. Orna follows cautiously. Camera tracks behind both characters as fog flows across the path.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Dia menunjuk ke dalam sumur dan berbisik, 'Bayanganmu masih menunggumu di sini, Kak Orna.'",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Vertical 9:16 cinematic wide shot of an ancient circular stone well standing alone in an empty village clearing. Nara stands beside it holding her glowing wooden lantern while Orna approaches cautiously. The well is covered with moss and cracks. Thick fog curls around the stones, with moonlight illuminating the mysterious opening. Roblox-style 3D game render.",
+     "motion_prompt": "Nara slowly raises her lantern toward the well. Orna approaches and stops at the stone edge. Camera makes a slow semicircular movement around the characters.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Vertical 9:16 over-the-shoulder close medium shot from behind Nara. Her twin braids and cream sweater are visible as she points into the dark well. Orna stands beside her, leaning forward with a confused expression. Golden lantern light illuminates their blocky faces while the well interior remains pitch black.",
+     "motion_prompt": "Nara points downward and turns her head toward Orna as if whispering a secret. Orna slowly leans over the well while the camera pushes toward the darkness.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Saat kutundukkan kepala, aku melihat sosok diriku sendiri berdiri jauh di dasar sumur, mengenakan hoodie hitam yang sama, lalu perlahan melambaikan tangan.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Vertical 9:16 top-down cinematic shot looking directly into an ancient stone well. Orna leans over the circular stone rim, his messy dark brown hair and black hoodie visible from above. Far below, a mysterious identical blocky version of Orna stands upright in the darkness, wearing the same black hoodie and grey cargo pants. Faint supernatural blue light surrounds the mysterious figure.",
+     "motion_prompt": "Camera slowly descends toward the well opening, revealing the identical Orna standing far below. The figure gradually raises one blocky hand.",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Vertical 9:16 dramatic close-up from inside the well looking upward. The identical shadow version of Orna stands on the dark stone floor and slowly waves at the real Orna above. The circular well opening frames Orna's surprised face against a pale moonlit sky. Eerie blue glowing particles float in the air, cinematic depth of field.",
+     "motion_prompt": "The shadow version of Orna slowly waves with a gentle smile. Real Orna freezes above, then reaches one trembling hand toward the figure.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.4,
+   "text": "[surprise-oh] Aku menarik sosok itu dengan kedua tangan, dan seketika seluruh desa bergetar saat cahaya putih menyelimuti langit.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Vertical 9:16 dramatic low-angle action shot at the ancient stone well. Orna grips the stone rim with both hands while pulling a glowing dark silhouette of himself upward from the well. Intense blue-white magical energy spirals around their arms. His black hoodie and grey cargo pants remain consistent. Cinematic supernatural lighting, high-detail Roblox-style 3D render.",
+     "motion_prompt": "Orna pulls forcefully as the shadow version rises rapidly from the well. Blue-white energy bursts outward and the camera shakes slightly during the supernatural emergence.",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Vertical 9:16 epic wide shot of the entire mountain village during a supernatural transformation. A brilliant white light erupts from the ancient well behind Orna. Traditional wooden houses illuminate, thick fog is blown away, and the entire village square glows with magical energy. Orna stands in the foreground shielding his eyes.",
+     "motion_prompt": "A circular wave of white light expands from the well across the village. Fog rushes outward, windows illuminate, and the camera rapidly pulls back to reveal the entire transformation.",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.5,
+   "text": "Ketika membuka mata, setiap penduduk akhirnya memiliki bayangan, sementara wajah mereka berubah menjadi sosok-sosok yang terasa sangat kukenal.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Vertical 9:16 cinematic medium-wide shot of Orna standing in the village square after the magical explosion. Several previously shadowless blocky villagers stand around him, each now casting a clearly visible shadow on the stone pavement under the returning sunlight. Orna looks around in disbelief. Beautiful golden light and lingering supernatural particles.",
+     "motion_prompt": "Orna slowly turns in a full circle while the villagers look down at their newly restored shadows. Camera gently circles around the group.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Vertical 9:16 cinematic close-up of Orna looking at a group of villagers whose faces suddenly seem familiar. In the background, Nara and Kakek Sora stand together with warm emotional expressions. Their long shadows stretch across the village square. Orna's eyes begin to fill with tears.",
+     "motion_prompt": "Orna slowly recognizes the faces around him. His expression shifts from confusion to sadness while the camera gently pushes toward his eyes.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.7,
+   "text": "Kakek Sora tersenyum sambil berkata bahwa aku bukan pengunjung tersesat, melainkan anak kecil yang berhasil kabur dari desa ini bertahun-tahun lalu.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Vertical 9:16 emotional medium shot. Kakek Sora stands in front of Orna in the sunlit village square, holding his carved wooden walking stick. His long white beard and dark brown traditional robe move slightly in the mountain breeze. Orna stands frozen in front of him, wearing his black hoodie and silver chain. Golden morning sunlight illuminates their faces.",
+     "motion_prompt": "Kakek Sora slowly steps closer to Orna and raises one hand toward his shoulder. Orna looks up at him with growing emotion.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Vertical 9:16 intimate close-up of Kakek Sora's gentle elderly face as he smiles sadly at Orna. His white beard and grey eyebrows are sharply detailed. Orna's black hoodie shoulder appears in the foreground. Warm sunlight and soft cinematic depth of field create a nostalgic atmosphere.",
+     "motion_prompt": "Kakek Sora gently smiles and speaks while his eyes become emotional. Camera slowly pushes closer to his face before shifting focus toward Orna.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.7,
+   "text": "Perlahan aku mengenali wajah mereka, Nara adalah adik kecilku, Kakek Sora adalah kakek yang dulu mengasuhku, dan penduduk lainnya adalah orang-orang yang pernah kusayangi.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Vertical 9:16 cinematic emotional reveal. Orna stands in the center of the village square staring at Nara, who now looks familiar as his younger sister. Nara has long black twin braids, curious dark eyes, oversized cream sweater, brown shorts, and dark boots. She smiles gently at him. Kakek Sora stands behind her. Warm sunlight and floating golden particles.",
+     "motion_prompt": "Orna slowly steps toward Nara, recognizing her. Nara tilts her head with a familiar childhood expression. Camera moves gently between their faces.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Vertical 9:16 cinematic wide emotional shot. Orna stands surrounded by villagers who now appear as familiar people from his childhood. Nara stands close beside him, while Kakek Sora smiles gently behind them. The villagers wear simple traditional clothing in muted warm colors. Their shadows stretch across the bright village square, with misty mountains in the distance.",
+     "motion_prompt": "The villagers slowly gather around Orna, smiling warmly. Orna looks from face to face as memories return. Camera slowly cranes upward to reveal the entire group.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.8,
+   "text": "Ternyata mereka hanyalah bayangan kenangan yang sengaja menungguku, karena setelah aku pergi, aku perlahan melupakan rumah dan masa kecilku sendiri.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Vertical 9:16 cinematic nostalgic fantasy shot. Orna kneels in front of Nara in the village square and gently holds her small hands. Nara smiles with affectionate eyes. Kakek Sora and other villagers watch them from behind. Soft golden sunlight, delicate glowing particles, misty wooden village houses, emotional Roblox-style 3D render.",
+     "motion_prompt": "Orna slowly lowers himself to Nara's eye level and holds her hands. Nara gently smiles while the camera makes a slow intimate push-in.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Vertical 9:16 atmospheric wide shot of the village from behind Orna. He stands in the middle of the clearing, surrounded by the familiar villagers, Nara, and Kakek Sora. The scene feels like a childhood memory, with golden sunlight, floating glowing dust, wooden houses, and soft mountain mist. Long shadows stretch toward the camera.",
+     "motion_prompt": "The villagers slowly fade into a gentle glowing haze while Orna remains still. Camera slowly pulls backward, making the village appear distant and dreamlike.",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "sedih",
+   "speed": 0.85,
+   "pause": 1.5,
+   "text": "[sigh] Saat matahari terbit, Nara menggenggam tanganku dan berkata, 'Sekarang Kakak sudah ingat jalan pulang.' Tapi ketika aku menoleh sekali lagi, desa itu sudah menghilang, dan hanya bayanganku yang berdiri di sampingku.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Vertical 9:16 intimate emotional close-up. Nara stands in front of Orna under the first golden rays of sunrise. Her long black twin braids frame her gentle face. She holds Orna's hand with both of hers. Orna looks down at her with tears in his eyes. Soft golden bloom lighting, dreamy mountain village background, cinematic Roblox-style 3D render.",
+     "motion_prompt": "Nara gently squeezes Orna's hand and smiles. Orna slowly nods as his eyes fill with tears. Camera pushes closer to their joined hands.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Vertical 9:16 final cinematic wide shot. Orna stands alone in an empty mountain clearing at sunrise, wearing his consistent black hoodie with white four-point star, light grey cargo pants, chunky white sneakers, messy dark brown hair, and silver chain. The village has completely disappeared, leaving only misty mountains and an empty stone pathway. A single long human shadow stands beside Orna on the sunlit ground, even though nobody is physically there. Beautiful golden sunrise, eerie emotional fantasy atmosphere, dramatic cinematic depth of field.",
+     "motion_prompt": "Orna slowly turns his head toward the mysterious shadow beside him. The shadow remains motionless for a moment, then subtly raises one hand as if saying goodbye. Camera slowly pulls away and rises above the empty clearing while the morning fog swallows the scene.",
+     "model": "omni",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
