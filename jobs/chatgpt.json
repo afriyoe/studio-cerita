@@ -1,1 +1,11 @@
-{"jobs":[]}
+{
+ "jobs": [
+  {
+   "id": "ide-20261206135049",
+   "type": "ide",
+   "tema": "plot twist horror",
+   "status": "menunggu",
+   "created": "2026-12-06T13:50:49.618Z"
+  }
+ ]
+}
