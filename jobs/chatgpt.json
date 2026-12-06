@@ -39,9 +39,12 @@
    "type": "ide",
    "tema": "horror plottwist",
    "sumber": "tanpa referensi",
-   "status": "dikerjakan",
+   "status": "gagal",
    "created": "2026-12-06T14:14:50.075Z",
-   "started": "2026-12-06T14:14:56.404Z"
+   "started": "2026-12-06T14:14:56.404Z",
+   "result": "",
+   "note": "Waktu habis menunggu balasan selesai",
+   "finished": "2026-12-06T14:21:04.943Z"
   }
  ]
 }
