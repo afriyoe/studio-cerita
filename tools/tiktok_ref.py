@@ -117,7 +117,7 @@ def main():
     for f in os.listdir(rdir):
         if f.startswith("video."):
             os.remove(os.path.join(rdir, f))
-    analisis.add_job(rid, tema)
+    analisis.add_job(rid, tema, meta)
     used["ids"].append(pick["id"])
     json.dump(used, open(USED, "w"), indent=1)
     status(True, f"Referensi dari @{user}: video {pick['id']} ({meta['views'] or '?'} tayangan, {a['duration'] if a else '?'} dtk). Tugas 5 ide dibuat.",

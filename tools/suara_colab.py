@@ -60,7 +60,7 @@ with open("kandidat.jsonl", "w") as f:
         for t in range(1, TAKES + 1):
             rid = f"{name}-{t}"
             rows.append((rid, ins))
-            f.write(json.dumps({"id": rid, "text": REF_TEXT, "language_id": "id", "instruct": ins, "speed": 0.95}) + "\n")
+            f.write(json.dumps({"id": rid, "text": REF_TEXT, "language_id": "id", "instruct": ins, "speed": 1.12}) + "\n")
 subprocess.run(["omnivoice-infer-batch", "--model", "k2-fsa/OmniVoice", "--test_list", "kandidat.jsonl", "--res_dir", "kandidat"], check=True)
 
 daftar = []

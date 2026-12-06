@@ -76,12 +76,18 @@ def analyse(ref_dir):
     return a
 
 
-def add_job(ref_id, tema):
+def add_job(ref_id, tema, meta=None):
     path = "jobs/chatgpt.json"
     d = json.load(open(path)) if os.path.exists(path) else {"jobs": []}
     jid = "ide-" + ref_id
+    meta = meta or {}
+    if meta.get("sumber") == "tiktok":
+        sumber, url = f"TikTok @{meta.get('akun', '')}", meta.get("url", "")
+    else:
+        sumber, url = "video unggahan" + (f": {meta['nama']}" if meta.get("nama") else ""), ""
     if not any(j["id"] == jid for j in d["jobs"]):
-        d["jobs"].append({"id": jid, "type": "ide", "ref": ref_id, "tema": tema, "status": "menunggu",
+        d["jobs"].append({"id": jid, "type": "ide", "ref": ref_id, "tema": tema, "sumber": sumber, "url": url,
+                          "status": "menunggu",
                           "created": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     os.makedirs("jobs", exist_ok=True)
     json.dump(d, open(path, "w"), ensure_ascii=False, indent=1)
@@ -100,7 +106,7 @@ def main():
             continue
         meta_p = os.path.join(ref_dir, "meta.json")
         meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {}
-        add_job(rid, meta.get("tema", ""))
+        add_job(rid, meta.get("tema", ""), meta)
         print(f"{rid}: {a['duration']} dtk, {a['cuts']} potongan, median {a['median_shot']} dtk, transkrip {len(a['transcript'])} huruf")
 
 

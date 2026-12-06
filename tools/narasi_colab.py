@@ -93,7 +93,10 @@ def clean(t):
 with open("vo.jsonl", "w") as f:
     for sc in proj["scenes"]:
         # kecepatan dibatasi supaya gaya bercerita tetap sama dari awal sampai akhir
-        row = {"id": sc["id"], "text": sc["text"], "language_id": proj.get("language", "id"), "speed": min(1.08, max(0.9, sc.get("speed", 1)))}
+        # kecepatan = kecepatan dasar (config suara.kecepatan, default 1.12) x variasi kecil per kalimat
+        base = float(su.get("kecepatan") or 1.12)
+        row = {"id": sc["id"], "text": sc["text"], "language_id": proj.get("language", "id"),
+               "speed": round(min(base * 1.06, max(base * 0.95, base * sc.get("speed", 1))), 3)}
         ref = refs.get(sc["mood"]) or any_ref
         if ref:
             row["ref_audio"] = ref

@@ -110,7 +110,7 @@ function toast(t, ms = 2600) { const e = $('#toast'); e.textContent = t; e.style
 const b64e = s => btoa(unescape(encodeURIComponent(s)));
 const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
 async function gh(path, opt = {}) {
-  const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Accept: 'application/vnd.github+json', ...(cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}), ...(opt.headers || {}) } });
+  const r = await fetch('https://api.github.com' + path, { cache: 'no-store', ...opt, headers: { Accept: 'application/vnd.github+json', ...(cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}), ...(opt.headers || {}) } });
   if (!r.ok && r.status !== 204) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
   return r.status === 204 ? null : r.json();
 }
@@ -326,6 +326,10 @@ async function voicePage() {
     ${su.ref ? `<p style="margin:4px 0">Sekarang: <b>${esc(su.label || su.ref)}</b></p><audio controls src="${mediaURL(su.ref)}?t=${Date.now()}" style="width:100%;max-width:520px"></audio>
       <p class="mut" style="font-size:12px">Kalimat referensi: "${esc(su.ref_text || '')}"</p>` : '<p style="color:var(--warn)">Belum ada suara narator. Buat kandidat di Colab atau unggah rekaman sendiri, lalu pilih salah satu.</p>'}
     <p class="mut" style="font-size:13px">Rekaman ini dipakai sebagai referensi OmniVoice (voice cloning) untuk <b>setiap</b> kalimat di <b>setiap</b> video, jadi warna suara dan gaya berceritanya tetap sama. Tokoh utama ${esc((conf.tokoh_utama || {}).nama || 'Orna')} di pengaturan adalah cowok; kalau suaranya cewek, cerita tetap jalan, hanya suaranya tidak sesuai tokoh.</p></div>
+    <div class="card" style="margin-bottom:16px"><b>Kecepatan bicara</b>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><input type="range" id="vSpeed" min="1" max="1.25" step="0.01" value="${su.kecepatan || 1.12}" oninput="$('#vSpeedV').textContent=Number(this.value).toFixed(2)+'×'" style="flex:1;max-width:360px">
+        <b id="vSpeedV">${Number(su.kecepatan || 1.12).toFixed(2)}×</b><button class="sm" onclick="saveSpeed()">Simpan</button></div>
+      <p class="mut" style="font-size:12px;margin:6px 0 0">1,00× = normal · 1,12× = sedikit lebih cepat (disarankan, tidak membosankan) · di atas 1,20× mulai terdengar terburu-buru. Berlaku untuk narasi yang dibuat berikutnya.</p></div>
     <div class="card" style="margin-bottom:16px"><b>1. Buat kandidat suara cewek (Colab, GPU T4)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">Membuat 10 suara: remaja/anak/muda dengan nada tinggi, semuanya membaca kalimat cerita yang sama. Tempel di satu sel Colab:</p>
       <pre style="background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:12.5px">${esc(snippet)}</pre>
@@ -339,6 +343,11 @@ async function voicePage() {
       <p class="mut" style="font-size:13px;margin:6px 0">Baca dengan gaya bercerita, tanpa musik/derau. Tulis juga kalimat yang diucapkan.</p>
       <input type="file" id="vFile" accept=".wav,audio/wav"> <input id="vText" style="width:100%;margin-top:8px" placeholder="Kalimat yang diucapkan di rekaman">
       <button class="sm pri" style="margin-top:8px" onclick="uploadVoice()">Unggah & pakai</button></div>`;
+}
+async function saveSpeed() {
+  const v = Number($('#vSpeed').value);
+  try { await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), kecepatan: v }; return d; }, `Kecepatan suara ${v}`); toast('Kecepatan disimpan: ' + v.toFixed(2) + '×'); }
+  catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
 }
 async function setNarrator(b64, ref_text, label) {
   let sha = null; try { sha = (await gh(`/repos/${cfg.repo}/contents/voice/narator.wav?ref=${cfg.branch}`)).sha; } catch { }
@@ -377,6 +386,20 @@ async function updateJSON(path, fn, msg) {
   throw new Error('Bentrok terus saat menulis ' + path);
 }
 const JOB_ST = { menunggu: 'b-menunggu', dikerjakan: 'b-dikerjakan', selesai: 'b-klip_siap', gagal: 'b-gagal' };
+/* waktu dalam WIB, mis. "6 Des 20:41" */
+function wib(iso, jamSaja) {
+  if (!iso) return '-'; const d = new Date(iso); if (isNaN(d)) return esc(iso);
+  const o = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false };
+  return jamSaja ? d.toLocaleTimeString('id-ID', o) : d.toLocaleString('id-ID', { ...o, day: 'numeric', month: 'short' }) + ' WIB';
+}
+/* sumber tugas: tanpa referensi / video unggahan / TikTok @akun / ide terpilih */
+function jobSource(j) {
+  if (j.type === 'naskah') return 'ide: <b>' + esc(j.judul || ('#' + ((j.idea_index || 0) + 1))) + '</b>' + (j.sumber ? '<div class="mut" style="font-size:12px">' + esc(j.sumber) + '</div>' : '');
+  if (j.sumber) return j.url ? `<a style="color:var(--blue)" target="_blank" href="${esc(j.url)}">${esc(j.sumber)}</a>` : esc(j.sumber);
+  if (j.ref && /^tt-/.test(j.ref)) { const m = j.ref.match(/^tt-(.+)-(\d+)$/); return m ? `<a style="color:var(--blue)" target="_blank" href="https://www.tiktok.com/@${esc(m[1])}/video/${m[2]}">TikTok @${esc(m[1])}</a>` : 'TikTok'; }
+  if (j.ref) return 'video unggahan';
+  return 'tanpa referensi' + (j.tema ? '<div class="mut" style="font-size:12px">tema: ' + esc(j.tema) + '</div>' : '');
+}
 async function ideaPage() {
   state.slug = null; $('#crumb').textContent = 'Studio Cerita · Ide cerita';
   const app = $('#app'); app.innerHTML = '<p class="mut">Memuat…</p>';
@@ -392,6 +415,7 @@ async function ideaPage() {
     const files = list.filter(f => f.name.endsWith('.json')).map(f => f.name).sort().reverse().slice(0, 8);
     batches = (await Promise.all(files.map(async f => { try { return { file: f, ...JSON.parse((await readText('ideas/' + f)).text) }; } catch { return null; } }))).filter(Boolean);
   } catch { }
+  state.batches = batches;
   const age = worker ? (Date.now() - Date.parse(worker.last_seen)) / 60000 : null;
   const naskahJob = (f, i) => jobs.jobs.find(j => j.type === 'naskah' && j.idea_file === f && j.idea_index === i);
   let h = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0 0 6px;font-size:18px">Minta 5 ide cerita baru</h2>
@@ -419,11 +443,11 @@ async function ideaPage() {
         <textarea id="tokVis" rows="3" placeholder="e.g. blocky avatar girl, long pink hair with bangs, oversized black hoodie with ORNA logo, white sneakers">${esc(tok.visual_en || '')}</textarea>
         <button class="sm" style="margin-top:8px" onclick="saveTokoh()">Simpan</button></div></div>
     <div class="card" style="margin-bottom:16px"><b>Pekerja ChatGPT:</b> ${worker ? `<span class="badge ${age < 20 ? 'b-klip_siap' : 'b-gagal'}">${age < 20 ? 'aktif' : 'tidak aktif'}</span> <span class="mut">terakhir ${Math.round(age)} menit lalu · ${esc(worker.message)} ${worker.current ? '· ' + esc(worker.current) : ''}</span>` : '<span class="mut">belum pernah melapor</span>'}
-    <table style="margin-top:10px"><tr><th>Tugas</th><th>Jenis</th><th>Status</th><th>Hasil / catatan</th></tr>
-    ${jobs.jobs.slice(-10).reverse().map(j => `<tr><td>${esc(j.id)}</td><td>${j.type === 'naskah' ? 'naskah + storyboard' : '5 ide' + (j.ref ? ' (referensi)' : '')}</td><td><span class="badge ${JOB_ST[j.status] || ''}">${esc(j.status)}</span></td>
+    <table style="margin-top:10px"><tr><th>Waktu</th><th>Jenis</th><th>Sumber</th><th>Status</th><th>Hasil / catatan</th></tr>
+    ${jobs.jobs.slice(-15).reverse().map(j => `<tr><td style="white-space:nowrap">${wib(j.created)}${j.finished ? `<div class="mut" style="font-size:12px">selesai ${wib(j.finished, true)}</div>` : ''}</td><td>${j.type === 'naskah' ? 'naskah + storyboard' : '5 ide'}</td><td>${jobSource(j)}</td><td><span class="badge ${JOB_ST[j.status] || ''}">${esc(j.status)}</span></td>
       <td class="mut">${j.result && j.result.startsWith('projects/') ? `<a style="color:var(--blue)" href="#${j.result.split('/')[1]}/naskah" onclick="setTimeout(route,0)">buka proyek</a>` : esc(j.result || j.note || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="mut">Belum ada tugas.</td></tr>'}</table></div>`;
   for (const b of batches) {
-    h += `<h3 style="margin:22px 0 4px;font-size:16px">${esc(b.tema || 'Tanpa tema')} ${b.ref ? `<span class="badge b-gambar_siap">referensi: ${esc(b.sumber || 'video')}</span>` : ''} <span class="mut" style="font-weight:400;font-size:13px">${esc((b.created || '').slice(0, 16).replace('T', ' '))}</span></h3><div class="grid">`;
+    h += `<h3 style="margin:22px 0 4px;font-size:16px">${esc(b.tema || 'Tanpa tema')} ${b.ref ? `<span class="badge b-gambar_siap">referensi: ${esc(b.sumber || 'video')}</span>` : ''} <span class="mut" style="font-weight:400;font-size:13px">${wib(b.created)}</span></h3><div class="grid">`;
     b.ideas.forEach((it, i) => {
       const nj = naskahJob(b.file, i);
       h += `<div class="card"><b style="font-size:15px">${i + 1}. ${esc(it.judul)}</b>
@@ -470,15 +494,16 @@ async function requestIdeas() {
       await gh(`/repos/${cfg.repo}/contents/refs/${id}/video.${ext}`, { method: 'PUT', body: JSON.stringify({ message: `Video referensi ${id}`, content: b64, branch: cfg.branch }) });
       msg.textContent = 'Terunggah. Action sedang menganalisis (±3–6 menit), lalu tugas 5 ide masuk antrean otomatis.';
     } else {
-      await updateJSON('jobs/chatgpt.json', d => { d = d || { jobs: [] }; d.jobs.push({ id: 'ide-' + id, type: 'ide', tema, status: 'menunggu', created: new Date().toISOString() }); return d; }, `Minta 5 ide: ${tema || 'bebas'}`);
+      await updateJSON('jobs/chatgpt.json', d => { d = d || { jobs: [] }; d.jobs.push({ id: 'ide-' + id, type: 'ide', tema, sumber: 'tanpa referensi', status: 'menunggu', created: new Date().toISOString() }); return d; }, `Minta 5 ide: ${tema || 'bebas'}`);
       msg.textContent = 'Masuk antrean. Pekerja ChatGPT akan mengambilnya dalam ±1 menit.';
     }
     setTimeout(ideaPage, 2500);
   } catch (e) { if (e.message !== 'no token') { msg.textContent = ''; toast('Gagal: ' + e.message, 6000); } }
 }
 async function pickIdea(file, i) {
+  const b = (state.batches || []).find(x => x.file === file), it = b && b.ideas[i];
   try {
-    await updateJSON('jobs/chatgpt.json', d => { d = d || { jobs: [] }; d.jobs.push({ id: 'naskah-' + Date.now(), type: 'naskah', idea_file: file, idea_index: i, status: 'menunggu', created: new Date().toISOString() }); return d; }, `Buat naskah dari ${file} #${i + 1}`);
+    await updateJSON('jobs/chatgpt.json', d => { d = d || { jobs: [] }; d.jobs.push({ id: 'naskah-' + Date.now(), type: 'naskah', idea_file: file, idea_index: i, judul: it ? it.judul : '', sumber: b && b.sumber ? 'referensi ' + b.sumber : (b && b.ref ? 'dari video referensi' : 'tanpa referensi'), status: 'menunggu', created: new Date().toISOString() }); return d; }, `Buat naskah dari ${file} #${i + 1}`);
     toast('Masuk antrean. Naskah + storyboard dibuat ChatGPT (±3–5 menit).', 5000); ideaPage();
   } catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
 }
