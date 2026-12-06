@@ -1,0 +1,37 @@
+name: Rakit video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Slug proyek (folder di projects/)"
+        required: true
+        default: "anak-tanpa-cahaya"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rakit-${{ github.event.inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  rakit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang ffmpeg dan font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
+
+      - name: Rakit
+        run: python3 tools/rakit.py "projects/${{ github.event.inputs.project }}"
+
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add "projects/${{ github.event.inputs.project }}/output" "projects/${{ github.event.inputs.project }}/project.json"
+          git commit -m "Rakit video ${{ github.event.inputs.project }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
