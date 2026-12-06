@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.1.1
+// @version      1.2.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -194,8 +194,13 @@
   // tombol kirim: cari yang terlihat dan paling dekat dengan kolom pesan (ChatGPT kadang punya beberapa kolom tersembunyi)
   const isSend = x => visible(x) && (x.getAttribute('data-testid') === 'send-button' || x.id === 'composer-submit-button' || /^(kirim|send)/i.test(x.getAttribute('aria-label') || ''));
   const sendBtn = () => { let r = composer(); for (let i = 0; i < 8 && r; i++) { r = r.parentElement; const b = r && [...r.querySelectorAll('button')].find(isSend); if (b) return b; } return [...document.querySelectorAll('button')].find(isSend) || null; };
-  const stopBtn = () => q(['[data-testid="stop-button"]', 'button[aria-label*="Stop"]', 'button[aria-label*="Hentikan"]']);
-  const answers = () => [...document.querySelectorAll('[data-message-author-role="assistant"]')];
+  // tombol stop: hanya yang memang tombol "hentikan membuat jawaban" (bukan tombol lain yang kebetulan berlabel Stop/Hentikan)
+  const stopBtn = () => [...document.querySelectorAll('[data-testid="stop-button"], button[aria-label]')].find(b => visible(b) &&
+    (b.getAttribute('data-testid') === 'stop-button' || /^(stop (streaming|generating)|hentikan (streaming|membuat|menghasilkan|pembuatan))/i.test(b.getAttribute('aria-label') || ''))) || null;
+  const answers = () => {
+    for (const sel of ['[data-message-author-role="assistant"]', 'article[data-turn="assistant"]', '.markdown']) { const a = [...document.querySelectorAll(sel)]; if (a.length) return a; }
+    return [];
+  };
 
   async function waitFor(fn, ms, what) {
     const t0 = Date.now();
@@ -209,7 +214,13 @@
     input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true }));
     await sleep(4000 + 2500 * files.length); // tunggu unggahan selesai
   }
-  async function ask(text) {
+  /* ---- progres tugas disimpan di tab (sessionStorage), supaya tetap lanjut walau halaman dimuat ulang ---- */
+  const PKEY = 'sc_job';
+  const prog = { get: () => { try { return JSON.parse(sessionStorage.getItem(PKEY) || 'null'); } catch (e) { return null; } },
+    set: v => sessionStorage.setItem(PKEY, JSON.stringify(v)), clear: () => sessionStorage.removeItem(PKEY) };
+  const freshChat = () => location.pathname === '/' && !document.querySelector('[data-message-author-role]');
+
+  async function typeAndSend(text) {
     const box = await waitFor(composer, 30000, 'kolom pesan');
     box.focus();
     if (box.tagName === 'TEXTAREA') {
@@ -222,7 +233,6 @@
     await sleep(800);
     const btn = await waitFor(() => { const b = sendBtn(); return b && !b.disabled ? b : null; }, 20000, 'tombol kirim').catch(() => null);
     if (btn) btn.click();
-    // cadangan: kalau belum terkirim, tekan Enter lalu kirim formnya
     await sleep(2000);
     const sent = () => answers().length > before || stopBtn() || !(box.innerText || box.value || '').trim();
     if (!sent()) {
@@ -231,24 +241,44 @@
       await sleep(2000);
       if (!sent()) { const f = box.closest('form'); if (f && f.requestSubmit) f.requestSubmit(); }
     }
-    await waitFor(() => answers().length > before || stopBtn(), 60000, 'balasan dimulai');
-    // selesai = tombol stop hilang dan teks tidak berubah selama 5 detik
+    return before;
+  }
+  // tunggu balasan ke-(before+1) selesai: tombol stop hilang & teks berhenti berubah 5 detik
+  async function waitAnswer(before) {
+    await waitFor(() => answers().length > before || stopBtn(), 90000, 'balasan dimulai');
+    // selesai bila teks berhenti berubah 5 detik & tidak ada tombol stop, ATAU teks diam 20 detik (apa pun tombolnya)
     let last = '', stable = 0; const t0 = Date.now();
     while (Date.now() - t0 < ANSWER_TIMEOUT_MS) {
       await sleep(1000);
       const a = answers().at(-1); const t = a ? a.innerText : '';
-      if (!stopBtn() && t && t === last) { if (++stable >= 5) return t; } else stable = 0;
+      if (answers().length > before && t && t === last) stable++; else stable = 0;
+      if ((stable >= 5 && !stopBtn()) || stable >= 20) return t;
       last = t;
     }
-    throw new Error('Waktu habis menunggu balasan selesai');
+    const a = answers().at(-1);
+    throw new Error(`Waktu habis menunggu balasan (jawaban terbaca: ${answers().length}, sebelum: ${before}, tombol stop: ${stopBtn() ? (stopBtn().getAttribute('aria-label') || 'ya') : 'tidak'}, panjang teks: ${a ? a.innerText.length : 0})`);
   }
-  async function askJSON(text, check) {
-    let reply = await ask(text);
-    for (let i = 0; i < 2; i++) {
-      try { const j = extractJSON(reply); check(j); return j; }
-      catch (e) { log('Balasan belum valid (' + e.message + '), minta ulang…'); reply = await ask('Balasanmu belum sesuai format (' + e.message + '). Kirim ulang HANYA blok ```json yang valid sesuai format yang diminta.'); }
+  /* satu langkah tanya-jawab yang bisa dilanjutkan: kirim sekali, simpan hasilnya di progres */
+  async function step(p, key, text, check, beforeSend) {
+    if (p.done[key]) return p.done[key];
+    let reply;
+    if (p.sent[key] !== undefined) { log('Melanjutkan: menunggu balasan "' + key + '"…'); reply = await waitAnswer(p.sent[key]); }
+    else {
+      if (beforeSend) await beforeSend();
+      p.sent[key] = answers().length; prog.set(p);
+      await typeAndSend(text); log('Terkirim: ' + key + ', menunggu balasan…');
+      reply = await waitAnswer(p.sent[key]);
     }
-    const j = extractJSON(reply); check(j); return j;
+    for (let i = 0; ; i++) {
+      try { const j = extractJSON(reply); check(j); p.done[key] = j; prog.set(p); return j; }
+      catch (e) {
+        if (i >= 2) throw e;
+        log('Balasan belum valid (' + e.message + '), minta ulang…');
+        const b = answers().length; p.sent[key] = b; prog.set(p);
+        await typeAndSend('Balasanmu belum sesuai format (' + e.message + '). Kirim ulang HANYA blok ```json yang valid sesuai format yang diminta.');
+        reply = await waitAnswer(b);
+      }
+    }
   }
 
   /* ---- tugas ---- */
@@ -256,32 +286,36 @@
     try { const c = (await readJSON('config.json')).data; return (c && c.tokoh_utama && c.tokoh_utama.nama) ? c.tokoh_utama : { nama: 'Orna' }; }
     catch (e) { return { nama: 'Orna' }; }
   }
-  async function doIde(job) {
-    let ref = null, meta = null;
+  async function doIde(p) {
+    const job = p.job; let ref = null, meta = null;
     const tokoh = await tokohUtama();
     if (job.ref) {
       meta = (await readJSON(`refs/${job.ref}/meta.json`)).data;
-      const a = (await readJSON(`refs/${job.ref}/analisis.json`)).data;
-      if (!a) throw new Error('Analisis referensi belum ada');
-      ref = a;
-      const files = [];
-      for (const s of a.sheets || []) { const b = await rawBlob(`refs/${job.ref}/${s}`); files.push(new File([b], s, { type: 'image/jpeg' })); }
-      if (files.length) { log('Melampirkan ' + files.length + ' lembar frame referensi…'); await attach(files); }
+      ref = (await readJSON(`refs/${job.ref}/analisis.json`)).data;
+      if (!ref) throw new Error('Analisis referensi belum ada');
     }
-    const res = await askJSON(promptIde(job, ref, tokoh, meta), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); });
+    const res = await step(p, 'ide', promptIde(job, ref, tokoh, meta), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); },
+      async () => {
+        if (!ref) return;
+        const files = [];
+        for (const s of ref.sheets || []) { const b = await rawBlob(`refs/${job.ref}/${s}`); files.push(new File([b], s, { type: 'image/jpeg' })); }
+        if (files.length) { log('Melampirkan ' + files.length + ' lembar frame referensi…'); await attach(files); }
+      });
     const out = { id: job.id, tema: job.tema || '', ref: job.ref || '', sumber: meta && meta.sumber === 'tiktok' ? '@' + meta.akun : (job.ref ? 'video unggahan' : ''), created: new Date().toISOString(), ideas: res.ideas.slice(0, 5) };
-    await writeJSON(`ideas/${job.id}.json`, out, null, `Ide cerita ${job.id}`);
+    const ex = await readJSON(`ideas/${job.id}.json`);
+    await writeJSON(`ideas/${job.id}.json`, out, ex.sha, `Ide cerita ${job.id}`);
     return `ideas/${job.id}.json`;
   }
-  async function doNaskah(job) {
+  async function doNaskah(p) {
+    const job = p.job;
     const batch = (await readJSON(`ideas/${job.idea_file}`)).data;
     const idea = batch && batch.ideas[job.idea_index];
     if (!idea) throw new Error('Ide yang dipilih tidak ditemukan');
     log('Menulis naskah: ' + idea.judul);
     const tokoh = await tokohUtama();
-    const naskah = await askJSON(promptNaskah(idea, tokoh), j => { if (!Array.isArray(j.scenes) || j.scenes.length < 6) throw new Error('kalimat terlalu sedikit'); });
+    const naskah = await step(p, 'naskah', promptNaskah(idea, tokoh), j => { if (!Array.isArray(j.scenes) || j.scenes.length < 6) throw new Error('kalimat terlalu sedikit'); });
     log(naskah.scenes.length + ' kalimat. Membuat storyboard…');
-    const sb = await askJSON(promptStoryboard(STYLE_DEFAULT, tokoh), j => { if (!Array.isArray(j.storyboard) || !j.storyboard.length) throw new Error('storyboard kosong'); });
+    const sb = await step(p, 'storyboard', promptStoryboard(STYLE_DEFAULT, tokoh), j => { if (!Array.isArray(j.storyboard) || !j.storyboard.length) throw new Error('storyboard kosong'); });
     const idx = await readJSON('projects/index.json');
     const proj = buildProject(naskah, sb, idx.data ? idx.data.projects : [], { idea_file: job.idea_file, idea_index: job.idea_index, judul: idea.judul }, tokoh);
     await writeJSON(`projects/${proj.slug}/project.json`, proj, null, `Proyek baru dari ChatGPT: ${proj.title}`);
@@ -293,8 +327,33 @@
     try { await update('worker/chatgpt.json', () => ({ last_seen: new Date().toISOString(), message: msg, current: current || '' }), 'Detak pekerja ChatGPT'); } catch (e) { log('Detak gagal: ' + e.message); }
   }
 
+  async function finish(p, status, result, note) {
+    await update('jobs/chatgpt.json', d => { const j = d && d.jobs.find(x => x.id === p.job.id); if (!j) return undefined; Object.assign(j, { status, result, note, finished: new Date().toISOString() }); return d; }, `Tugas ${p.job.id} ${status}`);
+    prog.clear();
+  }
+
+  async function runJob(p) {
+    log('Tugas ' + p.job.id + ' (' + p.job.type + ')');
+    await heartbeat('mengerjakan', p.job.id);
+    try {
+      const result = p.job.type === 'naskah' ? await doNaskah(p) : await doIde(p);
+      log('Selesai: ' + result); await finish(p, 'selesai', result, '');
+    } catch (e) {
+      log('GAGAL: ' + e.message); await finish(p, 'gagal', '', e.message);
+    }
+    await sleep(15000);
+    location.href = HOME; // tugas berikutnya selalu di obrolan baru
+  }
+
   async function loop() {
     if (!cfg.repo || !cfg.token) { log('Klik "atur" untuk mengisi repo dan token.'); return; }
+    // 1) ada tugas yang sedang berjalan di tab ini (halaman sempat dimuat ulang / pindah ke obrolan baru)? lanjutkan
+    const cur = prog.get();
+    if (cur && cur.job) {
+      if (!cur.started && !freshChat()) { location.href = HOME; return; }
+      cur.started = true; prog.set(cur);
+      return runJob(cur);
+    }
     log('Aktif. Memantau tugas di ' + cfg.repo);
     let lastBeat = 0;
     for (;;) {
@@ -303,7 +362,7 @@
         let job = null;
         await update('jobs/chatgpt.json', d => {
           d = d || { jobs: [] };
-          // tugas "dikerjakan" > 20 menit = macet (tab dimuat ulang / ChatGPT error) -> kembalikan ke antrean, maks 2x
+          // tugas "dikerjakan" > 20 menit = macet -> kembalikan ke antrean, maks 2x
           for (const j of d.jobs) if (j.status === 'dikerjakan' && Date.now() - Date.parse(j.started || 0) > 20 * 60000) {
             j.tries = (j.tries || 0) + 1; j.status = j.tries > 2 ? 'gagal' : 'menunggu'; j.note = 'macet, diulang otomatis';
           }
@@ -312,14 +371,11 @@
           job.status = 'dikerjakan'; job.started = new Date().toISOString(); return d;
         }, 'Pekerja ChatGPT mengambil tugas');
         if (job) {
-          log('Tugas ' + job.id + ' (' + job.type + ')');
-          await heartbeat('mengerjakan', job.id); lastBeat = Date.now();
-          let result = '', status = 'selesai', note = '';
-          try { result = job.type === 'naskah' ? await doNaskah(job) : await doIde(job); log('Selesai: ' + result); }
-          catch (e) { status = 'gagal'; note = e.message; log('GAGAL: ' + e.message); }
-          await update('jobs/chatgpt.json', d => { const j = d.jobs.find(x => x.id === job.id); if (j) Object.assign(j, { status, result, note, finished: new Date().toISOString() }); return d; }, `Tugas ${job.id} ${status}`);
-          await sleep(20000);
-          location.href = HOME; return; // obrolan baru untuk tugas berikutnya
+          const p = { job, sent: {}, done: {}, started: false };
+          prog.set(p);
+          if (!freshChat()) { log('Membuka obrolan baru untuk ' + job.id + '…'); location.href = HOME; return; }
+          p.started = true; prog.set(p);
+          return runJob(p);
         }
       } catch (e) { log('Galat: ' + e.message); }
       await sleep(POLL_MS);
