@@ -5,7 +5,9 @@
   "catatan": "Orna adalah tokoh utama dan narator (\"aku\") di setiap cerita baru. Isi visual_en dengan deskripsi avatar Orna dalam bahasa Inggris agar tampilannya konsisten."
  },
  "tiktok": {
-  "akun": [],
+  "akun": [
+   "tikanblok"
+  ],
   "otomatis_harian": true,
   "jumlah_dicek": 15
  }
