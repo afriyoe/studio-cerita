@@ -1,13 +1,17 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.0.1
+// @version      1.0.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
 // @match        https://chatgpt.com/*
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_xmlhttpRequest
+// @connect      api.github.com
+// @connect      raw.githubusercontent.com
+// @connect      objects.githubusercontent.com
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -105,6 +109,12 @@
   if (new URLSearchParams(location.search).has('cerita')) sessionStorage.setItem('orna_tab', 'cerita');
   if (sessionStorage.getItem('orna_tab') !== 'cerita') return;
 
+  // ChatGPT memblokir fetch langsung ke GitHub (CSP) -> semua permintaan lewat GM_xmlhttpRequest Tampermonkey
+  const fetch = (url, opt = {}) => new Promise((res, rej) => GM_xmlhttpRequest({
+    method: opt.method || 'GET', url, headers: opt.headers || {}, data: opt.body, responseType: 'blob', timeout: 120000,
+    onload: r => res({ ok: r.status >= 200 && r.status < 300, status: r.status,
+      blob: async () => r.response, text: async () => await r.response.text(), json: async () => JSON.parse(await r.response.text()) }),
+    onerror: () => rej(new Error('jaringan (cek @connect / koneksi)')), ontimeout: () => rej(new Error('timeout')) }));
   const HOME = 'https://chatgpt.com/?cerita';
   const POLL_MS = 30000, HEARTBEAT_MS = 15 * 60000, ANSWER_TIMEOUT_MS = 6 * 60000;
   const cfg = { repo: GM_getValue('repo', ''), branch: GM_getValue('branch', 'main'), token: GM_getValue('token', '') };
@@ -122,6 +132,7 @@
     const repo = prompt('Repo GitHub (pemilik/nama):', cfg.repo); if (repo === null) return;
     const branch = prompt('Branch:', cfg.branch) || 'main';
     const token = prompt('Token GitHub khusus pekerja (Contents: Read and write). Kosongkan untuk memakai yang lama:', '');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo.trim())) { alert('Repo harus berbentuk pemilik/nama, contoh: afriyoe/studio-cerita'); return; }
     cfg.repo = repo.trim(); cfg.branch = branch.trim(); if (token) cfg.token = token.trim();
     GM_setValue('repo', cfg.repo); GM_setValue('branch', cfg.branch); GM_setValue('token', cfg.token); location.reload();
   };
