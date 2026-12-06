@@ -1,0 +1,275 @@
+// ==UserScript==
+// @name         Studio Cerita – pekerja ChatGPT
+// @namespace    studio-cerita
+// @version      1.0.0
+// @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
+// @match        https://chatgpt.com/*
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @run-at       document-idle
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  /* ================= bagian murni (bisa diuji tanpa browser) ================= */
+  const STYLE_DEFAULT = 'Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.';
+
+  function promptIde(job, ref) {
+    let p = `Kamu penulis cerita video pendek TikTok berbahasa Indonesia dengan gaya animasi 3D karakter avatar blok (seperti avatar game blok). Buat 5 ide cerita BARU yang orisinal`;
+    if (job.tema) p += ` dengan tema/arah: "${job.tema}"`;
+    p += '.\n\n';
+    if (ref) {
+      p += `Sebagai REFERENSI GAYA, ini analisis sebuah video (gambar terlampir berisi cuplikan frame berurutan dari kiri-atas ke kanan-bawah):\n` +
+        `- Durasi: ${ref.duration} detik, ${ref.cuts} potongan gambar, rata-rata ${ref.median_shot} detik per shot.\n` +
+        (ref.transcript ? `- Transkrip narasi: """${ref.transcript.slice(0, 3500)}"""\n` : '') +
+        `Pelajari gaya bercerita, hook pembuka, struktur emosi, tempo, dan jenis twist-nya. JANGAN menyalin alur, nama, kalimat, atau dunia ceritanya; buat cerita yang benar-benar baru.\n\n`;
+    }
+    p += `Syarat: narasi orang pertama, durasi ±90 detik, kalimat pertama berupa hook kuat, konflik jelas, twist emosional di akhir, cocok untuk semua umur, tanpa karakter/merek berhak cipta, tanpa kekerasan grafis. Kelima ide harus berbeda jauh satu sama lain (genre, setting, emosi).\n\n` +
+      `Balas HANYA satu blok \`\`\`json tanpa teks lain, dengan format:\n` +
+      `{"ideas":[{"judul":"","logline":"2 kalimat","twist":"","nada":"mis. haru / misteri / lucu","setting":"","karakter":[{"nama":"","peran":"","visual_en":"English visual description of the blocky avatar"}]}]}`;
+    return p;
+  }
+
+  function promptNaskah(idea) {
+    return `Tulis naskah lengkap untuk ide cerita ini:\n${JSON.stringify(idea, null, 1)}\n\n` +
+      `Aturan:\n- 14–16 kalimat narasi orang pertama dalam bahasa Indonesia lisan yang emosional, total ±220 kata (±90 detik dibacakan).\n` +
+      `- Kalimat pertama adalah hook. Akhiri dengan twist/kalimat penutup yang membekas.\n` +
+      `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.3–1.5 detik (jeda sesudah kalimat).\n` +
+      `- Boleh memakai tag suara di awal kalimat seperlunya (maksimal 3): [sigh], [laughter], [surprise-oh], [surprise-ah].\n` +
+      `- "characters": semua tokoh yang tampil, dengan "desc" berupa deskripsi visual avatar blok dalam bahasa Inggris (rambut, pakaian, warna) yang konsisten.\n\n` +
+      'Balas HANYA satu blok ```json tanpa teks lain:\n' +
+      `{"title":"","slug":"huruf-kecil-pakai-tanda-minus","characters":[{"id":"","name":"","desc":""}],"scenes":[{"id":"s01","mood":"tenang","speed":0.95,"pause":0.5,"text":""}]}`;
+  }
+
+  function promptStoryboard(style) {
+    return `Sekarang buat storyboard untuk naskah tadi. Untuk SETIAP kalimat buat 2–3 shot (total 30–36 shot; tiap shot tampil ±2,5–3 detik).\n` +
+      `Gaya visual seluruh video: ${style}\n` +
+      `Tiap shot berisi:\n- "image_prompt": bahasa Inggris, deskripsi SATU frame vertikal 9:16 (subjek, latar, cahaya, sudut kamera). Sebut nama tokoh persis seperti di "characters" bila tampil.\n` +
+      `- "motion_prompt": bahasa Inggris, gerakan subjek + gerakan kamera selama klip.\n` +
+      `- "model": "omni" untuk aksi atau efek besar (maksimal 8 shot), selain itu "veo-lite".\n` +
+      `- "seconds": 4, 6, atau 8 untuk veo-lite; 3–8 untuk omni.\n` +
+      `Variasikan sudut kamera (wide, medium, close-up, low angle, over-the-shoulder, top-down) agar tidak monoton.\n\n` +
+      'Balas HANYA satu blok ```json tanpa teks lain:\n' +
+      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","model":"veo-lite","seconds":8}]}]}`;
+  }
+
+  function extractJSON(text) {
+    const blocks = [...text.matchAll(/```(?:json)?\s*([\s\S]*?)```/g)].map(m => m[1]);
+    const cands = blocks.length ? blocks : [text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)];
+    for (const c of cands.reverse()) {
+      try { return JSON.parse(c.trim()); } catch (e) {
+        try { return JSON.parse(c.trim().replace(/,\s*([}\]])/g, '$1')); } catch (e2) { /* coba berikutnya */ }
+      }
+    }
+    throw new Error('Balasan ChatGPT bukan JSON yang valid');
+  }
+
+  const slugify = s => String(s || 'cerita').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'cerita';
+
+  function buildProject(naskah, sb, existingSlugs, ideaSource) {
+    let slug = slugify(naskah.slug || naskah.title), n = 2;
+    while (existingSlugs.includes(slug)) slug = slugify(naskah.slug || naskah.title) + '-' + n++;
+    const byScene = {};
+    for (const x of (sb.storyboard || [])) byScene[x.scene] = x.shots || [];
+    const MOODS = ['tenang', 'sedih', 'tegang'];
+    const scenes = (naskah.scenes || []).map((sc, i) => {
+      const id = 's' + String(i + 1).padStart(2, '0');
+      const raw = byScene[sc.id] || byScene[id] || [];
+      const shots = (raw.length ? raw : [{ image_prompt: sc.text, motion_prompt: 'slow camera push-in', model: 'veo-lite', seconds: 8 }])
+        .slice(0, 4).map((s, k) => {
+          const model = s.model === 'omni' ? 'omni' : 'veo-lite';
+          let sec = Number(s.seconds) || 8;
+          sec = model === 'omni' ? Math.min(8, Math.max(3, Math.round(sec))) : [4, 6, 8].find(v => v >= sec) || 8;
+          return { id: id + 'abcd'[k], image_prompt: String(s.image_prompt || ''), motion_prompt: String(s.motion_prompt || ''), model, seconds: sec, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' };
+        });
+      return { id, mood: MOODS.includes(sc.mood) ? sc.mood : 'tenang', speed: Math.min(1.2, Math.max(0.8, Number(sc.speed) || 1)),
+        pause: Math.min(2, Math.max(0.2, Number(sc.pause) || 0.5)), text: String(sc.text || ''), shots };
+    });
+    if (!scenes.length) throw new Error('Naskah tidak berisi kalimat');
+    return {
+      slug, title: String(naskah.title || slug), aspect: '9:16', language: 'id', style_prefix: STYLE_DEFAULT,
+      characters: (naskah.characters || []).map((c, i) => ({ id: slugify(c.id || c.name || 'tokoh' + i), name: String(c.name || c.id || 'Tokoh'), desc: String(c.desc || ''), ref: '' })),
+      voice: { engine: 'omnivoice', instruct: 'male, young adult, low pitch', audio: 'audio/vo.wav', timing: 'audio/timing.json' },
+      source: ideaSource || null, scenes, outputs: []
+    };
+  }
+
+  if (typeof module !== 'undefined') { module.exports = { promptIde, promptNaskah, promptStoryboard, extractJSON, buildProject, slugify }; return; }
+
+  /* ================= bagian browser ================= */
+  if (!new URLSearchParams(location.search).has('cerita')) return;
+
+  const HOME = 'https://chatgpt.com/?cerita';
+  const POLL_MS = 30000, HEARTBEAT_MS = 15 * 60000, ANSWER_TIMEOUT_MS = 6 * 60000;
+  const cfg = { repo: GM_getValue('repo', ''), branch: GM_getValue('branch', 'main'), token: GM_getValue('token', '') };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---- panel status ---- */
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999;background:#111;color:#eee;border:1px solid #f5c542;border-radius:10px;padding:10px 12px;font:12px/1.4 system-ui;max-width:320px;box-shadow:0 4px 20px #0008';
+  panel.innerHTML = '<b style="color:#f5c542">Studio Cerita · pekerja</b> <a href="#" id="sc-set" style="color:#9cc7ff;float:right">atur</a><div id="sc-log" style="margin-top:6px;white-space:pre-wrap;max-height:160px;overflow:auto"></div>';
+  document.body.appendChild(panel);
+  const logEl = panel.querySelector('#sc-log');
+  const log = t => { const line = new Date().toLocaleTimeString() + ' ' + t; console.log('[studio]', line); logEl.textContent = (line + '\n' + logEl.textContent).slice(0, 3000); };
+  panel.querySelector('#sc-set').onclick = e => {
+    e.preventDefault();
+    const repo = prompt('Repo GitHub (pemilik/nama):', cfg.repo); if (repo === null) return;
+    const branch = prompt('Branch:', cfg.branch) || 'main';
+    const token = prompt('Token GitHub khusus pekerja (Contents: Read and write). Kosongkan untuk memakai yang lama:', '');
+    cfg.repo = repo.trim(); cfg.branch = branch.trim(); if (token) cfg.token = token.trim();
+    GM_setValue('repo', cfg.repo); GM_setValue('branch', cfg.branch); GM_setValue('token', cfg.token); location.reload();
+  };
+
+  /* ---- GitHub ---- */
+  const b64e = s => btoa(unescape(encodeURIComponent(s)));
+  const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+  async function gh(path, opt = {}) {
+    const r = await fetch('https://api.github.com/repos/' + cfg.repo + path, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + cfg.token, ...(opt.headers || {}) } });
+    if (r.status === 404 && (!opt.method || opt.method === 'GET')) return null;
+    if (!r.ok) { const e = new Error(r.status + ' ' + (await r.text()).slice(0, 160)); e.status = r.status; throw e; }
+    return r.json();
+  }
+  async function readJSON(path) {
+    const j = await gh(`/contents/${path}?ref=${cfg.branch}&t=${Date.now()}`);
+    return j ? { data: JSON.parse(b64d(j.content)), sha: j.sha } : { data: null, sha: null };
+  }
+  async function writeJSON(path, data, sha, msg) {
+    const j = await gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64e(JSON.stringify(data, null, 1)), branch: cfg.branch, ...(sha ? { sha } : {}) }) });
+    return j.content.sha;
+  }
+  /* ubah file JSON dengan aman (baca → ubah → tulis, ulang kalau bentrok) */
+  async function update(path, fn, msg) {
+    for (let i = 0; i < 5; i++) {
+      const { data, sha } = await readJSON(path);
+      const next = fn(data);
+      if (next === undefined) return data;
+      try { await writeJSON(path, next, sha, msg); return next; }
+      catch (e) { if (e.status !== 409 && e.status !== 422) throw e; await sleep(1500 + Math.random() * 2000); }
+    }
+    throw new Error('Gagal menulis ' + path + ' (bentrok terus)');
+  }
+  async function rawBlob(path) {
+    const j = await gh(`/contents/${path}?ref=${cfg.branch}`);
+    if (!j) throw new Error('Tidak ada ' + path);
+    const r = await fetch(j.download_url); return r.blob();
+  }
+
+  /* ---- ChatGPT ---- */
+  const q = sels => { for (const s of sels) { const e = document.querySelector(s); if (e) return e; } return null; };
+  const composer = () => q(['#prompt-textarea', 'div[contenteditable="true"][role="textbox"]', 'textarea#mobile-composer-prompt', 'form textarea', 'textarea[placeholder]']);
+  const sendBtn = () => q(['[data-testid="send-button"]', 'button[aria-label="Kirim pesan"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send message"]', 'button[aria-label*="Kirim"]']);
+  const stopBtn = () => q(['[data-testid="stop-button"]', 'button[aria-label*="Stop"]', 'button[aria-label*="Hentikan"]']);
+  const answers = () => [...document.querySelectorAll('[data-message-author-role="assistant"]')];
+
+  async function waitFor(fn, ms, what) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) { const v = fn(); if (v) return v; await sleep(500); }
+    throw new Error('Waktu habis menunggu ' + what);
+  }
+  async function attach(files) {
+    const input = [...document.querySelectorAll('input[type=file]')].find(i => !i.accept || i.accept.includes('image')) || document.querySelector('input[type=file]');
+    if (!input) throw new Error('Tidak menemukan tombol lampiran (login ChatGPT?)');
+    const dt = new DataTransfer(); files.forEach(f => dt.items.add(f));
+    input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(4000 + 2500 * files.length); // tunggu unggahan selesai
+  }
+  async function ask(text) {
+    const box = await waitFor(composer, 30000, 'kolom pesan');
+    box.focus();
+    if (box.tagName === 'TEXTAREA') {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(box, text);
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    } else {
+      document.execCommand('selectAll', false, null); document.execCommand('insertText', false, text);
+    }
+    const before = answers().length;
+    await sleep(800);
+    const btn = await waitFor(() => { const b = sendBtn(); return b && !b.disabled ? b : null; }, 60000, 'tombol kirim');
+    btn.click();
+    await waitFor(() => answers().length > before || stopBtn(), 60000, 'balasan dimulai');
+    // selesai = tombol stop hilang dan teks tidak berubah selama 5 detik
+    let last = '', stable = 0; const t0 = Date.now();
+    while (Date.now() - t0 < ANSWER_TIMEOUT_MS) {
+      await sleep(1000);
+      const a = answers().at(-1); const t = a ? a.innerText : '';
+      if (!stopBtn() && t && t === last) { if (++stable >= 5) return t; } else stable = 0;
+      last = t;
+    }
+    throw new Error('Waktu habis menunggu balasan selesai');
+  }
+  async function askJSON(text, check) {
+    let reply = await ask(text);
+    for (let i = 0; i < 2; i++) {
+      try { const j = extractJSON(reply); check(j); return j; }
+      catch (e) { log('Balasan belum valid (' + e.message + '), minta ulang…'); reply = await ask('Balasanmu belum sesuai format (' + e.message + '). Kirim ulang HANYA blok ```json yang valid sesuai format yang diminta.'); }
+    }
+    const j = extractJSON(reply); check(j); return j;
+  }
+
+  /* ---- tugas ---- */
+  async function doIde(job) {
+    let ref = null;
+    if (job.ref) {
+      const a = (await readJSON(`refs/${job.ref}/analisis.json`)).data;
+      if (!a) throw new Error('Analisis referensi belum ada');
+      ref = a;
+      const files = [];
+      for (const s of a.sheets || []) { const b = await rawBlob(`refs/${job.ref}/${s}`); files.push(new File([b], s, { type: 'image/jpeg' })); }
+      if (files.length) { log('Melampirkan ' + files.length + ' lembar frame referensi…'); await attach(files); }
+    }
+    const res = await askJSON(promptIde(job, ref), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); });
+    const out = { id: job.id, tema: job.tema || '', ref: job.ref || '', created: new Date().toISOString(), ideas: res.ideas.slice(0, 5) };
+    await writeJSON(`ideas/${job.id}.json`, out, null, `Ide cerita ${job.id}`);
+    return `ideas/${job.id}.json`;
+  }
+  async function doNaskah(job) {
+    const batch = (await readJSON(`ideas/${job.idea_file}`)).data;
+    const idea = batch && batch.ideas[job.idea_index];
+    if (!idea) throw new Error('Ide yang dipilih tidak ditemukan');
+    log('Menulis naskah: ' + idea.judul);
+    const naskah = await askJSON(promptNaskah(idea), j => { if (!Array.isArray(j.scenes) || j.scenes.length < 6) throw new Error('kalimat terlalu sedikit'); });
+    log(naskah.scenes.length + ' kalimat. Membuat storyboard…');
+    const sb = await askJSON(promptStoryboard(STYLE_DEFAULT), j => { if (!Array.isArray(j.storyboard) || !j.storyboard.length) throw new Error('storyboard kosong'); });
+    const idx = await readJSON('projects/index.json');
+    const proj = buildProject(naskah, sb, idx.data ? idx.data.projects : [], { idea_file: job.idea_file, idea_index: job.idea_index, judul: idea.judul });
+    await writeJSON(`projects/${proj.slug}/project.json`, proj, null, `Proyek baru dari ChatGPT: ${proj.title}`);
+    await update('projects/index.json', d => { d = d || { projects: [] }; if (!d.projects.includes(proj.slug)) d.projects.unshift(proj.slug); return d; }, `Daftarkan ${proj.slug}`);
+    return `projects/${proj.slug}`;
+  }
+
+  async function heartbeat(msg, current) {
+    try { await update('worker/chatgpt.json', () => ({ last_seen: new Date().toISOString(), message: msg, current: current || '' }), 'Detak pekerja ChatGPT'); } catch (e) { log('Detak gagal: ' + e.message); }
+  }
+
+  async function loop() {
+    if (!cfg.repo || !cfg.token) { log('Klik "atur" untuk mengisi repo dan token.'); return; }
+    log('Aktif. Memantau tugas di ' + cfg.repo);
+    let lastBeat = 0;
+    for (;;) {
+      try {
+        if (Date.now() - lastBeat > HEARTBEAT_MS) { await heartbeat('menunggu tugas'); lastBeat = Date.now(); }
+        let job = null;
+        await update('jobs/chatgpt.json', d => {
+          d = d || { jobs: [] };
+          job = d.jobs.find(j => j.status === 'menunggu');
+          if (!job) return undefined;
+          job.status = 'dikerjakan'; job.started = new Date().toISOString(); return d;
+        }, 'Pekerja ChatGPT mengambil tugas');
+        if (job) {
+          log('Tugas ' + job.id + ' (' + job.type + ')');
+          await heartbeat('mengerjakan', job.id); lastBeat = Date.now();
+          let result = '', status = 'selesai', note = '';
+          try { result = job.type === 'naskah' ? await doNaskah(job) : await doIde(job); log('Selesai: ' + result); }
+          catch (e) { status = 'gagal'; note = e.message; log('GAGAL: ' + e.message); }
+          await update('jobs/chatgpt.json', d => { const j = d.jobs.find(x => x.id === job.id); if (j) Object.assign(j, { status, result, note, finished: new Date().toISOString() }); return d; }, `Tugas ${job.id} ${status}`);
+          await sleep(20000);
+          location.href = HOME; return; // obrolan baru untuk tugas berikutnya
+        }
+      } catch (e) { log('Galat: ' + e.message); }
+      await sleep(POLL_MS);
+    }
+  }
+  setTimeout(loop, 4000);
+})();

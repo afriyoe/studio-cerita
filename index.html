@@ -61,6 +61,7 @@ dialog input{width:100%}
 <body>
 <header>
   <h1 id="crumb">Studio Cerita</h1>
+  <nav style="display:flex;gap:6px;margin-left:14px"><button class="sm" onclick="location.hash='';home()">Proyek</button><button class="sm" onclick="location.hash='ide';ideaPage()">Ide cerita</button></nav>
   <span class="sp"></span>
   <span id="who" class="mut" style="font-size:13px"></span>
   <button id="btnSet" class="sm">Pengaturan</button>
@@ -310,7 +311,81 @@ $('#btnSaveSet').onclick = () => {
   setLS('repo', cfg.repo); setLS('branch', cfg.branch); setLS('token', cfg.token); dlgSet.close(); showWho(); route();
 };
 function showWho() { $('#who').textContent = (cfg.repo || 'repo belum diatur') + (cfg.token ? ' · bisa edit' : ' · hanya baca'); }
-function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug ? openProj(slug, tab) : home(); }
+function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug === 'ide' ? ideaPage() : slug ? openProj(slug, tab) : home(); }
+
+/* ---------- Ide cerita (pekerja ChatGPT) ---------- */
+async function updateJSON(path, fn, msg) {
+  for (let i = 0; i < 5; i++) {
+    let data = null, sha = null;
+    try { const r = await readText(path); data = JSON.parse(r.text); sha = r.sha; } catch (e) { if (!/404/.test(e.message)) throw e; }
+    const next = fn(data);
+    try { await writeText(path, JSON.stringify(next, null, 1), sha, msg); return next; }
+    catch (e) { if (!/^(409|422)/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 1500)); }
+  }
+  throw new Error('Bentrok terus saat menulis ' + path);
+}
+const JOB_ST = { menunggu: 'b-menunggu', dikerjakan: 'b-dikerjakan', selesai: 'b-klip_siap', gagal: 'b-gagal' };
+async function ideaPage() {
+  state.slug = null; $('#crumb').textContent = 'Studio Cerita · Ide cerita';
+  const app = $('#app'); app.innerHTML = '<p class="mut">Memuat…</p>';
+  let jobs = { jobs: [] }, worker = null, batches = [];
+  try { jobs = JSON.parse((await readText('jobs/chatgpt.json')).text); } catch { }
+  try { worker = JSON.parse((await readText('worker/chatgpt.json')).text); } catch { }
+  try {
+    const list = await gh(`/repos/${cfg.repo}/contents/ideas?ref=${cfg.branch}`);
+    const files = list.filter(f => f.name.endsWith('.json')).map(f => f.name).sort().reverse().slice(0, 8);
+    batches = (await Promise.all(files.map(async f => { try { return { file: f, ...JSON.parse((await readText('ideas/' + f)).text) }; } catch { return null; } }))).filter(Boolean);
+  } catch { }
+  const age = worker ? (Date.now() - Date.parse(worker.last_seen)) / 60000 : null;
+  const naskahJob = (f, i) => jobs.jobs.find(j => j.type === 'naskah' && j.idea_file === f && j.idea_index === i);
+  let h = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0 0 6px;font-size:18px">Minta 5 ide cerita baru</h2>
+    <p class="mut" style="margin:0 0 10px;font-size:13px">Dikerjakan oleh pekerja ChatGPT di VPS (Tampermonkey, <code>chatgpt.com/?cerita</code>). Video referensi opsional: dianalisis dulu oleh GitHub Action (frame, tempo potongan, transkrip), lalu ChatGPT membuat 5 ide baru yang terinspirasi gayanya.</p>
+    <label class="mut" style="font-size:13px">Tema / arah (opsional)</label><input id="ideTema" style="width:100%" placeholder="mis. superpower, keluarga, plot twist yang mengharukan">
+    <label class="mut" style="font-size:13px;display:block;margin-top:10px">Video referensi (opsional, maks 45 MB)</label><input id="ideVid" type="file" accept="video/*">
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><button class="pri" id="btnIde">Minta 5 ide</button><span id="ideMsg" class="mut" style="font-size:13px"></span></div></div>
+    <div class="card" style="margin-bottom:16px"><b>Pekerja ChatGPT:</b> ${worker ? `<span class="badge ${age < 20 ? 'b-klip_siap' : 'b-gagal'}">${age < 20 ? 'aktif' : 'tidak aktif'}</span> <span class="mut">terakhir ${Math.round(age)} menit lalu · ${esc(worker.message)} ${worker.current ? '· ' + esc(worker.current) : ''}</span>` : '<span class="mut">belum pernah melapor</span>'}
+    <table style="margin-top:10px"><tr><th>Tugas</th><th>Jenis</th><th>Status</th><th>Hasil / catatan</th></tr>
+    ${jobs.jobs.slice(-10).reverse().map(j => `<tr><td>${esc(j.id)}</td><td>${j.type === 'naskah' ? 'naskah + storyboard' : '5 ide' + (j.ref ? ' (referensi)' : '')}</td><td><span class="badge ${JOB_ST[j.status] || ''}">${esc(j.status)}</span></td>
+      <td class="mut">${j.result && j.result.startsWith('projects/') ? `<a style="color:var(--blue)" href="#${j.result.split('/')[1]}/naskah" onclick="setTimeout(route,0)">buka proyek</a>` : esc(j.result || j.note || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="mut">Belum ada tugas.</td></tr>'}</table></div>`;
+  for (const b of batches) {
+    h += `<h3 style="margin:22px 0 4px;font-size:16px">${esc(b.tema || 'Tanpa tema')} ${b.ref ? '<span class="badge b-gambar_siap">dari video referensi</span>' : ''} <span class="mut" style="font-weight:400;font-size:13px">${esc((b.created || '').slice(0, 16).replace('T', ' '))}</span></h3><div class="grid">`;
+    b.ideas.forEach((it, i) => {
+      const nj = naskahJob(b.file, i);
+      h += `<div class="card"><b style="font-size:15px">${i + 1}. ${esc(it.judul)}</b>
+        <p style="margin:6px 0">${esc(it.logline)}</p>
+        <div class="mut" style="font-size:13px"><b>Twist:</b> ${esc(it.twist)}<br><b>Nada:</b> ${esc(it.nada)} · <b>Setting:</b> ${esc(it.setting)}<br><b>Tokoh:</b> ${(it.karakter || []).map(k => esc(k.nama) + ' (' + esc(k.peran) + ')').join(', ')}</div>
+        <div style="margin-top:10px">${nj ? `<span class="badge ${JOB_ST[nj.status]}">naskah: ${esc(nj.status)}</span>` : `<button class="sm pri" onclick="pickIdea('${b.file}',${i})">Pilih & buat naskah</button>`}</div></div>`;
+    });
+    h += '</div>';
+  }
+  app.innerHTML = h;
+  $('#btnIde').onclick = requestIdeas;
+}
+async function requestIdeas() {
+  const tema = $('#ideTema').value.trim(), f = $('#ideVid').files[0], msg = $('#ideMsg');
+  const id = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+  try {
+    if (f) {
+      if (f.size > 45e6) { toast('Video terlalu besar (maks 45 MB). Potong atau kompres dulu.'); return; }
+      msg.textContent = 'Mengunggah video…';
+      const ext = (f.name.split('.').pop() || 'mp4').toLowerCase();
+      const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+      await writeText(`refs/${id}/meta.json`, JSON.stringify({ tema, nama: f.name, created: new Date().toISOString() }, null, 1), null, `Referensi ${id}`);
+      await gh(`/repos/${cfg.repo}/contents/refs/${id}/video.${ext}`, { method: 'PUT', body: JSON.stringify({ message: `Video referensi ${id}`, content: b64, branch: cfg.branch }) });
+      msg.textContent = 'Terunggah. Action sedang menganalisis (±3–6 menit), lalu tugas 5 ide masuk antrean otomatis.';
+    } else {
+      await updateJSON('jobs/chatgpt.json', d => { d = d || { jobs: [] }; d.jobs.push({ id: 'ide-' + id, type: 'ide', tema, status: 'menunggu', created: new Date().toISOString() }); return d; }, `Minta 5 ide: ${tema || 'bebas'}`);
+      msg.textContent = 'Masuk antrean. Pekerja ChatGPT akan mengambilnya dalam ±1 menit.';
+    }
+    setTimeout(ideaPage, 2500);
+  } catch (e) { if (e.message !== 'no token') { msg.textContent = ''; toast('Gagal: ' + e.message, 6000); } }
+}
+async function pickIdea(file, i) {
+  try {
+    await updateJSON('jobs/chatgpt.json', d => { d = d || { jobs: [] }; d.jobs.push({ id: 'naskah-' + Date.now(), type: 'naskah', idea_file: file, idea_index: i, status: 'menunggu', created: new Date().toISOString() }); return d; }, `Buat naskah dari ${file} #${i + 1}`);
+    toast('Masuk antrean. Naskah + storyboard dibuat ChatGPT (±3–5 menit).', 5000); ideaPage();
+  } catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
+}
 window.addEventListener('beforeunload', e => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
 showWho(); route();
 </script>

@@ -25,12 +25,28 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 | `tools/narasi_colab.py` | Membuat narasi OmniVoice di Colab, langsung dari/ke repo |
 | `.github/workflows/rakit.yml` | Action "Rakit video" (dipicu dari dashboard) |
 | `PROTOKOL.md` | Aturan main untuk worker Flow di VPS |
+| `userscript/cerita-chatgpt.user.js` | Pekerja ChatGPT (Tampermonkey): 5 ide, naskah, storyboard |
+| `jobs/chatgpt.json` | Antrean tugas untuk pekerja ChatGPT |
+| `ideas/` | Hasil 5 ide per permintaan |
+| `refs/<id>/` | Video referensi + hasil analisis (`analisis.json`, `sheet1-3.jpg`) |
+| `tools/analisis.py`, `.github/workflows/analisis.yml` | Analisis video referensi |
 
 ## Pemasangan (sekali)
 
 1. **GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Dashboard akan ada di `https://<pemilik>.github.io/<repo>/`.
 2. **Token dashboard:** buat fine-grained token (Settings → Developer settings → Fine-grained tokens), hanya untuk repo ini, dengan izin *Contents: Read and write* dan *Actions: Read and write*. Masukkan di dashboard → **Pengaturan**. Token hanya disimpan di browsermu.
 3. **Actions:** Settings → Actions → General → *Workflow permissions* → **Read and write**.
+
+## Ide cerita otomatis (pekerja ChatGPT)
+
+1. Di VPS, pasang Tampermonkey, lalu buka
+   `https://raw.githubusercontent.com/<pemilik>/<repo>/main/userscript/cerita-chatgpt.user.js` → **Install**.
+2. Login ChatGPT, lalu buka **`https://chatgpt.com/?cerita`**. Panel kuning muncul di kanan bawah. Klik **atur** untuk mengisi repo dan token pekerja (fine-grained, repo ini saja, *Contents: Read and write*).
+   Biarkan tab ini terbuka 24 jam. ChatGPT biasa (tanpa `?cerita`) tidak terpengaruh.
+3. Di dashboard → **Ide cerita**, isi tema (opsional), lalu:
+   - **tanpa video**: tugas "5 ide" langsung masuk antrean;
+   - **dengan video referensi** (maks 45 MB): Action *Analisis referensi* membuat 3 lembar frame, statistik potongan, dan transkrip. Setelah itu tugas 5 ide masuk antrean otomatis, dan ChatGPT menerima lembar frame dan transkripnya sebagai referensi gaya.
+4. Pilih salah satu dari 5 kartu → **Pilih & buat naskah**. ChatGPT menulis 14–16 kalimat narasi dan storyboard 30-an shot, lalu proyek baru muncul di halaman Proyek.
 
 ## Alur kerja satu video
 
