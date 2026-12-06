@@ -15,9 +15,12 @@
    "id": "ide-20261206140205",
    "type": "ide",
    "tema": "plottwist horror",
-   "status": "dikerjakan",
+   "status": "gagal",
    "created": "2026-12-06T14:02:05.401Z",
-   "started": "2026-12-06T14:02:08.271Z"
+   "started": "2026-12-06T14:02:08.271Z",
+   "result": "",
+   "note": "Waktu habis menunggu tombol kirim",
+   "finished": "2026-12-06T14:03:15.770Z"
   }
  ]
 }
