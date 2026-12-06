@@ -1,0 +1,626 @@
+{
+ "slug": "anak-tanpa-cahaya",
+ "title": "Anak Tanpa Cahaya",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "characters": [
+  {
+   "id": "raka",
+   "name": "Raka",
+   "ref": "",
+   "desc": "12-year-old blocky boy avatar, messy black hair, yellow hoodie, dark blue jeans, white sneakers, simple round face"
+  },
+  {
+   "id": "ayah",
+   "name": "Ayah",
+   "ref": "",
+   "desc": "blocky adult man avatar, short gray mustache, navy railway guard uniform with orange safety vest, navy cap"
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.5,
+   "text": "Di kota ini, setiap anak menerima cahayanya di ulang tahun kedua belas. Ada yang bisa terbang. Ada yang bisa memanggil petir.",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Wide establishing shot of a sunny blocky town park with tall buildings, many blocky kids playing",
+     "motion_prompt": "Slow aerial drone push-in over the park",
+     "model": "veo-lite",
+     "seconds": 8,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s01.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "A blocky kid floating in the air surrounded by a pink glowing aura, other kids looking up amazed",
+     "motion_prompt": "The kid rises higher, aura pulses softly, sparkles drift",
+     "model": "veo-lite",
+     "seconds": 8,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01c",
+     "image_prompt": "A blocky kid holding crackling blue lightning in his open hand, close-up, park background",
+     "motion_prompt": "Lightning arcs between his fingers, he grins, camera slowly circles",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.7,
+   "text": "Aku sudah menunggu hari itu seumur hidupku. Lilin kutiup... dan tidak terjadi apa-apa.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Raka at a birthday party in a garage with balloons and bunting, white cake with twelve lit candles, family around",
+     "motion_prompt": "Raka leans in and blows out the candles, smoke curls up",
+     "model": "veo-lite",
+     "seconds": 8,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s02.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Close-up of Raka staring at his open hands after blowing the candles, hopeful",
+     "motion_prompt": "He waits, nothing happens, his smile slowly fades",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "sedih",
+   "speed": 0.95,
+   "pause": 0.5,
+   "text": "Besoknya, satu sekolah tahu. Mereka memanggilku, Anak Tanpa Cahaya.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "School playground, classmates pointing and laughing at Raka, one classmate floating with a pink aura",
+     "motion_prompt": "Slow orbit, classmates laugh and point",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s03.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Raka walking away alone down a school hallway, head down, back view",
+     "motion_prompt": "Slow dolly following Raka from behind",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "sedih",
+   "speed": 0.88,
+   "pause": 0.5,
+   "text": "[sigh] Malam itu aku duduk di dekat rel kereta. Tempat Ayah bekerja sebagai penjaga palang.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Night, quiet railway crossing near small houses, crossing barrier and small guard booth with warm light",
+     "motion_prompt": "Slow sideways dolly, fireflies drift",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Raka sitting alone on a bench beside the tracks at night, side view, city lights far away",
+     "motion_prompt": "Gentle breeze moves the grass, Raka sighs",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s04.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "sedih",
+   "speed": 0.88,
+   "pause": 0.6,
+   "text": "Ayah bilang, ada cahaya yang datang terlambat, Raka. Bukan berarti tidak datang.",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Ayah sitting next to Raka on the bench, his hand on Raka's shoulder, warm lantern light",
+     "motion_prompt": "Ayah turns to Raka with a gentle smile",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s05.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Close-up of Raka looking up at his father, lantern light on his face",
+     "motion_prompt": "Raka slowly looks up, eyes hopeful",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.8,
+   "text": "Aku ingin percaya. Tapi setiap malam aku menatap langit, dan langit tidak pernah menjawab.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Top-down view of Raka lying on a grassy hill at night",
+     "motion_prompt": "Camera slowly rises away from Raka",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s06.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Night sky full of stars over small blocky houses, seen from the hill",
+     "motion_prompt": "Stars twinkle gently, slow tilt up",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Sampai malam badai itu datang.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Huge dark storm clouds rolling over the blocky city skyline, moon half covered, purple lightning inside the clouds",
+     "motion_prompt": "Time-lapse of clouds swallowing the moon",
+     "model": "omni",
+     "seconds": 3,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s07.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.4,
+   "text": "Awan hitam menelan bulan. Seluruh kota padam. Dan anehnya, cahaya semua orang ikut hilang.",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "High view of the blocky city at night during a storm, windows lit",
+     "motion_prompt": "Lights switch off in a wave across the city",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s08.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Close-up of a blocky kid's glowing hands as the glow flickers out in the rain",
+     "motion_prompt": "The glow fades to nothing",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.4,
+   "text": "Yang bisa terbang jatuh ke atap. Yang bisa memanggil petir hanya bisa menatap tangannya sendiri.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Rainy rooftop at night, a blocky kid with a fading pink aura drifting down onto the roof",
+     "motion_prompt": "Slow-motion landing on the wet roof",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s09.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "A blocky kid on the rooftop staring at his hands as small blue sparks die out, rain",
+     "motion_prompt": "Sparks fizzle out, he looks shocked",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.6,
+   "text": "Lalu aku mendengarnya. Kereta malam terakhir. Remnya mati. Dan jembatan di depannya runtuh diterjang banjir.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Raka in the dark rain turning his head toward a distant sound",
+     "motion_prompt": "Raka turns his head sharply, rain falls",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Night passenger train with bright headlights speeding on rails in heavy rain",
+     "motion_prompt": "Train rushes toward the camera, sparks from the wheels",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s10.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s10c",
+     "image_prompt": "Bridge over a flooding river at night, its middle section collapsing",
+     "motion_prompt": "Bridge section crumbles into rushing water",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "tenang",
+   "speed": 0.9,
+   "pause": 0.6,
+   "text": "Semua orang punya cahaya, dan semua orang kehilangannya. Tapi aku... tidak pernah punya apa-apa untuk hilang.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Blocky kids huddled on dark rooftops in the rain, no glow anywhere",
+     "motion_prompt": "Slow pan across the dark city",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Close-up of Raka in the dark rain, determined face, wet hair",
+     "motion_prompt": "Slow push-in on his face",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s11.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s11c",
+     "image_prompt": "Raka's hands clenching into fists in the rain, close-up",
+     "motion_prompt": "Fists clench tight",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.3,
+   "text": "Aku berlari menembus gelap. Aku tidak butuh cahaya untuk tahu jalan ini. Setiap malam aku duduk di sini.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Raka starting to run on a dirt path beside the tracks in the dark rain, low angle",
+     "motion_prompt": "Raka sprints toward the camera, puddles splash",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s12.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Raka's sneakers splashing through puddles beside the rails, close-up",
+     "motion_prompt": "Fast tracking shot of running feet",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12c",
+     "image_prompt": "Raka running past the empty bench by the railway at night",
+     "motion_prompt": "Camera pans as he runs past the bench",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.9,
+   "text": "Tuas pengalih jalur itu berat sekali. Kutarik dengan seluruh tenagaku, dan kereta itu berbelok, tepat sebelum jembatan.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Raka gripping a big railway switch lever beside the tracks with both hands, rain",
+     "motion_prompt": "Raka strains and pulls the lever down",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s13.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Close-up of railway rails shifting at a switch junction at night",
+     "motion_prompt": "The rails slide into the new position",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13c",
+     "image_prompt": "The night train veering onto the side track just before the broken bridge",
+     "motion_prompt": "Train turns onto the side track and rushes past",
+     "model": "omni",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "tenang",
+   "speed": 0.88,
+   "pause": 0.7,
+   "text": "[surprise-oh] Saat kereta berhenti, aku melihat tanganku. Bercahaya. Redup, biru, seperti bintang pertama setelah hujan.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "The stopped train releasing steam on the side track at night, rain easing",
+     "motion_prompt": "Steam drifts, the train settles",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Close-up of Raka looking down at his hands glowing soft blue",
+     "motion_prompt": "The blue glow slowly grows, tiny particles rise",
+     "model": "omni",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s14.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s14c",
+     "image_prompt": "Raka's face lit blue in wonder",
+     "motion_prompt": "Slow push-in, glow reflects in his eyes",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "tenang",
+   "speed": 0.85,
+   "pause": 1.5,
+   "text": "Ternyata cahayaku tidak terlambat. Ia hanya menunggu gelap.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Raka standing on a grassy hill at night after the rain, faint blue glow, seen from behind",
+     "motion_prompt": "Slow pull-back",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "media/keyframes/s15.jpg",
+     "clip": "",
+     "status": "gambar_siap",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Wide view of the city lights coming back on, one bright star in the clearing sky",
+     "motion_prompt": "City lights return one area at a time",
+     "model": "veo-lite",
+     "seconds": 6,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "file": "output/draf-1.mp4",
+   "label": "Draf 1 (gambar diam + zoom)",
+   "date": "2026-12-06"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Cerita</title>
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#262c36;--text:#e7eaf0;--mut:#8b94a3;--acc:#f5c542;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--blue:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:18px;margin:0;font-weight:650}
+header .sp{flex:1}
+button,select,input,textarea{font:inherit;color:var(--text);background:#0b0e13;border:1px solid var(--line);border-radius:8px}
+button{padding:7px 12px;cursor:pointer;background:#1f2530}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+button.sm{padding:3px 9px;font-size:13px}
+input,select{padding:6px 8px}
+textarea{padding:8px;width:100%;resize:vertical}
+main{max-width:1280px;margin:0 auto;padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.proj{cursor:pointer}
+.proj:hover{border-color:var(--mut)}
+.tabs{display:flex;gap:6px;margin:14px 0 18px;flex-wrap:wrap}
+.tabs button{border-radius:20px}
+.tabs button.on{background:var(--text);color:#111}
+.mut{color:var(--mut)}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.b-menunggu{background:#30363d;color:#c9d1d9}.b-gambar_siap{background:#1f3a5f;color:#9cc7ff}
+.b-klip_siap{background:#163b22;color:#7ee787}.b-gagal{background:#4a1d1d;color:#ffa198}
+.b-dikerjakan{background:#4a3b12;color:#f5c542}.b-dilewati{background:#222;color:#777}
+.scene{margin-bottom:22px}
+.scene h3{margin:0 0 6px;font-size:15px}
+.shots{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.shot .media{aspect-ratio:9/16;background:#000;display:flex;align-items:center;justify-content:center;max-height:340px}
+.shot .media img,.shot .media video{width:100%;height:100%;object-fit:cover}
+.shot .body{padding:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.shot .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.shot textarea{font-size:12.5px;min-height:54px}
+.shot input[type=number]{width:62px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi .card b{display:block;font-size:26px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.vids{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.vids video{width:100%;border-radius:10px;background:#000;aspect-ratio:9/16}
+.line{display:grid;grid-template-columns:60px 1fr 110px 80px 80px;gap:8px;align-items:start;margin-bottom:8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;border:1px solid var(--line);padding:9px 16px;border-radius:10px;display:none;z-index:9}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;max-width:520px;width:92%}
+dialog label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mut)}
+dialog input{width:100%}
+.dirty{outline:2px solid var(--warn)}
+@media(max-width:640px){.line{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="crumb">Studio Cerita</h1>
+  <span class="sp"></span>
+  <span id="who" class="mut" style="font-size:13px"></span>
+  <button id="btnSet" class="sm">Pengaturan</button>
+</header>
+<main id="app"><p class="mut">Memuat…</p></main>
+<div class="toast" id="toast"></div>
+
+<dialog id="dlgSet">
+  <h3 style="margin-top:0">Pengaturan</h3>
+  <p class="mut" style="font-size:13px">Tanpa token, dashboard hanya bisa membaca. Untuk menyimpan perubahan, mengulang shot, atau merakit video, isi <b>fine-grained token</b> GitHub (izin repo ini: <i>Contents: Read and write</i> dan <i>Actions: Read and write</i>). Token hanya disimpan di browser ini.</p>
+  <label>Repo (pemilik/nama)</label><input id="setRepo" placeholder="namakamu/studio-cerita">
+  <label>Branch</label><input id="setBranch" placeholder="main">
+  <label>Token GitHub</label><input id="setToken" type="password" placeholder="github_pat_…">
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+    <button onclick="dlgSet.close()">Batal</button><button class="pri" id="btnSaveSet">Simpan</button>
+  </div>
+</dialog>
+
+<dialog id="dlgNew">
+  <h3 style="margin-top:0">Proyek baru</h3>
+  <label>Judul</label><input id="newTitle" placeholder="Judul cerita">
+  <label>Slug (huruf kecil, tanda minus)</label><input id="newSlug" placeholder="judul-cerita">
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+    <button onclick="dlgNew.close()">Batal</button><button class="pri" id="btnMkNew">Buat</button>
+  </div>
+</dialog>
+
+<script>
+/* ---------- konfigurasi ---------- */
+const LS = k => localStorage.getItem('sc_' + k) || '';
+const setLS = (k, v) => localStorage.setItem('sc_' + k, v);
+function guessRepo() {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (m) { const p = location.pathname.split('/').filter(Boolean)[0]; return m[1] + '/' + (p || m[1] + '.github.io'); }
+  return '';
+}
+const cfg = { repo: LS('repo') || guessRepo(), branch: LS('branch') || 'main', token: LS('token') };
+const STATUS = { menunggu: 'Menunggu gambar', gambar_siap: 'Menunggu klip', dikerjakan: 'Dikerjakan', klip_siap: 'Klip siap', gagal: 'Gagal', dilewati: 'Dilewati' };
+const MODELS = { 'veo-lite': 'Veo 3.1 Lite', 'omni': 'Omni Flash 1.2' };
+let state = { proj: null, sha: null, slug: null, tab: 'storyboard', dirty: false, redone: new Set() };
+
+/* ---------- util ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function toast(t, ms = 2600) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', ms); }
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Accept: 'application/vnd.github+json', ...(cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}), ...(opt.headers || {}) } });
+  if (!r.ok && r.status !== 204) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+  return r.status === 204 ? null : r.json();
+}
+/* baca file teks: lewat API kalau ada token (selalu terbaru), selain itu file statis Pages */
+async function readText(path) {
+  if (cfg.token && cfg.repo) {
+    const j = await gh(`/repos/${cfg.repo}/contents/${path}?ref=${cfg.branch}`);
+    return { text: b64d(j.content), sha: j.sha };
+  }
+  const r = await fetch(path + '?t=' + Date.now()); if (!r.ok) throw new Error(path + ' ' + r.status);
+  return { text: await r.text(), sha: null };
+}
+async function writeText(path, text, sha, msg) {
+  if (!cfg.token) { toast('Isi token di Pengaturan untuk menyimpan.'); throw new Error('no token'); }
+  const j = await gh(`/repos/${cfg.repo}/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64e(text), branch: cfg.branch, ...(sha ? { sha } : {}) }) });
+  return j.content.sha;
+}
+/* media: kalau repo publik lewat Pages, path relatif; kalau tidak, raw.githubusercontent */
+const mediaURL = p => p ? (location.hostname.endsWith('github.io') || !cfg.repo ? p : `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`) : '';
+
+/* ---------- daftar proyek ---------- */
+async function home() {
+  state.slug = null; $('#crumb').textContent = 'Studio Cerita'; history.replaceState(null, '', location.pathname);
+  const app = $('#app'); app.innerHTML = '<p class="mut">Memuat proyek…</p>';
+  let idx;
+  try { idx = JSON.parse((await readText('projects/index.json')).text); }
+  catch (e) { app.innerHTML = `<div class="card">Tidak bisa membaca <code>projects/index.json</code>. Cek Pengaturan repo.<br><span class="mut">${esc(e.message)}</span></div>`; return; }
+  const cards = await Promise.all(idx.projects.map(async slug => {
+    try {
+      const p = JSON.parse((await readText(`projects/${slug}/project.json`)).text);
+      const shots = p.scenes.flatMap(s => s.shots); const done = shots.filter(s => s.status === 'klip_siap').length;
+      const cover = shots.find(s => s.keyframe)?.keyframe;
+      return `<div class="card proj" onclick="openProj('${slug}')">
+        ${cover ? `<img src="${mediaURL(`projects/${slug}/${cover}`)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:10px">` : ''}
+        <b>${esc(p.title)}</b><div class="mut" style="font-size:13px">${p.scenes.length} kalimat · ${shots.length} shot · ${done}/${shots.length} klip · ${(p.outputs || []).length} video</div>
+        <div class="bar"><div style="width:${shots.length ? 100 * done / shots.length : 0}%"></div></div></div>`;
+    } catch (e) { return `<div class="card">${esc(slug)}: <span class="mut">${esc(e.message)}</span></div>`; }
+  }));
+  app.innerHTML = `<div style="display:flex;align-items:center;margin-bottom:14px"><h2 style="margin:0;font-size:20px">Proyek</h2><span class="sp" style="flex:1"></span><button class="pri" onclick="dlgNew.showModal()">+ Proyek baru</button></div><div class="grid">${cards.join('')}</div>`;
+}
+
+/* ---------- satu proyek ---------- */
+async function openProj(slug, tab) {
+  if (state.dirty && !confirm('Ada perubahan belum disimpan. Buang?')) return;
+  state.slug = slug; state.tab = tab || state.tab; state.dirty = false; state.redone.clear();
+  history.replaceState(null, '', '#' + slug + '/' + state.tab);
+  $('#app').innerHTML = '<p class="mut">Memuat…</p>';
+  const r = await readText(`projects/${slug}/project.json`);
+  state.proj = JSON.parse(r.text); state.sha = r.sha;
+  $('#crumb').innerHTML = `<a href="#" onclick="home();return false" style="color:var(--mut);text-decoration:none">Studio Cerita</a> / ${esc(state.proj.title)}`;
+  render();
+}
+function shotsAll() { return state.proj.scenes.flatMap(sc => sc.shots.map(s => ({ ...s, _scene: sc.id }))); }
+function render() {
+  const p = state.proj, t = state.tab, all = shotsAll();
+  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean Flow'], ['hasil', 'Hasil video']];
+  let h = `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
+    <span style="flex:1"></span><button id="btnSave" class="${state.dirty ? 'pri' : ''}" onclick="save()">${state.dirty ? 'Simpan perubahan' : 'Tersimpan'}</button></div>`;
+  if (t === 'naskah') h += viewNaskah(p);
+  if (t === 'storyboard') h += viewStory(p);
+  if (t === 'antrean') h += viewQueue(p, all);
+  if (t === 'hasil') h += viewHasil(p);
+  $('#app').innerHTML = h;
+}
+function mark() { state.dirty = true; const b = $('#btnSave'); if (b) { b.className = 'pri'; b.textContent = 'Simpan perubahan'; } }
+function findShot(id) { for (const sc of state.proj.scenes) for (const s of sc.shots) if (s.id === id) return s; }
+function setShot(id, k, v) { const s = findShot(id); s[k] = (k === 'seconds' || k === 'start' || k === 'weight') ? Number(v) : v; mark(); }
+function setScene(i, k, v) { state.proj.scenes[i][k] = (k === 'speed' || k === 'pause') ? Number(v) : v; mark(); }
+function setProj(k, v) { state.proj[k] = v; mark(); }
+
+function viewNaskah(p) {
+  let h = `<div class="card" style="margin-bottom:14px"><b>Gaya visual (ditempel di depan setiap prompt gambar)</b>
+    <textarea rows="3" oninput="setProj('style_prefix',this.value)">${esc(p.style_prefix)}</textarea>
+    <b style="display:block;margin-top:10px">Karakter</b>
+    ${p.characters.map((c, i) => `<div class="row" style="display:flex;gap:8px;margin-top:6px"><input value="${esc(c.name)}" style="width:110px" oninput="state.proj.characters[${i}].name=this.value;mark()"><input value="${esc(c.desc)}" style="flex:1" oninput="state.proj.characters[${i}].desc=this.value;mark()"></div>`).join('')}
+    <button class="sm" style="margin-top:8px" onclick="state.proj.characters.push({id:'k'+Date.now(),name:'Nama',desc:'',ref:''});mark();render()">+ Karakter</button></div>
+    <div class="card"><div class="line mut" style="font-size:12px"><span>ID</span><span>Kalimat narasi</span><span>Mood</span><span>Speed</span><span>Jeda (dtk)</span></div>`;
+  p.scenes.forEach((sc, i) => {
+    h += `<div class="line"><b>${sc.id}</b><textarea rows="2" oninput="setScene(${i},'text',this.value)">${esc(sc.text)}</textarea>
+      <select onchange="setScene(${i},'mood',this.value)">${['tenang', 'sedih', 'tegang'].map(m => `<option ${m === sc.mood ? 'selected' : ''}>${m}</option>`).join('')}</select>
+      <input type="number" step="0.01" value="${sc.speed}" oninput="setScene(${i},'speed',this.value)"><input type="number" step="0.1" value="${sc.pause}" oninput="setScene(${i},'pause',this.value)"></div>`;
+  });
+  h += `<button class="sm" onclick="addScene()">+ Kalimat</button>
+    <p class="mut" style="font-size:13px">Mengubah teks narasi berarti narasi (audio/vo.wav dan timing.json) harus dibuat ulang lewat notebook Colab.</p></div>`;
+  return h;
+}
+function addScene() {
+  const n = state.proj.scenes.length + 1, id = 's' + String(n).padStart(2, '0');
+  state.proj.scenes.push({ id, mood: 'tenang', speed: 1, pause: 0.5, text: '', shots: [newShot(id + 'a')] }); mark(); render();
+}
+function newShot(id) { return { id, image_prompt: '', motion_prompt: '', model: 'veo-lite', seconds: 8, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' }; }
+
+function shotCard(s, sc) {
+  const base = `projects/${state.slug}/`;
+  const media = s.clip ? `<video src="${mediaURL(base + s.clip)}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" controls></video>`
+    : s.keyframe ? `<img src="${mediaURL(base + s.keyframe)}" loading="lazy">` : `<span class="mut">belum ada gambar</span>`;
+  return `<div class="shot"><div class="media">${media}</div><div class="body">
+    <div class="row"><b>${s.id}</b><span class="badge b-${s.status}">${STATUS[s.status] || s.status}</span></div>
+    <label class="mut">Prompt gambar</label><textarea oninput="setShot('${s.id}','image_prompt',this.value)">${esc(s.image_prompt)}</textarea>
+    <label class="mut">Prompt gerak</label><textarea oninput="setShot('${s.id}','motion_prompt',this.value)">${esc(s.motion_prompt)}</textarea>
+    <select style="width:100%" onchange="setShot('${s.id}','model',this.value)">${Object.entries(MODELS).map(([k, v]) => `<option value="${k}" ${k === s.model ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <div class="row"><span class="mut">durasi</span><input type="number" min="3" max="15" value="${s.seconds}" oninput="setShot('${s.id}','seconds',this.value)" title="Panjang klip yang dibuat">
+      <span class="mut">mulai</span><input type="number" step="0.1" min="0" value="${s.start}" oninput="setShot('${s.id}','start',this.value)" title="Ambil klip mulai detik ke-"></div>
+    <div class="row"><button class="sm" onclick="redo('${s.id}','klip')" title="Buat ulang klip saja">Ulang klip</button>
+      <button class="sm" onclick="redo('${s.id}','semua')" title="Buat ulang gambar dan klip">Ulang semua</button>
+      <button class="sm" onclick="delShot('${s.id}')">Hapus</button></div>
+    ${s.note ? `<div class="mut">${esc(s.note)}</div>` : ''}</div></div>`;
+}
+function viewStory(p) {
+  return p.scenes.map((sc, i) => `<div class="scene"><h3>${sc.id} <span class="mut" style="font-weight:400">· ${sc.mood}</span></h3>
+    <div class="mut" style="margin-bottom:8px">${esc(sc.text)}</div>
+    <div class="shots">${sc.shots.map(s => shotCard(s, sc)).join('')}</div>
+    <button class="sm" style="margin-top:8px" onclick="addShot(${i})">+ Shot</button></div>`).join('');
+}
+function addShot(i) { const sc = state.proj.scenes[i]; sc.shots.push(newShot(sc.id + 'abcdefgh'[sc.shots.length])); mark(); render(); }
+function delShot(id) { if (!confirm('Hapus shot ' + id + '?')) return; for (const sc of state.proj.scenes) sc.shots = sc.shots.filter(s => s.id !== id); mark(); render(); }
+function redo(id, what) {
+  const s = findShot(id); s.clip = ''; s.note = ''; state.redone.add(id);
+  if (what === 'semua') { s.keyframe = ''; s.status = 'menunggu'; } else s.status = s.keyframe ? 'gambar_siap' : 'menunggu';
+  mark(); render(); toast(id + ' masuk antrean lagi. Jangan lupa Simpan.');
+}
+
+function viewQueue(p, all) {
+  const c = k => all.filter(s => s.status === k).length, done = c('klip_siap');
+  const credit = all.filter(s => s.status !== 'klip_siap' && s.status !== 'dilewati').reduce((a, s) => a + (s.model === 'omni' ? 3 * s.seconds : 10), 0);
+  const q = all.filter(s => !['klip_siap', 'dilewati'].includes(s.status));
+  return `<div class="kpi">
+    <div class="card"><span class="mut">Klip siap</span><b>${done}/${all.length}</b></div>
+    <div class="card"><span class="mut">Menunggu gambar</span><b>${c('menunggu')}</b></div>
+    <div class="card"><span class="mut">Menunggu klip</span><b>${c('gambar_siap')}</b></div>
+    <div class="card"><span class="mut">Gagal</span><b style="color:var(--bad)">${c('gagal')}</b></div>
+    <div class="card"><span class="mut">Perkiraan kredit sisa</span><b>${credit}</b></div></div>
+    <div class="bar"><div style="width:${100 * done / all.length}%"></div></div>
+    <div class="card" id="worker"><span class="mut">Status worker VPS…</span></div><br>
+    <div class="card"><table><tr><th>#</th><th>Shot</th><th>Status</th><th>Model</th><th>Prompt gerak</th><th>Catatan</th></tr>
+    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${MODELS[s.model]} · ${s.seconds}s</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="6" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
+    </table></div>` + (setTimeout(loadWorker, 0), '');
+}
+async function loadWorker() {
+  const el = $('#worker'); if (!el) return;
+  try {
+    const w = JSON.parse((await readText('worker/status.json')).text);
+    const age = (Date.now() - Date.parse(w.last_seen)) / 60000;
+    el.innerHTML = `<b>Worker VPS:</b> <span class="badge ${age < 10 ? 'b-klip_siap' : 'b-gagal'}">${age < 10 ? 'aktif' : 'tidak aktif'}</span>
+      <span class="mut">terakhir terlihat ${Math.round(age)} menit lalu · ${esc(w.message || '')} ${w.current ? '· sedang: ' + esc(w.current) : ''}</span>`;
+  } catch { el.innerHTML = '<b>Worker VPS:</b> <span class="mut">belum pernah melapor (worker/status.json belum ada).</span>'; }
+}
+
+function viewHasil(p) {
+  const base = `projects/${state.slug}/`;
+  return `<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><button class="pri" onclick="rakit()">Rakit video sekarang</button>
+    <span class="mut" style="font-size:13px">Menjalankan GitHub Action: klip yang sudah ada dipakai, sisanya memakai gambar kunci. Selesai dalam beberapa menit.</span></div>
+    <div class="vids">${(p.outputs || []).map(o => `<div class="card"><video src="${mediaURL(base + o.file)}" controls preload="metadata" playsinline></video>
+      <b>${esc(o.label)}</b><div class="mut" style="font-size:13px">${esc(o.date)} · <a style="color:var(--blue)" href="${mediaURL(base + o.file)}" download>unduh</a></div></div>`).join('') || '<p class="mut">Belum ada video.</p>'}</div>`;
+}
+async function rakit() {
+  if (state.dirty) { toast('Simpan perubahan dulu.'); return; }
+  try {
+    await gh(`/repos/${cfg.repo}/actions/workflows/rakit.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: cfg.branch, inputs: { project: state.slug } }) });
+    toast('Perakitan dimulai. Cek lagi tab ini dalam 3–5 menit.', 5000);
+  } catch (e) { toast('Gagal: ' + e.message, 6000); }
+}
+
+async function save() {
+  if (!state.dirty) return;
+  try {
+    const fresh = cfg.token ? await readText(`projects/${state.slug}/project.json`) : null;
+    if (fresh && fresh.sha !== state.sha) {
+      // worker mengubah file sementara kita mengedit: gabungkan status/hasil worker ke edit kita
+      // (shot yang kamu "Ulang" tetap mengikuti pilihanmu; shot lain mengambil hasil terbaru dari worker)
+      const remote = JSON.parse(fresh.text);
+      for (const sc of remote.scenes) for (const r of sc.shots) {
+        const s = findShot(r.id);
+        if (s && !state.redone.has(r.id)) for (const k of ['keyframe', 'clip', 'status', 'note']) s[k] = r[k];
+      }
+      state.proj.outputs = remote.outputs; state.sha = fresh.sha;
+    }
+    state.sha = await writeText(`projects/${state.slug}/project.json`, JSON.stringify(state.proj, null, 1), state.sha, `Dashboard: ubah ${state.slug}`);
+    state.dirty = false; state.redone.clear(); render(); toast('Tersimpan ke GitHub.');
+  } catch (e) { if (e.message !== 'no token') toast('Gagal menyimpan: ' + e.message, 6000); }
+}
+
+/* ---------- proyek baru & pengaturan ---------- */
+$('#btnMkNew').onclick = async () => {
+  const title = $('#newTitle').value.trim(), slug = $('#newSlug').value.trim();
+  if (!title || !/^[a-z0-9-]+$/.test(slug)) { toast('Isi judul dan slug yang valid.'); return; }
+  try {
+    const tpl = { slug, title, aspect: '9:16', language: 'id', style_prefix: '', characters: [], voice: { engine: 'omnivoice', instruct: 'male, young adult, low pitch', audio: 'audio/vo.wav', timing: 'audio/timing.json' }, scenes: [{ id: 's01', mood: 'tenang', speed: 1, pause: 0.5, text: '', shots: [newShot('s01a')] }], outputs: [] };
+    await writeText(`projects/${slug}/project.json`, JSON.stringify(tpl, null, 1), null, `Proyek baru: ${title}`);
+    const idx = await readText('projects/index.json'); const j = JSON.parse(idx.text); j.projects.unshift(slug);
+    await writeText('projects/index.json', JSON.stringify(j, null, 1), idx.sha, `Daftarkan ${slug}`);
+    dlgNew.close(); openProj(slug, 'naskah');
+  } catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
+};
+$('#btnSet').onclick = () => { $('#setRepo').value = cfg.repo; $('#setBranch').value = cfg.branch; $('#setToken').value = cfg.token; dlgSet.showModal(); };
+$('#btnSaveSet').onclick = () => {
+  cfg.repo = $('#setRepo').value.trim(); cfg.branch = $('#setBranch').value.trim() || 'main'; cfg.token = $('#setToken').value.trim();
+  setLS('repo', cfg.repo); setLS('branch', cfg.branch); setLS('token', cfg.token); dlgSet.close(); showWho(); route();
+};
+function showWho() { $('#who').textContent = (cfg.repo || 'repo belum diatur') + (cfg.token ? ' · bisa edit' : ' · hanya baca'); }
+function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug ? openProj(slug, tab) : home(); }
+window.addEventListener('beforeunload', e => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+showWho(); route();
+</script>
+</body>
+</html>
