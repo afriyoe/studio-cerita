@@ -328,8 +328,12 @@ const JOB_ST = { menunggu: 'b-menunggu', dikerjakan: 'b-dikerjakan', selesai: 'b
 async function ideaPage() {
   state.slug = null; $('#crumb').textContent = 'Studio Cerita · Ide cerita';
   const app = $('#app'); app.innerHTML = '<p class="mut">Memuat…</p>';
-  let jobs = { jobs: [] }, worker = null, batches = [];
+  let jobs = { jobs: [] }, worker = null, batches = [], conf = {}, ttStat = null;
   try { jobs = JSON.parse((await readText('jobs/chatgpt.json')).text); } catch { }
+  try { conf = JSON.parse((await readText('config.json')).text); } catch { }
+  try { ttStat = JSON.parse((await readText('refs/tiktok_status.json')).text); } catch { }
+  state.conf = conf;
+  const tok = conf.tokoh_utama || { nama: 'Orna', visual_en: '' }, akun = (conf.tiktok && conf.tiktok.akun) || [];
   try { worker = JSON.parse((await readText('worker/chatgpt.json')).text); } catch { }
   try {
     const list = await gh(`/repos/${cfg.repo}/contents/ideas?ref=${cfg.branch}`);
@@ -341,14 +345,33 @@ async function ideaPage() {
   let h = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0 0 6px;font-size:18px">Minta 5 ide cerita baru</h2>
     <p class="mut" style="margin:0 0 10px;font-size:13px">Dikerjakan oleh pekerja ChatGPT di VPS (Tampermonkey, <code>chatgpt.com/?cerita</code>). Video referensi opsional: dianalisis dulu oleh GitHub Action (frame, tempo potongan, transkrip), lalu ChatGPT membuat 5 ide baru yang terinspirasi gayanya.</p>
     <label class="mut" style="font-size:13px">Tema / arah (opsional)</label><input id="ideTema" style="width:100%" placeholder="mis. superpower, keluarga, plot twist yang mengharukan">
-    <label class="mut" style="font-size:13px;display:block;margin-top:10px">Video referensi (opsional, maks 45 MB)</label><input id="ideVid" type="file" accept="video/*">
-    <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><button class="pri" id="btnIde">Minta 5 ide</button><span id="ideMsg" class="mut" style="font-size:13px"></span></div></div>
+    <label class="mut" style="font-size:13px;display:block;margin-top:12px">Sumber referensi</label>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 8px">
+      <label><input type="radio" name="src" value="none" checked onchange="srcUI()"> Tanpa referensi</label>
+      <label><input type="radio" name="src" value="video" onchange="srcUI()"> Unggah video</label>
+      <label><input type="radio" name="src" value="tiktok" onchange="srcUI()"> Akun TikTok</label></div>
+    <div id="srcVideo" style="display:none"><input id="ideVid" type="file" accept="video/*"> <span class="mut" style="font-size:12px">maks 45 MB</span></div>
+    <div id="srcTiktok" style="display:none"><select id="ideAkun"><option value="acak">Acak dari semua akun</option>${akun.map(a => `<option value="${esc(a)}">@${esc(a)}</option>`).join('')}</select>
+      <span class="mut" style="font-size:12px">Video terpopuler yang belum pernah dipakai dari akun itu diambil otomatis.</span>${akun.length ? '' : ' <span style="color:var(--warn);font-size:12px">Belum ada akun, tambahkan di bawah.</span>'}</div>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><button class="pri" id="btnIde">Minta 5 ide</button><span id="ideMsg" class="mut" style="font-size:13px"></span></div>
+    <p class="mut" style="font-size:12px;margin:10px 0 0">Tokoh utama semua cerita baru: <b>${esc(tok.nama)}</b>${tok.visual_en ? '' : ' <span style="color:var(--warn)">(penampilannya belum diisi, lihat Pengaturan cerita di bawah)</span>'}.</p></div>
+    <div class="grid" style="margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="card"><b>Akun TikTok referensi</b>
+        <div style="display:flex;gap:6px;margin:8px 0"><input id="ttNew" style="flex:1;min-width:0" placeholder="@username atau link profil TikTok"><button class="sm" onclick="addAkun()">Tambah</button></div>
+        ${akun.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)"><a style="color:var(--blue)" target="_blank" href="https://www.tiktok.com/@${esc(a)}">@${esc(a)}</a><button class="sm" onclick="delAkun('${esc(a)}')">Hapus</button></div>`).join('') || '<p class="mut" style="font-size:13px">Belum ada akun.</p>'}
+        <label style="display:block;margin-top:10px;font-size:13px"><input type="checkbox" id="ttDaily" ${conf.tiktok && conf.tiktok.otomatis_harian ? 'checked' : ''} onchange="setDaily(this.checked)"> Otomatis tiap hari (08:17 WIB) ambil 1 referensi acak dan buat 5 ide</label>
+        ${ttStat ? `<p class="mut" style="font-size:12px;margin:8px 0 0">Terakhir: <span style="color:${ttStat.ok ? 'var(--ok)' : 'var(--bad)'}">${esc(ttStat.pesan)}</span> (${esc((ttStat.waktu || '').replace('T', ' ').slice(0, 16))} UTC)</p>` : ''}</div>
+      <div class="card"><b>Pengaturan cerita</b>
+        <label class="mut" style="font-size:13px;display:block;margin-top:8px">Nama tokoh utama</label><input id="tokNama" value="${esc(tok.nama)}" style="width:100%">
+        <label class="mut" style="font-size:13px;display:block;margin-top:8px">Penampilan avatar (bahasa Inggris, dipakai di semua prompt gambar)</label>
+        <textarea id="tokVis" rows="3" placeholder="e.g. blocky avatar girl, long pink hair with bangs, oversized black hoodie with ORNA logo, white sneakers">${esc(tok.visual_en || '')}</textarea>
+        <button class="sm" style="margin-top:8px" onclick="saveTokoh()">Simpan</button></div></div>
     <div class="card" style="margin-bottom:16px"><b>Pekerja ChatGPT:</b> ${worker ? `<span class="badge ${age < 20 ? 'b-klip_siap' : 'b-gagal'}">${age < 20 ? 'aktif' : 'tidak aktif'}</span> <span class="mut">terakhir ${Math.round(age)} menit lalu · ${esc(worker.message)} ${worker.current ? '· ' + esc(worker.current) : ''}</span>` : '<span class="mut">belum pernah melapor</span>'}
     <table style="margin-top:10px"><tr><th>Tugas</th><th>Jenis</th><th>Status</th><th>Hasil / catatan</th></tr>
     ${jobs.jobs.slice(-10).reverse().map(j => `<tr><td>${esc(j.id)}</td><td>${j.type === 'naskah' ? 'naskah + storyboard' : '5 ide' + (j.ref ? ' (referensi)' : '')}</td><td><span class="badge ${JOB_ST[j.status] || ''}">${esc(j.status)}</span></td>
       <td class="mut">${j.result && j.result.startsWith('projects/') ? `<a style="color:var(--blue)" href="#${j.result.split('/')[1]}/naskah" onclick="setTimeout(route,0)">buka proyek</a>` : esc(j.result || j.note || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="mut">Belum ada tugas.</td></tr>'}</table></div>`;
   for (const b of batches) {
-    h += `<h3 style="margin:22px 0 4px;font-size:16px">${esc(b.tema || 'Tanpa tema')} ${b.ref ? '<span class="badge b-gambar_siap">dari video referensi</span>' : ''} <span class="mut" style="font-weight:400;font-size:13px">${esc((b.created || '').slice(0, 16).replace('T', ' '))}</span></h3><div class="grid">`;
+    h += `<h3 style="margin:22px 0 4px;font-size:16px">${esc(b.tema || 'Tanpa tema')} ${b.ref ? `<span class="badge b-gambar_siap">referensi: ${esc(b.sumber || 'video')}</span>` : ''} <span class="mut" style="font-weight:400;font-size:13px">${esc((b.created || '').slice(0, 16).replace('T', ' '))}</span></h3><div class="grid">`;
     b.ideas.forEach((it, i) => {
       const nj = naskahJob(b.file, i);
       h += `<div class="card"><b style="font-size:15px">${i + 1}. ${esc(it.judul)}</b>
@@ -361,10 +384,31 @@ async function ideaPage() {
   app.innerHTML = h;
   $('#btnIde').onclick = requestIdeas;
 }
+function srcUI() {
+  const v = document.querySelector('input[name=src]:checked').value;
+  $('#srcVideo').style.display = v === 'video' ? '' : 'none'; $('#srcTiktok').style.display = v === 'tiktok' ? '' : 'none';
+}
+const normAkun = s => { s = (s || '').trim(); const m = s.match(/tiktok\.com\/@([\w.\-]+)/); return (m ? m[1] : s.replace(/^@/, '').split(/[/?]/)[0]).trim(); };
+async function editConf(fn, msg) {
+  try { await updateJSON('config.json', d => { d = d || {}; d.tokoh_utama = d.tokoh_utama || { nama: 'Orna', visual_en: '' }; d.tiktok = d.tiktok || { akun: [], otomatis_harian: false, jumlah_dicek: 15 }; fn(d); return d; }, msg); toast('Tersimpan.'); ideaPage(); }
+  catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
+}
+function addAkun() { const a = normAkun($('#ttNew').value); if (!/^[\w.\-]{2,}$/.test(a)) { toast('Isi username atau link profil TikTok.'); return; } editConf(d => { if (!d.tiktok.akun.includes(a)) d.tiktok.akun.push(a); }, `Tambah akun TikTok @${a}`); }
+function delAkun(a) { if (confirm('Hapus @' + a + ' dari daftar?')) editConf(d => { d.tiktok.akun = d.tiktok.akun.filter(x => x !== a); }, `Hapus akun TikTok @${a}`); }
+function setDaily(on) { editConf(d => { d.tiktok.otomatis_harian = on; }, `Referensi TikTok harian: ${on ? 'aktif' : 'mati'}`); }
+function saveTokoh() { const nama = $('#tokNama').value.trim() || 'Orna', vis = $('#tokVis').value.trim(); editConf(d => { d.tokoh_utama.nama = nama; d.tokoh_utama.visual_en = vis; }, `Tokoh utama: ${nama}`); }
 async function requestIdeas() {
-  const tema = $('#ideTema').value.trim(), f = $('#ideVid').files[0], msg = $('#ideMsg');
+  const tema = $('#ideTema').value.trim(), msg = $('#ideMsg'), src = document.querySelector('input[name=src]:checked').value;
+  const f = src === 'video' ? $('#ideVid').files[0] : null;
   const id = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
   try {
+    if (src === 'video' && !f) { toast('Pilih file video dulu.'); return; }
+    if (src === 'tiktok') {
+      if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
+      await gh(`/repos/${cfg.repo}/actions/workflows/tiktok.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: cfg.branch, inputs: { akun: $('#ideAkun').value, tema } }) });
+      msg.textContent = 'Action Referensi TikTok berjalan (±3–6 menit): ambil video, analisis, lalu tugas 5 ide masuk antrean otomatis.';
+      setTimeout(ideaPage, 4000); return;
+    }
     if (f) {
       if (f.size > 45e6) { toast('Video terlalu besar (maks 45 MB). Potong atau kompres dulu.'); return; }
       msg.textContent = 'Mengunggah video…';

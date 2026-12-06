@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.0.2
+// @version      1.1.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -21,11 +21,18 @@
   /* ================= bagian murni (bisa diuji tanpa browser) ================= */
   const STYLE_DEFAULT = 'Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.';
 
-  function promptIde(job, ref) {
+  function tokohText(tokoh) {
+    const t = tokoh || { nama: 'Orna' };
+    return `TOKOH UTAMA SELALU bernama "${t.nama}" dan dialah narator ("aku") di setiap cerita` +
+      (t.visual_en ? ` (penampilan avatar ${t.nama}: ${t.visual_en})` : '') + `. Tokoh lain boleh ditambahkan dengan nama orisinal.`;
+  }
+
+  function promptIde(job, ref, tokoh, meta) {
     let p = `Kamu penulis cerita video pendek TikTok berbahasa Indonesia dengan gaya animasi 3D karakter avatar blok (seperti avatar game blok). Buat 5 ide cerita BARU yang orisinal`;
     if (job.tema) p += ` dengan tema/arah: "${job.tema}"`;
-    p += '.\n\n';
+    p += '.\n' + tokohText(tokoh) + '\n\n';
     if (ref) {
+      if (meta && meta.sumber === 'tiktok') p += `Referensi berasal dari video TikTok @${meta.akun} (${meta.views || '?'} tayangan). Keterangan videonya: "${String(meta.deskripsi || '').slice(0, 400)}".\n`;
       p += `Sebagai REFERENSI GAYA, ini analisis sebuah video (gambar terlampir berisi cuplikan frame berurutan dari kiri-atas ke kanan-bawah):\n` +
         `- Durasi: ${ref.duration} detik, ${ref.cuts} potongan gambar, rata-rata ${ref.median_shot} detik per shot.\n` +
         (ref.transcript ? `- Transkrip narasi: """${ref.transcript.slice(0, 3500)}"""\n` : '') +
@@ -37,9 +44,9 @@
     return p;
   }
 
-  function promptNaskah(idea) {
+  function promptNaskah(idea, tokoh) {
     return `Tulis naskah lengkap untuk ide cerita ini:\n${JSON.stringify(idea, null, 1)}\n\n` +
-      `Aturan:\n- 14–16 kalimat narasi orang pertama dalam bahasa Indonesia lisan yang emosional, total ±220 kata (±90 detik dibacakan).\n` +
+      `Aturan:\n- ${tokohText(tokoh)}\n- 14–16 kalimat narasi orang pertama dalam bahasa Indonesia lisan yang emosional, total ±220 kata (±90 detik dibacakan).\n` +
       `- Kalimat pertama adalah hook. Akhiri dengan twist/kalimat penutup yang membekas.\n` +
       `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.3–1.5 detik (jeda sesudah kalimat).\n` +
       `- Boleh memakai tag suara di awal kalimat seperlunya (maksimal 3): [sigh], [laughter], [surprise-oh], [surprise-ah].\n` +
@@ -48,9 +55,11 @@
       `{"title":"","slug":"huruf-kecil-pakai-tanda-minus","characters":[{"id":"","name":"","desc":""}],"scenes":[{"id":"s01","mood":"tenang","speed":0.95,"pause":0.5,"text":""}]}`;
   }
 
-  function promptStoryboard(style) {
+  function promptStoryboard(style, tokoh) {
+    const t = tokoh || { nama: 'Orna' };
     return `Sekarang buat storyboard untuk naskah tadi. Untuk SETIAP kalimat buat 2–3 shot (total 30–36 shot; tiap shot tampil ±2,5–3 detik).\n` +
       `Gaya visual seluruh video: ${style}\n` +
+      `Tokoh utama bernama ${t.nama}` + (t.visual_en ? `, penampilannya selalu: ${t.visual_en}` : '') + `. Tulis namanya ("${t.nama}") di image_prompt setiap shot tempat ia tampil.\n` +
       `Tiap shot berisi:\n- "image_prompt": bahasa Inggris, deskripsi SATU frame vertikal 9:16 (subjek, latar, cahaya, sudut kamera). Sebut nama tokoh persis seperti di "characters" bila tampil.\n` +
       `- "motion_prompt": bahasa Inggris, gerakan subjek + gerakan kamera selama klip.\n` +
       `- "model": "omni" untuk aksi atau efek besar (maksimal 8 shot), selain itu "veo-lite".\n` +
@@ -74,7 +83,7 @@
   const slugify = s => String(s || 'cerita').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'cerita';
 
-  function buildProject(naskah, sb, existingSlugs, ideaSource) {
+  function buildProject(naskah, sb, existingSlugs, ideaSource, tokoh) {
     let slug = slugify(naskah.slug || naskah.title), n = 2;
     while (existingSlugs.includes(slug)) slug = slugify(naskah.slug || naskah.title) + '-' + n++;
     const byScene = {};
@@ -96,7 +105,14 @@
     if (!scenes.length) throw new Error('Naskah tidak berisi kalimat');
     return {
       slug, title: String(naskah.title || slug), aspect: '9:16', language: 'id', style_prefix: STYLE_DEFAULT,
-      characters: (naskah.characters || []).map((c, i) => ({ id: slugify(c.id || c.name || 'tokoh' + i), name: String(c.name || c.id || 'Tokoh'), desc: String(c.desc || ''), ref: '' })),
+      characters: (() => {
+        const t = tokoh || { nama: 'Orna' };
+        const list = (naskah.characters || []).map((c, i) => ({ id: slugify(c.id || c.name || 'tokoh' + i), name: String(c.name || c.id || 'Tokoh'), desc: String(c.desc || ''), ref: '' }));
+        let main = list.find(c => c.name.toLowerCase() === String(t.nama).toLowerCase());
+        if (!main) { main = { id: slugify(t.nama), name: t.nama, desc: '', ref: '' }; list.unshift(main); }
+        if (t.visual_en) main.desc = t.visual_en; // penampilan tokoh utama selalu dari pengaturan
+        return [main, ...list.filter(c => c !== main)];
+      })(),
       voice: { engine: 'omnivoice', instruct: 'male, young adult, low pitch', audio: 'audio/vo.wav', timing: 'audio/timing.json' },
       source: ideaSource || null, scenes, outputs: []
     };
@@ -224,9 +240,15 @@
   }
 
   /* ---- tugas ---- */
+  async function tokohUtama() {
+    try { const c = (await readJSON('config.json')).data; return (c && c.tokoh_utama && c.tokoh_utama.nama) ? c.tokoh_utama : { nama: 'Orna' }; }
+    catch (e) { return { nama: 'Orna' }; }
+  }
   async function doIde(job) {
-    let ref = null;
+    let ref = null, meta = null;
+    const tokoh = await tokohUtama();
     if (job.ref) {
+      meta = (await readJSON(`refs/${job.ref}/meta.json`)).data;
       const a = (await readJSON(`refs/${job.ref}/analisis.json`)).data;
       if (!a) throw new Error('Analisis referensi belum ada');
       ref = a;
@@ -234,8 +256,8 @@
       for (const s of a.sheets || []) { const b = await rawBlob(`refs/${job.ref}/${s}`); files.push(new File([b], s, { type: 'image/jpeg' })); }
       if (files.length) { log('Melampirkan ' + files.length + ' lembar frame referensi…'); await attach(files); }
     }
-    const res = await askJSON(promptIde(job, ref), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); });
-    const out = { id: job.id, tema: job.tema || '', ref: job.ref || '', created: new Date().toISOString(), ideas: res.ideas.slice(0, 5) };
+    const res = await askJSON(promptIde(job, ref, tokoh, meta), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); });
+    const out = { id: job.id, tema: job.tema || '', ref: job.ref || '', sumber: meta && meta.sumber === 'tiktok' ? '@' + meta.akun : (job.ref ? 'video unggahan' : ''), created: new Date().toISOString(), ideas: res.ideas.slice(0, 5) };
     await writeJSON(`ideas/${job.id}.json`, out, null, `Ide cerita ${job.id}`);
     return `ideas/${job.id}.json`;
   }
@@ -244,11 +266,12 @@
     const idea = batch && batch.ideas[job.idea_index];
     if (!idea) throw new Error('Ide yang dipilih tidak ditemukan');
     log('Menulis naskah: ' + idea.judul);
-    const naskah = await askJSON(promptNaskah(idea), j => { if (!Array.isArray(j.scenes) || j.scenes.length < 6) throw new Error('kalimat terlalu sedikit'); });
+    const tokoh = await tokohUtama();
+    const naskah = await askJSON(promptNaskah(idea, tokoh), j => { if (!Array.isArray(j.scenes) || j.scenes.length < 6) throw new Error('kalimat terlalu sedikit'); });
     log(naskah.scenes.length + ' kalimat. Membuat storyboard…');
-    const sb = await askJSON(promptStoryboard(STYLE_DEFAULT), j => { if (!Array.isArray(j.storyboard) || !j.storyboard.length) throw new Error('storyboard kosong'); });
+    const sb = await askJSON(promptStoryboard(STYLE_DEFAULT, tokoh), j => { if (!Array.isArray(j.storyboard) || !j.storyboard.length) throw new Error('storyboard kosong'); });
     const idx = await readJSON('projects/index.json');
-    const proj = buildProject(naskah, sb, idx.data ? idx.data.projects : [], { idea_file: job.idea_file, idea_index: job.idea_index, judul: idea.judul });
+    const proj = buildProject(naskah, sb, idx.data ? idx.data.projects : [], { idea_file: job.idea_file, idea_index: job.idea_index, judul: idea.judul }, tokoh);
     await writeJSON(`projects/${proj.slug}/project.json`, proj, null, `Proyek baru dari ChatGPT: ${proj.title}`);
     await update('projects/index.json', d => { d = d || { projects: [] }; if (!d.projects.includes(proj.slug)) d.projects.unshift(proj.slug); return d; }, `Daftarkan ${proj.slug}`);
     return `projects/${proj.slug}`;

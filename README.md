@@ -46,6 +46,8 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 3. Di dashboard → **Ide cerita**, isi tema (opsional), lalu:
    - **tanpa video**: tugas "5 ide" langsung masuk antrean;
    - **dengan video referensi** (maks 45 MB): Action *Analisis referensi* membuat 3 lembar frame, statistik potongan, dan transkrip. Setelah itu tugas 5 ide masuk antrean otomatis, dan ChatGPT menerima lembar frame dan transkripnya sebagai referensi gaya.
+   - **dari akun TikTok**: daftarkan username atau link profil di kartu *Akun TikTok referensi*. Action *Referensi TikTok* (yt-dlp) mengambil video paling banyak ditonton di antara 15 video terbaru yang belum pernah dipakai, menganalisisnya, lalu membuat tugas 5 ide. Bisa dijalankan manual, atau otomatis tiap hari (centang *Otomatis tiap hari*). Video TikTok-nya tidak disimpan di repo; yang disimpan hanya lembar frame dan analisis.
+   - Tokoh utama semua cerita baru adalah **Orna** (bisa diganti di *Pengaturan cerita*). Isi juga penampilan avatarnya supaya gambarnya selalu konsisten.
 4. Pilih salah satu dari 5 kartu → **Pilih & buat naskah**. ChatGPT menulis 14–16 kalimat narasi dan storyboard 30-an shot, lalu proyek baru muncul di halaman Proyek.
 
 ## Alur kerja satu video
