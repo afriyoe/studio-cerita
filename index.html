@@ -111,6 +111,7 @@ const b64e = s => btoa(unescape(encodeURIComponent(s)));
 const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
 async function gh(path, opt = {}) {
   const r = await fetch('https://api.github.com' + path, { cache: 'no-store', ...opt, headers: { Accept: 'application/vnd.github+json', ...(cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}), ...(opt.headers || {}) } });
+  if (r.status === 403 && /\/actions\//.test(path)) throw new Error('Token belum punya izin Actions. Di GitHub: Settings → Developer settings → token-mu → Edit → Repository permissions → Actions: Read and write → Update.');
   if (!r.ok && r.status !== 204) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
   return r.status === 204 ? null : r.json();
 }
@@ -133,7 +134,7 @@ const mediaURL = p => p ? (location.hostname.endsWith('github.io') || !cfg.repo 
 
 /* ---------- daftar proyek ---------- */
 async function home() {
-  state.slug = null; $('#crumb').textContent = 'Studio Cerita'; history.replaceState(null, '', location.pathname);
+  state.view = 'home'; state.slug = null; $('#crumb').textContent = 'Studio Cerita'; history.replaceState(null, '', location.pathname);
   const app = $('#app'); app.innerHTML = '<p class="mut">Memuat proyek…</p>';
   let idx;
   try { idx = JSON.parse((await readText('projects/index.json')).text); }
@@ -154,6 +155,7 @@ async function home() {
 
 /* ---------- satu proyek ---------- */
 async function openProj(slug, tab) {
+  state.view = 'proj';
   if (state.dirty && !confirm('Ada perubahan belum disimpan. Buang?')) return;
   state.slug = slug; state.tab = tab || state.tab; state.dirty = false; state.redone.clear();
   history.replaceState(null, '', '#' + slug + '/' + state.tab);
@@ -315,7 +317,7 @@ function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug =
 
 /* ---------- Suara narator ---------- */
 async function voicePage() {
-  state.slug = null; $('#crumb').textContent = 'Studio Cerita · Suara narator';
+  state.view = 'suara'; state.slug = null; $('#crumb').textContent = 'Studio Cerita · Suara narator';
   const app = $('#app'); app.innerHTML = '<p class="mut">Memuat…</p>';
   let conf = {}, kand = null;
   try { conf = JSON.parse((await readText('config.json')).text); } catch { }
@@ -402,7 +404,12 @@ function jobSource(j) {
 }
 async function ideaPage() {
   state.slug = null; $('#crumb').textContent = 'Studio Cerita · Ide cerita';
-  const app = $('#app'); app.innerHTML = '<p class="mut">Memuat…</p>';
+  const app = $('#app');
+  // muat ulang tanpa mengosongkan layar: simpan isian & posisi gulir, tampilkan lagi setelah data baru siap
+  const again = state.view === 'ide' && $('#btnIde');
+  const keep = again ? { tema: $('#ideTema').value, src: (document.querySelector('input[name=src]:checked') || {}).value, akun: $('#ideAkun') && $('#ideAkun').value, tt: $('#ttNew') && $('#ttNew').value, msg: $('#ideMsg') && $('#ideMsg').textContent, y: scrollY } : null;
+  if (!again) app.innerHTML = '<p class="mut">Memuat…</p>';
+  state.view = 'ide';
   let jobs = { jobs: [] }, worker = null, batches = [], conf = {}, ttStat = null;
   try { jobs = JSON.parse((await readText('jobs/chatgpt.json')).text); } catch { }
   try { conf = JSON.parse((await readText('config.json')).text); } catch { }
@@ -458,8 +465,25 @@ async function ideaPage() {
     });
     h += '</div>';
   }
+  if (state.view !== 'ide') return; // pengguna sudah pindah halaman
   app.innerHTML = h;
   $('#btnIde').onclick = requestIdeas;
+  if (keep) {
+    $('#ideTema').value = keep.tema || '';
+    const r = keep.src && document.querySelector(`input[name=src][value="${keep.src}"]`); if (r) { r.checked = true; srcUI(); }
+    if (keep.akun && $('#ideAkun')) $('#ideAkun').value = keep.akun;
+    if (keep.tt && $('#ttNew')) $('#ttNew').value = keep.tt;
+    if (keep.msg) $('#ideMsg').textContent = keep.msg;
+    scrollTo(0, keep.y);
+  }
+  // perbarui status tugas otomatis tiap 20 detik selama halaman ini terbuka (tanpa berkedip)
+  clearTimeout(state.ideTimer);
+  const tick = () => {
+    if (state.view !== 'ide') return;
+    const busy = (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) || document.querySelector('dialog[open]');
+    if (busy) state.ideTimer = setTimeout(tick, 20000); else ideaPage();
+  };
+  state.ideTimer = setTimeout(tick, 20000);
 }
 function srcUI() {
   const v = document.querySelector('input[name=src]:checked').value;

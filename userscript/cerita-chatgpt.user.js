@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.2.1
+// @version      1.3.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -194,13 +194,22 @@
   // tombol kirim: cari yang terlihat dan paling dekat dengan kolom pesan (ChatGPT kadang punya beberapa kolom tersembunyi)
   const isSend = x => visible(x) && (x.getAttribute('data-testid') === 'send-button' || x.id === 'composer-submit-button' || /^(kirim|send)/i.test(x.getAttribute('aria-label') || ''));
   const sendBtn = () => { let r = composer(); for (let i = 0; i < 8 && r; i++) { r = r.parentElement; const b = r && [...r.querySelectorAll('button')].find(isSend); if (b) return b; } return [...document.querySelectorAll('button')].find(isSend) || null; };
-  // tombol stop: hanya yang memang tombol "hentikan membuat jawaban" (bukan tombol lain yang kebetulan berlabel Stop/Hentikan)
+  // tombol stop: tombol kirim ChatGPT berubah label jadi "Berhenti membuat" (data-stop-label) saat jawaban sedang ditulis
   const stopBtn = () => [...document.querySelectorAll('[data-testid="stop-button"], button[aria-label]')].find(b => visible(b) &&
-    (b.getAttribute('data-testid') === 'stop-button' || /^(stop (streaming|generating)|hentikan (streaming|membuat|menghasilkan|pembuatan))/i.test(b.getAttribute('aria-label') || ''))) || null;
+    (b.getAttribute('data-testid') === 'stop-button' || (b.hasAttribute('data-stop-label') && b.getAttribute('aria-label') === b.getAttribute('data-stop-label')) ||
+     /^(stop (streaming|generating)|hentikan (streaming|membuat|menghasilkan|pembuatan)|berhenti membuat)/i.test(b.getAttribute('aria-label') || ''))) || null;
+  // jawaban ChatGPT: tampilan baru = li[data-message-role=assistant]; tampilan lama = [data-message-author-role=assistant]
   const answers = () => {
-    for (const sel of ['[data-message-author-role="assistant"]', 'article[data-turn="assistant"]', '.markdown']) { const a = [...document.querySelectorAll(sel)]; if (a.length) return a; }
+    for (const sel of ['li[data-message-role="assistant"]', '[data-message-author-role="assistant"]', 'article[data-turn="assistant"]']) { const a = [...document.querySelectorAll(sel)]; if (a.length) return a; }
     return [];
   };
+  // teks jawaban: kalau ada blok kode JSON, ambil isinya apa adanya (innerText ikut membawa label "json"/"Salin")
+  const answerText = a => {
+    if (!a) return '';
+    const codes = [...a.querySelectorAll('code')].map(c => c.textContent.trim()).filter(t => t.startsWith('{') || t.startsWith('['));
+    return codes.length ? '```json\n' + codes[codes.length - 1] + '\n```' : a.innerText;
+  };
+  const isComplete = a => !!a && a.hasAttribute('data-message-complete');
 
   async function waitFor(fn, ms, what) {
     const t0 = Date.now();
@@ -218,23 +227,24 @@
   const PKEY = 'sc_job';
   const prog = { get: () => { try { return JSON.parse(sessionStorage.getItem(PKEY) || 'null'); } catch (e) { return null; } },
     set: v => sessionStorage.setItem(PKEY, JSON.stringify(v)), clear: () => sessionStorage.removeItem(PKEY) };
-  const freshChat = () => location.pathname === '/' && !document.querySelector('[data-message-author-role]');
+  const freshChat = () => location.pathname === '/' && !document.querySelector('[data-message-author-role], [data-message-role]');
 
   async function typeAndSend(text) {
     const box = await waitFor(composer, 30000, 'kolom pesan');
     box.focus();
-    if (box.tagName === 'TEXTAREA') {
-      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(box, text);
-      box.dispatchEvent(new Event('input', { bubbles: true }));
-    } else {
-      document.execCommand('selectAll', false, null); document.execCommand('insertText', false, text);
+    if (box.tagName === 'TEXTAREA' && box.select) box.select();
+    document.execCommand('selectAll', false, null);
+    const okIns = document.execCommand('insertText', false, text);
+    if (!okIns || !(box.value || box.innerText || '').includes(text.slice(0, 20))) {
+      if (box.tagName === 'TEXTAREA') { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(box, text); box.dispatchEvent(new Event('input', { bubbles: true })); }
+      else box.innerText = text;
     }
     const before = answers().length;
     await sleep(800);
     const btn = await waitFor(() => { const b = sendBtn(); return b && !b.disabled ? b : null; }, 20000, 'tombol kirim').catch(() => null);
     if (btn) btn.click();
     await sleep(2000);
-    const sent = () => answers().length > before || stopBtn() || !(box.innerText || box.value || '').trim();
+    const sent = () => answers().length > before || stopBtn() || !(box.value || box.innerText || '').trim() || location.pathname !== '/';
     if (!sent()) {
       log('Tombol kirim tidak bereaksi, mencoba Enter…');
       box.focus(); box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
@@ -246,17 +256,17 @@
   // tunggu balasan ke-(before+1) selesai: tombol stop hilang & teks berhenti berubah 5 detik
   async function waitAnswer(before) {
     await waitFor(() => answers().length > before || stopBtn(), 90000, 'balasan dimulai');
-    // selesai bila teks berhenti berubah 5 detik & tidak ada tombol stop, ATAU teks diam 20 detik (apa pun tombolnya)
+    // selesai bila ChatGPT menandai jawabannya complete & teks diam 2 dtk, atau diam 5 dtk tanpa tombol stop, atau diam 20 dtk
     let last = '', stable = 0; const t0 = Date.now();
     while (Date.now() - t0 < ANSWER_TIMEOUT_MS) {
       await sleep(1000);
-      const a = answers().at(-1); const t = a ? a.innerText : '';
-      if (answers().length > before && t && t === last) stable++; else stable = 0;
-      if ((stable >= 5 && !stopBtn()) || stable >= 20) return t;
+      const a = answers().at(-1); const t = answers().length > before ? answerText(a) : '';
+      if (t && t === last) stable++; else stable = 0;
+      if ((isComplete(a) && stable >= 2) || (stable >= 5 && !stopBtn()) || stable >= 20) return t;
       last = t;
     }
     const a = answers().at(-1);
-    throw new Error(`Waktu habis menunggu balasan (jawaban terbaca: ${answers().length}, sebelum: ${before}, tombol stop: ${stopBtn() ? (stopBtn().getAttribute('aria-label') || 'ya') : 'tidak'}, panjang teks: ${a ? a.innerText.length : 0})`);
+    throw new Error(`Waktu habis menunggu balasan (jawaban terbaca: ${answers().length}, sebelum: ${before}, tombol stop: ${stopBtn() ? (stopBtn().getAttribute('aria-label') || 'ya') : 'tidak'}, panjang teks: ${answerText(a).length})`);
   }
   /* satu langkah tanya-jawab yang bisa dilanjutkan: kirim sekali, simpan hasilnya di progres */
   async function step(p, key, text, check, beforeSend) {
