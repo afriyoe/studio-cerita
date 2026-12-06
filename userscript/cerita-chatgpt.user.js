@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.0.0
+// @version      1.0.1
+// @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
+// @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
 // @match        https://chatgpt.com/*
 // @grant        GM_getValue
@@ -99,7 +101,9 @@
   if (typeof module !== 'undefined') { module.exports = { promptIde, promptNaskah, promptStoryboard, extractJSON, buildProject, slugify }; return; }
 
   /* ================= bagian browser ================= */
-  if (!new URLSearchParams(location.search).has('cerita')) return;
+  // tab khusus: dibuka lewat chatgpt.com/?cerita; tetap dikenali walau ChatGPT mengganti alamat jadi /c/...
+  if (new URLSearchParams(location.search).has('cerita')) sessionStorage.setItem('orna_tab', 'cerita');
+  if (sessionStorage.getItem('orna_tab') !== 'cerita') return;
 
   const HOME = 'https://chatgpt.com/?cerita';
   const POLL_MS = 30000, HEARTBEAT_MS = 15 * 60000, ANSWER_TIMEOUT_MS = 6 * 60000;
@@ -253,6 +257,10 @@
         let job = null;
         await update('jobs/chatgpt.json', d => {
           d = d || { jobs: [] };
+          // tugas "dikerjakan" > 20 menit = macet (tab dimuat ulang / ChatGPT error) -> kembalikan ke antrean, maks 2x
+          for (const j of d.jobs) if (j.status === 'dikerjakan' && Date.now() - Date.parse(j.started || 0) > 20 * 60000) {
+            j.tries = (j.tries || 0) + 1; j.status = j.tries > 2 ? 'gagal' : 'menunggu'; j.note = 'macet, diulang otomatis';
+          }
           job = d.jobs.find(j => j.status === 'menunggu');
           if (!job) return undefined;
           job.status = 'dikerjakan'; job.started = new Date().toISOString(); return d;
