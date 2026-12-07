@@ -87,7 +87,13 @@
    ]
   }
  ],
- "outputs": [],
+ "outputs": [
+  {
+   "file": "output/video-20261207-1725.mp4",
+   "label": "Rakitan otomatis (3/3 shot berupa klip)",
+   "date": "2026-12-07"
+  }
+ ],
  "image_model": "byte-plus-seedream-5-5",
  "default_model": "vivix-w1",
  "worker": "flow",
