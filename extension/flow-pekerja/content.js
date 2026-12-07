@@ -138,33 +138,40 @@
     if (!r.ok) throw new Error('unduh hasil gagal ' + r.status);
     return r.arrayBuffer();
   }
-  async function unggahKeFlow(blob, nama) {
-    const dt = new DataTransfer(); dt.items.add(new File([blob], nama, { type: blob.type || 'image/jpeg' }));
-    const target = document.querySelector('main') || document.body;
-    for (const t of ['dragenter', 'dragover', 'drop']) { target.dispatchEvent(new DragEvent(t, { dataTransfer: dt, bubbles: true, cancelable: true })); await W(300); }
+  const adaPakFlow = () => !!document.getElementById('pf-core-module-style');
+  // unggah file repo lewat tombol "Upload media" di dialog yang sedang terbuka
+  async function unggahLewat(dlg, repoPath, nama) {
+    const tb = $$('button,[role=button]', dlg).filter(vis).find(b => /upload media/i.test(b.innerText));
+    if (!tb) throw new Error('tombol Upload media tidak ada');
+    const f = await chrome.runtime.sendMessage({ sc: 'siapkanFile', repo: cfg.repo, branch: cfg.branch, token: cfg.token, path: repoPath, nama });
+    if (!f || !f.ok) throw new Error('siapkan file: ' + (f && f.err));
+    tb.scrollIntoView({ block: 'center' }); await W(300);
+    const r = tb.getBoundingClientRect();
+    const h = await chrome.runtime.sendMessage({ sc: 'unggahFile', path: f.path, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) });
+    if (!h || !h.ok) throw new Error('unggah: ' + (h && h.err));
     await W(9000);
+  }
+  async function pilihDiDialog(dlg, nama) {
+    const up = $$('button,[role=tab],[role=button],[role=menuitem]', dlg).find(b => /^uploads$/i.test(b.innerText.trim())); if (up) await klikAsli(up);
+    const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
+    if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, nama); cariBox.dispatchEvent(new Event('input', { bubbles: true })); await W(2500); }
+    const item = $$('button,[role=option],[role=button],[role=listitem],[role=menuitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || b.innerText.toLowerCase().includes(nama.toLowerCase().slice(0, 18))));
+    if (!item) throw new Error('gambar "' + nama + '" tidak ditemukan di pemilih');
+    await klikAsli(item);
+    const tambah = $$('button', dlg).filter(vis).find(b => /add to prompt|^add$|done|select/i.test(b.innerText.trim()));
+    if (!tambah) throw new Error('tombol Add to prompt tidak ada');
+    await klikAsli(tambah); await W(800);
   }
 
   // referensi Orna (refs/orna.jpg di repo) ditempel lewat tombol + (Add ingredients) supaya karakternya konsisten
   async function tempelRef() {
-    const nama = 'orna_ref';
-    if (!sessionStorage.getItem('sc_ref_' + location.pathname)) {
-      await unggahKeFlow(await ghRaw('refs/orna.jpg'), nama + '.jpg');
-      sessionStorage.setItem('sc_ref_' + location.pathname, '1');
-    }
     const plus = $$('button[aria-label="Add ingredients to the prompt box"]').filter(vis).pop();
     if (!plus) throw new Error('tombol + tidak ada');
     await klikAsli(plus); await W(1200);
     const dlg = $$('[role=dialog],[role=menu]').filter(vis).pop();
     if (!dlg) throw new Error('pemilih bahan tidak terbuka');
-    const up = $$('button,[role=tab],[role=button],[role=menuitem]', dlg).find(b => /^uploads$/i.test(b.innerText.trim())); if (up) { await klikAsli(up); }
-    const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
-    if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, nama); await W(2000); }
-    const item = $$('button,[role=option],[role=button],[role=listitem],[role=menuitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || /orna_ref/i.test(b.innerText)));
-    if (!item) throw new Error('gambar referensi tidak ditemukan');
-    await klikAsli(item);
-    const tambah = $$('button', dlg).filter(vis).find(b => /add to prompt|^add$|done|select/i.test(b.innerText.trim())); if (tambah) await klikAsli(tambah);
-    await W(800);
+    if (!sessionStorage.getItem('sc_ref_' + location.pathname)) { await unggahLewat(dlg, 'refs/orna.jpg', 'orna_ref.jpg'); sessionStorage.setItem('sc_ref_' + location.pathname, '1'); }
+    await pilihDiDialog(dlg, 'orna_ref');
   }
 
   // ---------- satu shot ----------
@@ -195,29 +202,21 @@
     await ghPut(`projects/${proj.slug}/${path}`, bufToB64(buf), undefined, `Gambar kunci ${shot.id}`);
     return { path, blob: new Blob([buf], { type: 'image/jpeg' }) };
   }
-  async function buatKlip(proj, shot, blob) {
+  async function buatKlip(proj, shot) {
     await bukaSetelan(); await klik('Video'); await klik('Frames'); await klik(proj.aspect === '16:9' ? '16:9' : '9:16');
-    // model video TIDAK diubah: PakFlow selalu memaksa Veo 3.1 - Lite [Lower Priority] dan menyembunyikan tombol kirim bila diganti
+    // dengan PakFlow model video TIDAK diubah (PakFlow memaksa Veo 3.1 - Lite [Lower Priority]); tanpa PakFlow pakai model shot
+    if (!adaPakFlow()) await pilihMenu($$('button[aria-label="Select model family"]').filter(vis).pop(), MODEL[shot.model] || MODEL['veo-lite']);
     const det = [4, 6, 8].find(d => d >= (shot.seconds || 4)) || 8;
     await klik(det + 's'); await klik('x1'); await tutupMenu();
-    // frame awal: selalu unggah gambar kunci sendiri dengan nama unik, lalu cari namanya
-    const namaFile = `sc_${proj.slug.slice(0, 12)}_${shot.id}_${Date.now() % 100000}`;
-    if (!blob) blob = await ghRaw(`projects/${proj.slug}/${shot.keyframe}`);
-    await unggahKeFlow(blob, namaFile + '.jpg');
+    // frame awal: unggah gambar kunci dari repo dengan nama unik, lalu pilih lewat pencarian
+    const namaFile = `sc_${shot.id}_${Date.now() % 100000}`;
     const tStart = $$('button').filter(vis).find(b => b.innerText.trim() === 'Start');
     if (!tStart) throw new Error('kotak Start tidak ada (mode Frames belum aktif?)');
     await klikAsli(tStart); await W(1200);
-    const dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText));
+    const dlg = $$('[role=dialog]').filter(vis).find(d => /frame image/i.test(d.innerText));
     if (!dlg) throw new Error('pemilih frame tidak terbuka');
-    $$('button,[role=tab],[role=button]', dlg).find(b => /^uploads$/i.test(b.innerText.trim()))?.click(); await W(1000);
-    const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
-    if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, namaFile); cariBox.dispatchEvent(new Event('input', { bubbles: true })); await W(2500); }
-    const item = $$('button,[role=option],[role=button],[role=listitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || b.innerText.includes(namaFile.slice(0, 20))))
-      || (cariBox ? null : $$('button,[role=option],[role=button]', dlg).filter(vis).find(b => b.querySelector('img')));
-    if (!item) throw new Error('gambar kunci yang diunggah tidak ditemukan di pemilih');
-    await klikAsli(item);
-    const tambah = $$('button', dlg).find(b => /add to prompt/i.test(b.innerText)); if (!tambah) throw new Error('tombol Add to prompt tidak ada');
-    await klikAsli(tambah); await W(800);
+    await unggahLewat(dlg, `projects/${proj.slug}/${shot.keyframe}`, namaFile + '.jpg');
+    await pilihDiDialog(dlg, namaFile);
     const sebelum = mediaSrc();
     await kirim(await isiPrompt(shot.motion_prompt));
     const el = await tungguHasil(sebelum, 'video', 10 * 60000, potong(shot.motion_prompt));
@@ -249,7 +248,7 @@
         await W(JEDA);
       }
       pesan = 'membuat klip'; tampil(); await detak();
-      const clip = await buatKlip(proj, shot, blob);
+      const clip = await buatKlip(proj, shot);
       await ubahShot(t.slug, t.id, s => { s.clip = clip; s.status = 'klip_siap'; s.note = ''; });
       pesan = `selesai ${t.id}`;
     } catch (e) {

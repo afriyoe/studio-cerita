@@ -1,0 +1,90 @@
+{
+ "slug": "uji-pekerja",
+ "title": "UJI PEKERJA (3 shot)",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "scenes": [
+  {
+   "id": "u01",
+   "mood": "tenang",
+   "speed": 1,
+   "pause": 0.5,
+   "text": "Orna berjalan di desa yang sunyi.",
+   "shots": [
+    {
+     "id": "u01a",
+     "image_prompt": "Orna, a teenage blocky boy with messy dark brown hair, oversized black hoodie with a small white star, light grey cargo pants and white sneakers, walks down a quiet stone village street at golden hour, warm light, wide shot.",
+     "motion_prompt": "Orna walks slowly toward the camera, gentle breeze, slow push-in.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "u02",
+   "mood": "tegang",
+   "speed": 1,
+   "pause": 0.5,
+   "text": "Dia melihat cahaya biru di hutan.",
+   "shots": [
+    {
+     "id": "u02a",
+     "image_prompt": "Orna stands at the edge of a dark forest at night, a soft blue glow shining between the trees, he looks curious, medium shot from behind.",
+     "motion_prompt": "Blue light pulses softly between the trees, Orna takes a step forward.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "u03",
+   "mood": "tenang",
+   "speed": 1,
+   "pause": 1,
+   "text": "Tangannya ikut bercahaya.",
+   "shots": [
+    {
+     "id": "u03a",
+     "image_prompt": "Close-up of Orna looking at his own hands glowing soft blue at night, tiny light particles floating, wonder on his face.",
+     "motion_prompt": "The blue glow in his hands grows brighter, particles rise, slow push-in on his face.",
+     "model": "veo-lite",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
