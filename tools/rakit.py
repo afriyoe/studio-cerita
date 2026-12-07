@@ -92,7 +92,8 @@ def main(pdir, out_name=None):
     tmp = os.path.join(pdir, "_tmp"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
     parts, k, report = [], 0, []
     for sc, (a, _, c) in zip(proj["scenes"], spans):
-        shots = sc["shots"]
+        # shot "dilewati" (tidak perlu) tidak ikut dirakit, kecuali semuanya dilewati
+        shots = [s for s in sc["shots"] if s.get("status") != "dilewati"] or sc["shots"][:1]
         srcs = []
         for s in shots:
             src = None
@@ -139,7 +140,7 @@ def main(pdir, out_name=None):
     # catat ke project.json
     rel = os.path.relpath(out, pdir)
     n_clip = sum(1 for sc in proj["scenes"] for s in sc["shots"] if s.get("clip"))
-    n_all = sum(len(sc["shots"]) for sc in proj["scenes"])
+    n_all = sum(1 for sc in proj["scenes"] for s in sc["shots"] if s.get("status") != "dilewati")
     proj.setdefault("outputs", []).insert(0, {"file": rel, "label": f"Rakitan otomatis ({n_clip}/{n_all} shot berupa klip)",
                                               "date": f"{datetime.date.today()}"})
     json.dump(proj, open(os.path.join(pdir, "project.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
