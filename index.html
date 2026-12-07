@@ -218,6 +218,8 @@ async function openProj(slug, tab) {
   state.proj = JSON.parse(r.text); state.sha = r.sha;
   state.narasi = await loadNarasi(slug, state.proj);
   try { state.conf = JSON.parse((await readText('config.json')).text); } catch { state.conf = state.conf || {}; }
+  state.prod = {};
+  for (const [k, f] of [['st', `projects/${slug}/produksi.json`], ['req', `projects/${slug}/produksi.request.json`], ['w', 'worker/produksi.json']]) { try { state.prod[k] = JSON.parse((await readText(f)).text); } catch { } }
   $('#crumb').innerHTML = `<a href="#" onclick="home();return false" style="color:var(--mut);text-decoration:none">Studio Cerita</a> / ${esc(state.proj.title)}`;
   render();
 }
@@ -225,7 +227,7 @@ function shotsAll() { return state.proj.scenes.flatMap(sc => sc.shots.map(s => (
 function render() {
   const p = state.proj, t = state.tab, all = shotsAll();
   const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean'], ['narasi', 'Narasi'], ['hasil', 'Hasil video']];
-  let h = pipeline(p, all) + `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
+  let h = pipeline(p, all) + produksiCard(p, all) + `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
     <span style="flex:1"></span><button id="btnSave" class="${state.dirty ? 'pri' : ''}" onclick="save()">${state.dirty ? 'Simpan perubahan' : 'Tersimpan'}</button></div>`;
   if (t === 'naskah') h += viewNaskah(p);
   if (t === 'storyboard') h += viewStory(p);
@@ -233,6 +235,39 @@ function render() {
   if (t === 'narasi') h += viewNarasi(p);
   if (t === 'hasil') h += viewHasil(p);
   $('#app').innerHTML = h;
+}
+/* ---------- produksi otomatis (1 klik): narasi → klip Flow → rakit, dikerjakan pekerja di laptop ---------- */
+function produksiCard(p, all) {
+  const pr = state.prod || {}, st = pr.st, req = pr.req, w = pr.w;
+  const hidup = w && (Date.now() - Date.parse(w.last_seen)) < 5 * 60e3;
+  const siapNaskah = p.scenes.length && p.scenes.every(sc => (sc.text || '').trim());
+  const sisa = all.filter(s => s.status !== 'dilewati' && !s.clip);
+  const detik = sisa.reduce((t, s) => t + (s.seconds || 4), 0);
+  const est = { 'flow-360': `±${detik} kredit`, 'flow-720': `±${detik * 3} kredit`, pakflow: `±${sisa.length * 60} kredit PakFlow` };
+  const jalan = req && (!st || !['selesai', 'gagal'].includes(st.tahap) || Date.parse(st.updated) < Date.parse(req.requested));
+  return `<div class="card" style="margin:12px 0;border-color:${jalan ? 'var(--blue)' : 'var(--line)'}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <b style="font-size:15px">🚀 Produksi otomatis</b><span class="mut" style="font-size:12px">narasi → klip Google Flow (jumlah & durasi shot ikut narasi) → rakit</span><span style="flex:1"></span>
+    <span class="badge ${hidup ? 'b-klip_siap' : 'b-gagal'}">pekerja laptop ${hidup ? 'aktif' : 'mati'}</span></div>
+    ${jalan ? `<p style="margin:8px 0 0"><b>Sedang berjalan:</b> ${esc(st ? st.tahap + ' — ' + st.pesan : 'menunggu pekerja laptop mengambil tugas…')}${st && st.total ? ` <progress max="${st.total}" value="${st.selesai || 0}"></progress>` : ''}</p>
+      <button class="sm" style="margin-top:6px" onclick="openProj(state.slug)">Segarkan status</button>`
+    : `${st ? `<p class="mut" style="margin:8px 0 0;font-size:13px">Terakhir: ${esc(st.tahap)} — ${esc(st.pesan)} (${wib(st.updated)})</p>` : ''}
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
+      <select id="prodPek">${[['flow-360', 'Flow asli 360p (uji)'], ['flow-720', 'Flow asli 720p'], ['pakflow', 'PakFlow 720p (Veo Lite)']].map(([k, v]) => `<option value="${k}">${v} · ${est[k]}</option>`).join('')}</select>
+      <label style="font-size:13px"><input type="checkbox" id="prodNar"> buat ulang narasi</label>
+      <label style="font-size:13px"><input type="checkbox" id="prodKlip"> buat ulang semua klip</label>
+      <button class="pri" ${siapNaskah ? '' : 'disabled title="Naskah belum lengkap"'} onclick="mulaiProduksi()">Mulai produksi (1 klik)</button></div>
+      ${hidup ? '' : '<p class="mut" style="font-size:12px;margin:6px 0 0">Nyalakan pekerja di laptop: klik dua kali <code>Downloads\\StudioCerita\\4-PEKERJA-PRODUKSI.cmd</code> (Chrome Flow & Claude desktop harus terbuka).</p>'}`}
+  </div>`;
+}
+async function mulaiProduksi() {
+  if (state.dirty) { toast('Simpan perubahan dulu.'); return; }
+  if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
+  const pek = $('#prodPek').value;
+  if (!confirm(`Mulai produksi otomatis dengan ${$('#prodPek').selectedOptions[0].textContent}?`)) return;
+  try {
+    await requestFile(`projects/${state.slug}/produksi.request.json`, { pekerja: pek, ulang_narasi: $('#prodNar').checked, ulang_klip: $('#prodKlip').checked, ...(pek === 'pakflow' ? { akun: 'main' } : {}) }, `Mulai produksi otomatis ${state.slug}`);
+    toast('Produksi dimulai. Pekerja laptop mengambil tugas dalam ±30 detik.'); openProj(state.slug);
+  } catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
 }
 function goTab(k) { state.tab = k; history.replaceState(null, '', '#' + state.slug + '/' + k); render(); }
 /* status narasi: audio/timing.json ada & jumlah kalimatnya cocok dengan naskah */

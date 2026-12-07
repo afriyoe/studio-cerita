@@ -32,3 +32,8 @@ Proses:
 ## Setelan baku (disetujui 8 Des 2026)
 Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna di tiap shot, gaya "clean blocky 3D animated film", 360p untuk uji dan 720p untuk final. Setelan lengkap ada di `config.json` bagian `flow`.
 14. **Klip tanpa dialog.** Veo/Omni bisa menambahkan ucapan bahasa Inggris sendiri (ditemukan di tes PakFlow). Setiap prompt klip wajib memuat: *"No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound."* Suara klip tetap dibuang saat rakit, dan yang dipakai hanya narasi bahasa Indonesia.
+
+## Produksi otomatis (1 klik), 8 Des 2026
+- Dashboard → proyek → kartu **🚀 Produksi otomatis** → pilih pekerja (Flow asli 360p/720p atau PakFlow 720p) → **Mulai produksi**.
+- Pekerja di laptop (`Downloads\StudioCerita\4-PEKERJA-PRODUKSI.cmd`, kode `tools/pekerja_produksi.mjs`) menjalankan: narasi → jumlah & durasi shot disesuaikan dengan panjang kalimat (kalimat panjang = scene tambahan, kalimat pendek = shot lebih sedikit) → klip Flow + referensi tokoh + tanpa dialog → unggah klip & gambar kunci → rakit → selesai.
+- Storyboard **tidak lagi selalu 2 shot per kalimat**. Jumlahnya mengikuti narasi (±8 dtk per shot).

@@ -1,0 +1,226 @@
+// Pekerja produksi Studio Cerita (jalan di laptop yang punya flow-mcp).
+// Dashboard → tombol "Produksi otomatis" menulis projects/<slug>/produksi.request.json.
+// Pekerja ini lalu: narasi (Action) → atur jumlah/durasi shot sesuai narasi → klip Google Flow (flow-mcp)
+// → unggah klip + gambar kunci → rakit (Action) → selesai. Status ditulis ke projects/<slug>/produksi.json.
+// Jalankan: node pekerja_produksi.mjs   (atau 4-PEKERJA-PRODUKSI.cmd)
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import readline from "node:readline/promises";
+
+const HOME = join(homedir(), ".studio-cerita");
+mkdirSync(join(HOME, "refs"), { recursive: true });
+const CFG_FILE = join(HOME, "config.json");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const now = () => new Date().toISOString();
+const log = (...a) => console.log(new Date().toLocaleTimeString("id-ID"), ...a);
+
+// ---------- setelan (token disimpan di komputer ini saja) ----------
+let cfg = existsSync(CFG_FILE) ? JSON.parse(readFileSync(CFG_FILE, "utf8")) : {};
+if (!cfg.token) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  cfg.repo = (await rl.question("Repo GitHub [afriyoe/studio-cerita]: ")).trim() || "afriyoe/studio-cerita";
+  cfg.token = (await rl.question("Token GitHub (fine-grained, Contents: Read and write): ")).trim();
+  cfg.branch = "main"; rl.close();
+  writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 1));
+}
+const { repo, token, branch = "main" } = cfg;
+
+// ---------- GitHub ----------
+const API = `https://api.github.com/repos/${repo}/contents/`;
+const H = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "studio-cerita-pekerja" };
+async function ghGet(path) {
+  const r = await fetch(API + path + `?ref=${branch}&t=${Date.now()}`, { headers: H });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`GitHub ${r.status} ${path}`);
+  return r.json();
+}
+async function ghJson(path) {
+  const j = await ghGet(path); if (!j) return { data: null, sha: null };
+  const txt = j.content ? Buffer.from(j.content, "base64").toString("utf8")
+    : await (await fetch(j.download_url)).text();
+  return { data: JSON.parse(txt), sha: j.sha };
+}
+async function ghPut(path, buf, msg, sha) {
+  if (sha === undefined) sha = (await ghGet(path))?.sha;
+  const body = { message: msg, content: Buffer.from(buf).toString("base64"), branch, ...(sha ? { sha } : {}) };
+  const r = await fetch(API + path, { method: "PUT", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.status === 409 || r.status === 422) return false;
+  if (!r.ok) throw new Error(`GitHub ${r.status} tulis ${path}: ${(await r.text()).slice(0, 200)}`);
+  return true;
+}
+async function ghDel(path, msg) {
+  const j = await ghGet(path); if (!j) return;
+  await fetch(API + path, { method: "DELETE", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ message: msg, sha: j.sha, branch }) });
+}
+async function ghRaw(path) {
+  const r = await fetch(API + path + `?ref=${branch}`, { headers: { ...H, Accept: "application/vnd.github.raw" } });
+  if (!r.ok) throw new Error(`GitHub ${r.status} ${path}`);
+  return Buffer.from(await r.arrayBuffer());
+}
+// ubah project.json dengan aman (baca ulang bila bentrok)
+async function ubahProyek(slug, fn, msg) {
+  for (let i = 0; i < 6; i++) {
+    const { data, sha } = await ghJson(`projects/${slug}/project.json`);
+    fn(data);
+    if (await ghPut(`projects/${slug}/project.json`, JSON.stringify(data, null, 1), msg, sha)) return data;
+    await sleep(2000);
+  }
+  throw new Error("gagal menulis project.json");
+}
+const status = async (slug, tahap, pesan, extra = {}) => {
+  log(`[${slug}] ${tahap}: ${pesan}`);
+  try { await ghPut(`projects/${slug}/produksi.json`, JSON.stringify({ tahap, pesan, updated: now(), ...extra }, null, 1), `Produksi ${slug}: ${tahap}`); } catch (e) { log("status gagal:", e.message); }
+};
+const detak = (pesan) => ghPut("worker/produksi.json", JSON.stringify({ last_seen: now(), pesan }, null, 1), "Detak pekerja produksi").catch(() => {});
+
+// ---------- flow-mcp (API lokal Flow Studio) ----------
+const FLOW_HOME = process.env.FLOW_MCP_HOME || join(homedir(), ".flow-mcp");
+function flowPort() {
+  try { return JSON.parse(readFileSync(join(FLOW_HOME, "studio.json"), "utf8")).port; } catch { return null; }
+}
+async function flow(method, args = {}) {
+  const port = flowPort();
+  if (!port) throw new Error("Flow Studio belum jalan (buka Claude desktop, atau jalankan 'npm run flow-studio start' di folder flow-mcp)");
+  const tok = readFileSync(join(FLOW_HOME, "token"), "utf8").trim();
+  const r = await fetch(`http://127.0.0.1:${port}/api/${method}`, { method: "POST", headers: { "Content-Type": "application/json", "x-flow-token": tok }, body: JSON.stringify(args) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`flow ${method}: ${j.error || r.status}`);
+  return j;
+}
+
+// ---------- prompt ----------
+const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture.";
+const TANPA_DIALOG = "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.";
+function bersih(t) {
+  t = t.replace(/^Vertical 9:16[^.]*\.\s*/i, "").replace(/Roblox-style 3D game render\.?/gi, "")
+    .replace(/Roblox[- ]style/gi, "blocky").replace(/\bRoblox\b/gi, "blocky").replace(/\bavatar\b/gi, "character");
+  return t.replace(/\s+/g, " ").trim();
+}
+async function refLokal(repoPath) {
+  const f = join(HOME, "refs", repoPath.split("/").pop());
+  if (!existsSync(f)) writeFileSync(f, await ghRaw(repoPath));
+  return f;
+}
+
+// ---------- satu produksi ----------
+async function produksi(slug, req) {
+  const conf = (await ghJson("config.json")).data || {};
+  const pek = req.pekerja || "flow-360";            // flow-360 | flow-720 | pakflow
+  const pakflow = pek === "pakflow";
+  const maxLen = pakflow ? 8 : 8;                    // detik per shot (Veo PakFlow tetap 8)
+  let { data: p } = await ghJson(`projects/${slug}/project.json`);
+
+  // 1. narasi
+  const tim = (await ghJson(`projects/${slug}/audio/timing.json`)).data;
+  const narasiOk = tim && tim.spans && tim.spans.length === p.scenes.length && !req.ulang_narasi;
+  if (!narasiOk) {
+    await status(slug, "narasi", "membuat narasi (GitHub Action, bisa 30–90 menit untuk OmniVoice)");
+    const lama = (await ghGet(`projects/${slug}/audio/timing.json`))?.sha;
+    await ghPut(`projects/${slug}/audio/narasi.request.json`, JSON.stringify({ voice: req.suara || "omnivoice", requested: now() }), `Minta narasi ${slug} (produksi)`);
+    const t0 = Date.now();
+    while (true) {
+      await sleep(60000); await detak(`menunggu narasi ${slug}`);
+      const s = (await ghGet(`projects/${slug}/audio/timing.json`))?.sha;
+      if (s && s !== lama) break;
+      if (Date.now() - t0 > 4 * 3600e3) throw new Error("narasi tidak selesai dalam 4 jam");
+    }
+  }
+  const timing = (await ghJson(`projects/${slug}/audio/timing.json`)).data;
+
+  // 2. atur shot: jumlah & durasi mengikuti panjang kalimat (klip tidak boleh diulang)
+  p = await ubahProyek(slug, (d) => {
+    d.scenes.forEach((sc, i) => {
+      const [a, , c] = timing.spans[i]; const span = c - a;
+      const n = Math.max(1, Math.ceil(span / maxLen));
+      const aktif = sc.shots.filter((s) => s.status !== "dilewati");
+      while (aktif.length < n) {           // tambah scene baru dari shot terakhir dengan sudut kamera lain
+        const last = aktif[aktif.length - 1] || sc.shots[0];
+        const ns = { ...last, id: `${sc.id}${String.fromCharCode(97 + sc.shots.length)}`, clip: "", keyframe: "", status: "menunggu", note: "scene tambahan",
+          motion_prompt: last.motion_prompt + " Continue the moment from a different camera angle." };
+        sc.shots.push(ns); aktif.push(ns);
+      }
+      aktif.slice(n).forEach((s) => { if (!s.clip) { s.status = "dilewati"; s.note = "tidak perlu (kalimat pendek)"; } });
+      const dur = Math.min(15, Math.max(3, Math.ceil(span / n + 0.5)));
+      aktif.slice(0, n).forEach((s) => { s.seconds = pakflow ? 8 : dur; if (req.ulang_klip) { s.clip = ""; s.status = "menunggu"; } });
+    });
+  }, `Produksi ${slug}: atur shot sesuai narasi`);
+
+  // 3. klip Google Flow
+  const ref = conf.flow?.referensi_tokoh || { Orna: "refs/orna.jpg" };
+  const refFiles = {};
+  for (const [nama, path] of Object.entries(ref)) refFiles[nama] = await refLokal(String(path).split(" ")[0]);
+  const todo = p.scenes.flatMap((sc) => sc.shots).filter((s) => s.status !== "dilewati" && !s.clip);
+  if (todo.length) {
+    const per = pakflow ? 60 : (pek === "flow-720" ? 3 : 1);
+    const kredit = todo.reduce((t, s) => t + (pakflow ? 60 : per * (s.seconds || 4)), 0);
+    await status(slug, "klip", `${todo.length} klip di Google Flow (±${kredit} kredit)`, { total: todo.length, selesai: 0 });
+    const scenes = todo.map((s) => {
+      const teks = `${s.motion_prompt} ${bersih(s.image_prompt)}`;
+      const tokoh = Object.keys(refFiles).filter((n) => new RegExp(`\\b${n}\\b`, "i").test(teks));
+      const sc = { prompt: `${teks} ${GAYA} ${TANPA_DIALOG}` + (tokoh.length ? ` ${tokoh.join(" and ")} match the reference image exactly.` : ""),
+        aspect_ratio: p.aspect === "16:9" ? "16:9" : "9:16", max_credits: pakflow ? 60 : 20 };
+      if (!pakflow) Object.assign(sc, { model: "Omni 1.2 Flash", resolution: pek === "flow-720" ? "720p" : "360p", duration: s.seconds || 4 });
+      if (tokoh.length) sc.reference_images = tokoh.slice(0, 3).map((n) => refFiles[n]);
+      return sc;
+    });
+    const g = await flow("generate", { project: slug, scenes, ...(req.akun ? { account: req.akun } : {}) });
+    const jobs = g.jobs.map((j, i) => ({ id: j.id, shot: todo[i].id, done: false }));
+    let selesai = 0, gagal = [];
+    while (jobs.some((j) => !j.done)) {
+      const w = await flow("wait", { job_ids: jobs.filter((j) => !j.done).map((j) => j.id), timeout_seconds: 40 });
+      for (const r of w.jobs) {
+        const j = jobs.find((x) => x.id === r.id); if (!j || j.done) continue;
+        if (r.status === "done" && r.files?.length) {
+          const f = r.files.find((x) => x.endsWith(".mp4")) || r.files[0];
+          await ghPut(`projects/${slug}/media/clips/${j.shot}.mp4`, readFileSync(f), `Klip Flow ${j.shot}`);
+          let kf = "";
+          try {
+            const jpg = f.replace(/\.mp4$/, ".jpg");
+            execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", "0.3", "-i", f, "-frames:v", "1", "-q:v", "3", jpg]);
+            await ghPut(`projects/${slug}/media/keyframes/${j.shot}.jpg`, readFileSync(jpg), `Gambar kunci ${j.shot}`); kf = `media/keyframes/${j.shot}.jpg`;
+          } catch { /* ffmpeg tidak ada: tanpa gambar kunci */ }
+          await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot);
+            Object.assign(s, { clip: `media/clips/${j.shot}.mp4`, status: "klip_siap", note: `Flow ${pakflow ? "PakFlow" : pek}` }); if (kf) s.keyframe = kf; }, `Produksi ${slug}: ${j.shot} klip_siap`);
+          j.done = true; selesai++;
+          await status(slug, "klip", `${selesai}/${jobs.length} klip selesai`, { total: jobs.length, selesai, gagal });
+        } else if (r.status === "failed") {
+          j.done = true; gagal.push(j.shot);
+          await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot); s.status = "gagal"; s.note = String(r.error || "").slice(0, 200); }, `Produksi ${slug}: ${j.shot} gagal`);
+        }
+      }
+      await detak(`klip ${slug}: ${selesai}/${jobs.length}`);
+    }
+    if (gagal.length) log(`klip gagal: ${gagal.join(", ")} (dirakit dengan shot lain di kalimat yang sama)`);
+  }
+
+  // 4. rakit
+  await status(slug, "rakit", "merakit video (GitHub Action)");
+  const sebelum = JSON.stringify((await ghJson(`projects/${slug}/project.json`)).data.outputs || []);
+  await ghPut(`projects/${slug}/rakit.request.json`, JSON.stringify({ requested: now() }), `Minta rakit ${slug} (produksi)`);
+  const t0 = Date.now();
+  while (true) {
+    await sleep(45000); await detak(`menunggu rakit ${slug}`);
+    const o = (await ghJson(`projects/${slug}/project.json`)).data.outputs || [];
+    if (JSON.stringify(o) !== sebelum) { await status(slug, "selesai", "video jadi", { video: o[0] }); break; }
+    if (Date.now() - t0 > 3600e3) throw new Error("rakit tidak selesai dalam 1 jam");
+  }
+}
+
+// ---------- putaran utama ----------
+log(`Pekerja produksi jalan. Repo ${repo}. Biarkan jendela ini terbuka.`);
+while (true) {
+  try {
+    await detak("siap");
+    const idx = (await ghJson("projects/index.json")).data;
+    for (const slug of idx?.projects || []) {
+      const { data: req } = await ghJson(`projects/${slug}/produksi.request.json`);
+      if (!req) continue;
+      try { await produksi(slug, req); }
+      catch (e) { await status(slug, "gagal", e.message); }
+      await ghDel(`projects/${slug}/produksi.request.json`, `Produksi ${slug} selesai`);
+    }
+  } catch (e) { log("error:", e.message); }
+  await sleep(30000);
+}
