@@ -8,6 +8,7 @@
   const MODEL = { 'veo-lite': 'Veo 3.1 - Lite', omni: 'Omni 1.2 Flash' };
   const IMG_MODEL = 'Nano Banana 2.1';
   const JEDA = 45000; // jeda antar-generate (ms)
+  const VERSI = chrome.runtime.getManifest().version;
   let cfg = { repo: 'afriyoe/studio-cerita', branch: 'main', token: '' }, jalan = false, sibuk = false, pesan = 'siap', saatIni = '';
 
   // ---------- GitHub ----------
@@ -75,6 +76,19 @@
     box.focus(); await W(200);
     document.execCommand('selectAll'); document.execCommand('insertText', false, teks); await W(400);
     if (!box.innerText.trim()) throw new Error('prompt gagal diisi');
+    box.dispatchEvent(new InputEvent('input', { bubbles: true })); await W(600);
+    return box;
+  }
+  async function kirim(box) {
+    const tb = $$('button[aria-label="Start generation"]').filter(vis).pop();
+    if (tb && !tb.disabled) tb.click();
+    await W(3000);
+    if (box.innerText.trim()) {
+      box.focus();
+      for (const t of ['keydown', 'keypress', 'keyup']) box.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+      await W(3000);
+    }
+    if (box.innerText.trim()) throw new Error('prompt tidak terkirim (tombol generate tidak merespons)');
   }
   const mediaSrc = () => new Set($$('img[alt^="Tile"], video').map(e => e.currentSrc || e.src).filter(Boolean));
   const persen = () => /(^|\s)\d{1,3}%(\s|$)/.test(document.querySelector('main')?.innerText || document.body.innerText);
@@ -131,8 +145,7 @@
     const model = $$('button').filter(vis).find(b => /Nano Banana/.test(b.innerText) && /arrow_drop_down/.test(b.innerText)); if (model) await pilihMenu(model, IMG_MODEL);
     await klik('x1'); await tutupMenu();
     const sebelum = mediaSrc();
-    await isiPrompt(prompt);
-    document.querySelector('button[aria-label="Start generation"]').click();
+    await kirim(await isiPrompt(prompt));
     const el = await tungguHasil(sebelum, 'gambar', 4 * 60000);
     const buf = await unduh(el);
     const path = `media/keyframes/${shot.id}.jpg`;
@@ -156,8 +169,7 @@
     const tambah = $$('button', dlg).find(b => /add to prompt/i.test(b.innerText)); if (!tambah) throw new Error('tombol Add to prompt tidak ada');
     tambah.click(); await W(1200);
     const sebelum = mediaSrc();
-    await isiPrompt(shot.motion_prompt);
-    document.querySelector('button[aria-label="Start generation"]').click();
+    await kirim(await isiPrompt(shot.motion_prompt));
     const el = await tungguHasil(sebelum, 'video', 10 * 60000);
     const buf = await unduh(el);
     const path = `media/clips/${shot.id}.mp4`;
@@ -206,13 +218,14 @@
   // ---------- panel ----------
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:12px;bottom:60px;z-index:2147483647;background:#111;color:#eee;border:1px solid #f5c542;border-radius:10px;padding:8px 10px;font:12px system-ui;max-width:320px';
-  const judul = document.createElement('b'); judul.textContent = 'Pekerja Flow '; judul.style.color = '#f5c542';
+  const judul = document.createElement('b'); judul.textContent = 'Pekerja Flow v' + VERSI + ' '; judul.style.color = '#f5c542';
   const st = document.createElement('div'); st.style.margin = '4px 0';
-  const bJ = document.createElement('button'), bA = document.createElement('button');
-  for (const b of [bJ, bA]) b.style.cssText = 'background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:3px 8px;margin-right:6px;cursor:pointer';
-  bA.textContent = 'atur';
-  box.append(judul, st, bJ, bA);
+  const bJ = document.createElement('button'), bA = document.createElement('button'), bP = document.createElement('button');
+  for (const b of [bJ, bA, bP]) b.style.cssText = 'background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:3px 8px;margin-right:6px;cursor:pointer';
+  bA.textContent = 'atur'; bP.textContent = 'perbarui'; bP.title = 'Muat ulang ekstensi setelah file diperbarui';
+  box.append(judul, st, bJ, bA, bP);
   function tampil(m) { if (m) pesan = m; st.textContent = (jalan ? '● jalan' : '○ berhenti') + ' — ' + pesan; bJ.textContent = jalan ? 'Berhenti' : 'Jalan'; }
+  bP.onclick = () => { try { chrome.runtime.sendMessage({ sc: 'reload' }); } catch (e) {} setTimeout(() => location.reload(), 1500); };
   bJ.onclick = () => { if (!cfg.token) return bA.onclick(); jalan = !jalan; chrome.storage.local.set({ jalan }); tampil(); if (jalan) { detak(); putaran(); } };
   bA.onclick = () => {
     const repo = prompt('Repo (pemilik/nama):', cfg.repo); if (repo === null) return;
@@ -228,5 +241,5 @@
   });
   setInterval(() => { if (!box.isConnected) document.documentElement.appendChild(box); }, 3000);
   setInterval(putaran, 60000);
-  setInterval(() => { if (jalan && !sibuk) detak(); }, 60000);
+  setInterval(() => { if (jalan) detak(); }, 60000);
 })();
