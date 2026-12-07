@@ -6,7 +6,7 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const vis = e => e && e.getClientRects().length > 0;
   const MODEL = { 'veo-lite': 'Veo 3.1 - Lite', omni: 'Omni 1.2 Flash' };
-  const IMG_MODEL = 'Nano Banana 2.1';
+  const IMG_MODEL = 'Nano Banana Pro';
   const JEDA = 45000; // jeda antar-generate (ms)
   const VERSI = chrome.runtime.getManifest().version;
   let cfg = { repo: 'afriyoe/studio-cerita', branch: 'main', token: '' }, jalan = false, sibuk = false, pesan = 'siap', saatIni = '';
@@ -54,7 +54,10 @@
 
   // ---------- halaman Flow ----------
   const radio = t => $$('[role=radio]').filter(vis).find(e => e.innerText.trim().endsWith(t));
-  async function bukaSetelan() { if (!radio('Video')) { document.querySelector('button[aria-label="Settings trigger"]')?.click(); await W(800); } if (!radio('Video')) throw new Error('panel setelan tidak terbuka'); }
+  async function bukaSetelan() {
+    for (let i = 0; i < 3 && !radio('Video'); i++) { $$('button[aria-label="Settings trigger"]').filter(vis).pop()?.click(); await W(900); }
+    if (!radio('Video')) throw new Error('panel setelan tidak terbuka');
+  }
   async function tutupMenu() { if (radio('Video')) { document.querySelector('button[aria-label="Settings trigger"]')?.click(); await W(500); } }
   const nama = e => e.innerText.split('\n')[0].replace(/arrow_drop_down/g, '').replace(/^[^\w]+/, '').trim();
   const cocok = (e, t) => { const n = nama(e); return n === t || (n.startsWith(t + ' ') && !n.includes('[')); };
@@ -129,15 +132,20 @@
 
   // ---------- satu shot ----------
   async function buatGambar(proj, shot) {
-    const tokoh = proj.characters.filter(c => new RegExp(`\\b${c.name}\\b`, 'i').test(shot.image_prompt)).map(c => `${c.name}: ${c.desc}`).join('. ');
-    const prompt = [proj.style_prefix, tokoh, shot.image_prompt].filter(Boolean).join(' ');
+    // prompt di storyboard biasanya sudah lengkap (gaya + tokoh); tambahkan hanya bila belum ada
+    const lengkap = /roblox-style|blocky/i.test(shot.image_prompt) && shot.image_prompt.length > 250;
+    const tokoh = lengkap ? '' : proj.characters.filter(c => new RegExp(`\\b${c.name}\\b`, 'i').test(shot.image_prompt)).map(c => `${c.name}: ${c.desc}`).join('. ');
+    const prompt = lengkap ? shot.image_prompt : [proj.style_prefix, tokoh, shot.image_prompt].filter(Boolean).join(' ');
+    const box = await isiPrompt(prompt);
+    // menu setelan dibiarkan TERBUKA: PakFlow hanya memunculkan tombol kirim di mode Image selama menu ini terlihat
     await bukaSetelan(); await klik('Image');
     const rasio = $$('button').filter(vis).find(b => /^\d+:\d+\s*arrow_drop_down/.test(b.innerText.trim()));
     if (rasio) await pilihMenu(rasio, proj.aspect || '9:16');
     const model = $$('button').filter(vis).find(b => /Nano Banana/.test(b.innerText) && /arrow_drop_down/.test(b.innerText)); if (model) await pilihMenu(model, IMG_MODEL);
-    await klik('x1'); await tutupMenu();
+    await klik('x1');
+    if (!radio('Image')) { await bukaSetelan(); await klik('Image'); }
     const sebelum = mediaSrc();
-    await kirim(await isiPrompt(prompt));
+    await kirim(box);
     const el = await tungguHasil(sebelum, 'gambar', 4 * 60000, potong(prompt));
     const buf = await unduh(el);
     const path = `media/keyframes/${shot.id}.jpg`;
