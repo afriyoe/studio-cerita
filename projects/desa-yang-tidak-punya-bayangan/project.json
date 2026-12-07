@@ -35,7 +35,7 @@
   "narator": "voice/kandidat/cowok-muda-rendah.wav",
   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh.",
   "ref_kecepatan": 1.2,
-  "engine_last": "edge-tts:id-ID-GadisNeural"
+  "engine_last": "omnivoice:cowok-muda-rendah"
  },
  "source": {
   "idea_file": "ide-20261206152527.json",
@@ -570,6 +570,11 @@
   }
  ],
  "outputs": [
+  {
+   "file": "output/video-20261208-0421.mp4",
+   "label": "Rakitan otomatis (30/30 shot berupa klip)",
+   "date": "2026-12-08"
+  },
   {
    "file": "output/video-20261207-2014.mp4",
    "label": "Rakitan otomatis (30/30 shot berupa klip)",
