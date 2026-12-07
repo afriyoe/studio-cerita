@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Cerita – Mode manual</title>
+<style>
+body{margin:0;background:#0d0d10;color:#e8e8ea;font:14px system-ui,sans-serif}
+header{position:sticky;top:0;background:#141418;border-bottom:1px solid #2a2a30;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:16px;margin:0;color:#f5c542}
+main{max-width:900px;margin:0 auto;padding:16px}
+.set{background:#17171c;border:1px solid #2a2a30;border-radius:10px;padding:10px 14px;margin-bottom:14px;line-height:1.6}
+.shot{background:#17171c;border:1px solid #2a2a30;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.shot.done{opacity:.55}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.id{font-weight:700;color:#f5c542}.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#2a2a30}
+.badge.klip_siap{background:#1f4d2b}.badge.gambar_siap{background:#4d3f1f}.badge.gagal{background:#5a1f1f}
+.lbl{font-size:12px;color:#9a9aa3;margin-top:8px}
+.p{background:#0f0f13;border:1px solid #26262c;border-radius:8px;padding:8px;white-space:pre-wrap;font-size:13px}
+button,label.btn{background:#2b2b33;color:#fff;border:1px solid #44444d;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+button:hover,label.btn:hover{background:#3a3a44}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+input[type=file]{display:none}img.kf{max-height:120px;border-radius:6px;margin-top:8px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#f5c542;color:#000;padding:8px 14px;border-radius:8px;display:none}
+a{color:#f5c542}
+</style></head><body>
+<header><h1>Mode manual</h1><select id="proj"></select><label><input type="checkbox" id="sembunyi" checked> sembunyikan yang klip_siap</label><a href="index.html">← dashboard</a></header>
+<main>
+<div class="set"><b>Setelan di Flow</b><br>
+1. <b>Gambar kunci:</b> Image · <b>9:16</b> · Nano Banana 2.1 · <b>x1</b>. Tempel <i>prompt gambar</i>, generate, unduh, lalu klik <b>Unggah gambar</b> di shot itu.<br>
+2. <b>Klip:</b> Video · <b>Frames</b> · 9:16 · model & durasi sesuai shot · <b>x1</b>. Start = gambar kunci tadi, tempel <i>prompt gerak</i>, generate, unduh MP4, lalu klik <b>Unggah klip</b>.<br>
+Unggah butuh token di dashboard → Pengaturan (izin <i>Contents: Read and write</i>).</div>
+<div id="list">Memuat…</div>
+</main><div id="toast"></div>
+<script>
+const LS = k => localStorage.getItem('sc_' + k) || '';
+const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+const cfg = { repo: LS('repo') || (m ? m[1] + '/' + location.pathname.split('/').filter(Boolean)[0] : 'afriyoe/studio-cerita'), branch: LS('branch') || 'main', token: LS('token') };
+const MODEL = { 'veo-lite': 'Veo 3.1 - Lite', omni: 'Omni 1.2 Flash' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = (t, ms = 2500) => { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', ms); };
+const b64e = s => btoa(unescape(encodeURIComponent(s))), b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + cfg.repo + '/contents/' + path + (opt.method ? '' : '?ref=' + cfg.branch + '&t=' + Date.now()), { cache: 'no-store', ...opt, headers: { Accept: 'application/vnd.github+json', ...(cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}) } });
+  if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 150)); return r.json();
+}
+async function bacaJson(path) {
+  if (cfg.token) { const j = await gh(path); return { data: JSON.parse(b64d(j.content)), sha: j.sha }; }
+  return { data: await (await fetch(path + '?t=' + Date.now())).json(), sha: null };
+}
+let slug = '', proj = null;
+async function muatDaftar() {
+  const { data } = await bacaJson('projects/index.json');
+  $('#proj').innerHTML = data.projects.map(s => `<option>${esc(s)}</option>`).join('');
+  slug = decodeURIComponent(location.hash.slice(1).split('/')[0]) || data.projects[0];
+  $('#proj').value = slug; await muat();
+}
+async function muat() {
+  proj = (await bacaJson(`projects/${slug}/project.json`)).data;
+  const sembunyi = $('#sembunyi').checked; let no = 0, html = `<p><b>${esc(proj.title)}</b></p>`;
+  for (const sc of proj.scenes) for (const sh of sc.shots) {
+    no++; if (sembunyi && sh.status === 'klip_siap') continue;
+    const det = [4, 6, 8].find(d => d >= (sh.seconds || 4)) || 8;
+    html += `<div class="shot ${sh.status === 'klip_siap' ? 'done' : ''}" id="sh-${sh.id}">
+      <div class="top"><span class="id">#${no} · ${sh.id}</span><span class="badge ${sh.status}">${sh.status}</span>
+      <span>Klip: <b>${MODEL[sh.model] || sh.model}</b> · <b>${det} detik</b></span>${sh.note ? `<span style="color:#e88">${esc(sh.note)}</span>` : ''}</div>
+      <div class="lbl">Prompt gambar</div><div class="p">${esc(sh.image_prompt)}</div>
+      <div class="lbl">Prompt gerak</div><div class="p">${esc(sh.motion_prompt)}</div>
+      ${sh.keyframe ? `<img class="kf" src="projects/${slug}/${sh.keyframe}?t=${Date.now()}">` : ''}
+      <div class="row"><button data-c="image_prompt" data-id="${sh.id}">Salin prompt gambar</button><button data-c="motion_prompt" data-id="${sh.id}">Salin prompt gerak</button>
+      <label class="btn">Unggah gambar<input type="file" accept="image/*" data-up="kf" data-id="${sh.id}"></label>
+      <label class="btn">Unggah klip<input type="file" accept="video/mp4,video/*" data-up="clip" data-id="${sh.id}"></label></div></div>`;
+  }
+  $('#list').innerHTML = html;
+}
+const cari = id => proj.scenes.flatMap(s => s.shots).find(s => s.id === id);
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-c]'); if (!b) return;
+  await navigator.clipboard.writeText(cari(b.dataset.id)[b.dataset.c]); toast('Tersalin: ' + b.textContent.replace('Salin ', '') + ' ' + b.dataset.id);
+});
+document.addEventListener('change', async e => {
+  const inp = e.target.closest('input[data-up]'); if (!inp || !inp.files[0]) return;
+  if (!cfg.token) return toast('Isi token dulu di dashboard → Pengaturan.', 4000);
+  const id = inp.dataset.id, kf = inp.dataset.up === 'kf', f = inp.files[0];
+  const path = kf ? `media/keyframes/${id}.jpg` : `media/clips/${id}.mp4`;
+  try {
+    toast('Mengunggah ' + f.name + '…', 60000);
+    const buf = new Uint8Array(await f.arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    let sha; try { sha = (await gh(`projects/${slug}/${path}`)).sha; } catch (x) {}
+    await gh(`projects/${slug}/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Manual: ${kf ? 'gambar kunci' : 'klip'} ${id}`, content: btoa(s), branch: cfg.branch, ...(sha ? { sha } : {}) }) });
+    for (let i = 0; i < 5; i++) {
+      const j = await gh(`projects/${slug}/project.json`); const d = JSON.parse(b64d(j.content)); const sh = d.scenes.flatMap(x => x.shots).find(x => x.id === id);
+      if (kf) { sh.keyframe = path; if (sh.status !== 'klip_siap') sh.status = 'gambar_siap'; } else { sh.clip = path; sh.status = 'klip_siap'; }
+      sh.note = '';
+      try { await gh(`projects/${slug}/project.json`, { method: 'PUT', body: JSON.stringify({ message: `Manual: ${id} → ${sh.status}`, content: b64e(JSON.stringify(d, null, 1)), sha: j.sha, branch: cfg.branch }) }); break; } catch (x) { if (i === 4) throw x; }
+    }
+    toast('Tersimpan: ' + id); await muat();
+  } catch (x) { toast('Gagal: ' + x.message, 6000); }
+});
+$('#proj').onchange = () => { slug = $('#proj').value; location.hash = slug; muat(); };
+$('#sembunyi').onchange = muat;
+muatDaftar().catch(x => $('#list').textContent = 'Gagal memuat: ' + x.message);
+</script></body></html>
