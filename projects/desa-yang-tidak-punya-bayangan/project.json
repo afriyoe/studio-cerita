@@ -33,7 +33,8 @@
   "kecepatan": 1.2,
   "kecepatan_tetap": true,
   "narator": "voice/kandidat/cowok-remaja-rendah-1.wav",
-  "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
+  "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh.",
+  "ref_kecepatan": 1.2
  },
  "source": {
   "idea_file": "ide-20261206152527.json",

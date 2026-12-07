@@ -35,7 +35,11 @@ def main(pdir):
     ref_text = vcfg.get("ref_text") or su.get("ref_text")
     if not os.path.exists(ref_audio) or not ref_text:
         sys.exit("Belum ada suara narator. Pilih dulu di dashboard → Suara.")
-    speed = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.2)
+    # suara contoh sudah direkam dengan kecepatan tertentu (kandidat: 1.2); kloning meniru tempo itu,
+    # jadi kecepatan tambahan = target / kecepatan rekaman contoh
+    target = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.2)
+    ref_kec = float(vcfg.get("ref_kecepatan") or su.get("ref_kecepatan") or 1.0)
+    speed = target / ref_kec
     out_wav = os.path.join(pdir, vcfg.get("audio", "audio/vo.wav"))
     out_tim = os.path.join(pdir, vcfg.get("timing", "audio/timing.json"))
     os.makedirs(os.path.dirname(out_wav), exist_ok=True)

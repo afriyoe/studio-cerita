@@ -694,10 +694,10 @@ async function saveSpeed() {
   try { await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), kecepatan: v }; return d; }, `Kecepatan suara ${v}`); toast('Kecepatan disimpan: ' + v.toFixed(2) + '×'); }
   catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
 }
-async function setNarrator(b64, ref_text, label) {
+async function setNarrator(b64, ref_text, label, ref_kecepatan = 1) {
   let sha = null; try { sha = (await gh(`/repos/${cfg.repo}/contents/voice/narator.wav?ref=${cfg.branch}`)).sha; } catch { }
   await gh(`/repos/${cfg.repo}/contents/voice/narator.wav`, { method: 'PUT', body: JSON.stringify({ message: `Suara narator: ${label}`, content: b64, branch: cfg.branch, ...(sha ? { sha } : {}) }) });
-  await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), ref: 'voice/narator.wav', ref_text, label, engine: 'omnivoice' }; return d; }, `Pakai suara narator ${label}`);
+  await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), ref: 'voice/narator.wav', ref_text, label, engine: 'omnivoice', ref_kecepatan }; return d; }, `Pakai suara narator ${label}`);
 }
 async function pickVoice(i) {
   if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
@@ -705,7 +705,7 @@ async function pickVoice(i) {
   try {
     const j = await gh(`/repos/${cfg.repo}/contents/${c.file}?ref=${cfg.branch}`);
     const b64 = j.content ? j.content.replace(/\n/g, '') : await fetch(j.download_url).then(r => r.blob()).then(b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(b); }));
-    await setNarrator(b64, ref_text, c.id); toast('Suara narator diganti: ' + c.id); voicePage();
+    await setNarrator(b64, ref_text, c.id, Number(state.kand.kecepatan || 1)); toast('Suara narator diganti: ' + c.id); voicePage();
   } catch (e) { toast('Gagal: ' + e.message, 6000); }
 }
 async function uploadVoice() {
