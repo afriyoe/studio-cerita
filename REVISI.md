@@ -37,3 +37,5 @@ Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna 
 - Dashboard → proyek → kartu **🚀 Produksi otomatis** → pilih pekerja (Flow asli 360p/720p atau PakFlow 720p) → **Mulai produksi**.
 - Pekerja di laptop (`Downloads\StudioCerita\4-PEKERJA-PRODUKSI.cmd`, kode `tools/pekerja_produksi.mjs`) menjalankan: narasi → jumlah & durasi shot disesuaikan dengan panjang kalimat (kalimat panjang = scene tambahan, kalimat pendek = shot lebih sedikit) → klip Flow + referensi tokoh + tanpa dialog → unggah klip & gambar kunci → rakit → selesai.
 - Storyboard **tidak lagi selalu 2 shot per kalimat**. Jumlahnya mengikuti narasi (±8 dtk per shot).
+
+- 8 Des: klip Flow dibuat **bersamaan** dengan narasi. Durasi awal diperkirakan dari teks (±0,056 dtk/huruf @1.2); setelah narasi jadi, kalimat yang kurang cukup **ditambah shot di akhir**. Action narasi tidak lagi menyimpan project.json (hindari bentrok).

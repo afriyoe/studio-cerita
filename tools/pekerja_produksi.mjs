@@ -112,50 +112,50 @@ async function produksi(slug, req) {
   const maxLen = pakflow ? 8 : 8;                    // detik per shot (Veo PakFlow tetap 8)
   let { data: p } = await ghJson(`projects/${slug}/project.json`);
 
-  // 1. narasi
+  // 1. narasi (jalan di GitHub Action) — klip TIDAK menunggu narasi, dibuat bersamaan
   const tim = (await ghJson(`projects/${slug}/audio/timing.json`)).data;
   const narasiOk = tim && tim.spans && tim.spans.length === p.scenes.length && !req.ulang_narasi;
+  let lamaSha = null;
   if (!narasiOk) {
-    await status(slug, "narasi", "membuat narasi (GitHub Action, bisa 30–90 menit untuk OmniVoice)");
-    const lama = (await ghGet(`projects/${slug}/audio/timing.json`))?.sha;
-    await ghPut(`projects/${slug}/audio/narasi.request.json`, JSON.stringify({ voice: req.suara || "omnivoice", requested: now() }), `Minta narasi ${slug} (produksi)`);
-    const t0 = Date.now();
-    while (true) {
-      await sleep(60000); await detak(`menunggu narasi ${slug}`);
-      const s = (await ghGet(`projects/${slug}/audio/timing.json`))?.sha;
-      if (s && s !== lama) break;
-      if (Date.now() - t0 > 4 * 3600e3) throw new Error("narasi tidak selesai dalam 4 jam");
-    }
+    lamaSha = (await ghGet(`projects/${slug}/audio/timing.json`))?.sha || "";
+    const ada = (await ghJson(`projects/${slug}/audio/narasi.request.json`)).data;
+    if (!(ada && ada.requested && ada.requested >= req.requested))   // jangan minta dua kali (pekerja dijalankan ulang)
+      await ghPut(`projects/${slug}/audio/narasi.request.json`, JSON.stringify({ voice: req.suara || "omnivoice", requested: now() }), `Minta narasi ${slug} (produksi)`);
   }
-  const timing = (await ghJson(`projects/${slug}/audio/timing.json`)).data;
+  // perkiraan durasi dari panjang teks (±0,056 dtk/huruf di kecepatan 1.2) bila narasi belum ada
+  const kira = () => p.scenes.map((sc) => { const d = sc.text.length * 0.056 + (sc.pause ?? 0.4); return [0, d, d]; });
 
   // 2. atur shot: jumlah & durasi mengikuti panjang kalimat (klip tidak boleh diulang)
-  p = await ubahProyek(slug, (d) => {
+  //    tambahSaja=true: hanya menambah shot di akhir kalimat yang kurang, shot lain tidak diubah
+  const aturShot = (spans, tambahSaja, pesan) => ubahProyek(slug, (d) => {
     d.scenes.forEach((sc, i) => {
-      const [a, , c] = timing.spans[i]; const span = c - a;
+      const [a, , c] = spans[i]; const span = c - a;
       const n = Math.max(1, Math.ceil(span / maxLen));
       const aktif = sc.shots.filter((s) => s.status !== "dilewati");
-      while (aktif.length < n) {           // tambah scene baru dari shot terakhir dengan sudut kamera lain
+      while (aktif.length < n) {           // tambah scene baru di akhir dengan sudut kamera lain
         const last = aktif[aktif.length - 1] || sc.shots[0];
         const ns = { ...last, id: `${sc.id}${String.fromCharCode(97 + sc.shots.length)}`, clip: "", keyframe: "", status: "menunggu", note: "scene tambahan",
-          motion_prompt: last.motion_prompt + " Continue the moment from a different camera angle." };
+          seconds: pakflow ? 8 : (last.seconds || 8),
+          motion_prompt: last.motion_prompt.replace(/ Continue the moment from a different camera angle\./g, "") + " Continue the moment from a different camera angle." };
         sc.shots.push(ns); aktif.push(ns);
       }
+      if (tambahSaja) return;
       aktif.slice(n).forEach((s) => { if (!s.clip) { s.status = "dilewati"; s.note = "tidak perlu (kalimat pendek)"; } });
       const dur = Math.min(15, Math.max(3, Math.ceil(span / n + 0.5)));
       aktif.slice(0, n).forEach((s) => { s.seconds = pakflow ? 8 : dur; if (req.ulang_klip) { s.clip = ""; s.status = "menunggu"; } });
     });
-  }, `Produksi ${slug}: atur shot sesuai narasi`);
+  }, pesan);
 
   // 3. klip Google Flow
   const ref = conf.flow?.referensi_tokoh || { Orna: "refs/orna.jpg" };
   const refFiles = {};
   for (const [nama, path] of Object.entries(ref)) refFiles[nama] = await refLokal(String(path).split(" ")[0]);
+  const buatKlip = async (p, ket) => {
   const todo = p.scenes.flatMap((sc) => sc.shots).filter((s) => s.status !== "dilewati" && !s.clip);
   if (todo.length) {
     const per = pakflow ? 60 : (pek === "flow-720" ? 3 : 1);
     const kredit = todo.reduce((t, s) => t + (pakflow ? 60 : per * (s.seconds || 4)), 0);
-    await status(slug, "klip", `${todo.length} klip di Google Flow (±${kredit} kredit)`, { total: todo.length, selesai: 0 });
+    await status(slug, "klip", `${todo.length} klip${ket} di Google Flow (±${kredit} kredit)`, { total: todo.length, selesai: 0 });
     const scenes = todo.map((s) => {
       const teks = `${s.motion_prompt} ${bersih(s.image_prompt)}`;
       const tokoh = Object.keys(refFiles).filter((n) => new RegExp(`\\b${n}\\b`, "i").test(teks));
@@ -184,7 +184,7 @@ async function produksi(slug, req) {
           await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot);
             Object.assign(s, { clip: `media/clips/${j.shot}.mp4`, status: "klip_siap", note: `Flow ${pakflow ? "PakFlow" : pek}` }); if (kf) s.keyframe = kf; }, `Produksi ${slug}: ${j.shot} klip_siap`);
           j.done = true; selesai++;
-          await status(slug, "klip", `${selesai}/${jobs.length} klip selesai`, { total: jobs.length, selesai, gagal });
+          await status(slug, "klip", `${selesai}/${jobs.length} klip${ket} selesai`, { total: jobs.length, selesai, gagal });
         } else if (r.status === "failed") {
           j.done = true; gagal.push(j.shot);
           await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot); s.status = "gagal"; s.note = String(r.error || "").slice(0, 200); }, `Produksi ${slug}: ${j.shot} gagal`);
@@ -193,6 +193,27 @@ async function produksi(slug, req) {
       await detak(`klip ${slug}: ${selesai}/${jobs.length}`);
     }
     if (gagal.length) log(`klip gagal: ${gagal.join(", ")} (dirakit dengan shot lain di kalimat yang sama)`);
+  }
+  };
+
+  if (narasiOk) {
+    p = await aturShot(tim.spans, false, `Produksi ${slug}: atur shot sesuai narasi`);
+    await buatKlip(p, "");
+  } else {
+    await status(slug, "klip", "narasi dibuat di GitHub Action, klip dibuat bersamaan (perkiraan durasi dari teks)");
+    p = await aturShot(kira(), false, `Produksi ${slug}: atur shot (perkiraan)`);
+    await buatKlip(p, " (narasi menyusul)");
+    const t0 = Date.now();
+    while (true) {
+      const sh = (await ghGet(`projects/${slug}/audio/timing.json`))?.sha;
+      if (sh && sh !== lamaSha) break;
+      await status(slug, "narasi", "klip selesai, menunggu narasi GitHub Action");
+      await sleep(60000); await detak(`menunggu narasi ${slug}`);
+      if (Date.now() - t0 > 4 * 3600e3) throw new Error("narasi tidak selesai dalam 4 jam");
+    }
+    const timing = (await ghJson(`projects/${slug}/audio/timing.json`)).data;
+    p = await aturShot(timing.spans, true, `Produksi ${slug}: tambah scene yang kurang`);
+    await buatKlip(p, " tambahan");
   }
 
   // 4. rakit

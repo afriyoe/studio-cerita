@@ -92,7 +92,10 @@ jobs:
         run: |
           git config user.name "studio-bot"
           git config user.email "studio-bot@users.noreply.github.com"
+          # project.json tidak ikut disimpan: pekerja produksi mengubahnya bersamaan (bisa bentrok)
           git add -A projects
+          git reset -q -- 'projects/*/project.json' || true
+          git checkout -- projects/ 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Narasi otomatis: ${{ steps.p.outputs.list }}"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
