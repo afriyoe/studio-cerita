@@ -31,3 +31,4 @@ Proses:
 
 ## Setelan baku (disetujui 8 Des 2026)
 Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna di tiap shot, gaya "clean blocky 3D animated film", 360p untuk uji dan 720p untuk final. Setelan lengkap ada di `config.json` bagian `flow`.
+14. **Klip tanpa dialog.** Veo/Omni bisa menambahkan ucapan bahasa Inggris sendiri (ditemukan di tes PakFlow). Setiap prompt klip wajib memuat: *"No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound."* Suara klip tetap dibuang saat rakit, dan yang dipakai hanya narasi bahasa Indonesia.

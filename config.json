@@ -38,6 +38,8 @@
   "gaya_prompt": "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Tanpa kata 'Roblox'.",
   "durasi": "ikuti panjang kalimat narasi (3-15 dtk), tambah scene bila perlu, klip tidak boleh diulang",
   "max_credits_per_klip": 10,
-  "urutan": "naskah -> narasi OmniVoice (cek Whisper) -> klip Flow sesuai durasi kalimat -> rakit"
+  "urutan": "naskah -> narasi OmniVoice (cek Whisper) -> klip Flow sesuai durasi kalimat -> rakit",
+  "tanpa_dialog": "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.",
+  "pekerja_alternatif": "PakFlow (akun bersama, 45rb kredit): model dipaksa Veo 3.1 Lite LP, 720p, 8 dtk tetap, label 60 kredit/klip; jalan via flow-mcp akun main"
  }
 }
