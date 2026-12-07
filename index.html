@@ -451,7 +451,8 @@ function viewHasil(p) {
 async function loadRuns() {
   const el = $('#runs'); if (!el || !cfg.repo) return;
   try {
-    const j = await gh(`/repos/${cfg.repo}/actions/runs?per_page=8`);
+    const j = await gh(`/repos/${cfg.repo}/actions/runs?per_page=20`);
+    j.workflow_runs = (j.workflow_runs || []).filter(r => !/pages build/i.test(r.name)).slice(0, 8);
     const ico = r => r.status !== 'completed' ? '<span class="badge b-dikerjakan">berjalan</span>' : r.conclusion === 'success' ? '<span class="badge b-klip_siap">berhasil</span>' : `<span class="badge b-gagal">${esc(r.conclusion || 'gagal')}</span>`;
     el.innerHTML = (j.workflow_runs || []).length ? `<table>${j.workflow_runs.map(r => `<tr><td>${esc(r.name)}</td><td>${ico(r)}</td><td>${wib(r.created_at)}</td><td><a style="color:var(--blue)" target="_blank" href="${esc(r.html_url)}">log</a></td></tr>`).join('')}</table>` : 'Belum ada proses.';
     if ((j.workflow_runs || []).some(r => r.status !== 'completed') && state.tab === 'hasil') setTimeout(() => state.tab === 'hasil' && loadRuns(), 15000);
