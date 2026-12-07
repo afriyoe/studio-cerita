@@ -3,8 +3,8 @@
 Pemakaian:
     python tools/narasi_edge.py projects/<slug> [suara]
 
-Suara bawaan: config.json suara.edge_voice, atau id-ID-ArdiNeural (pria). Pilihan lain: id-ID-GadisNeural (wanita).
-Kecepatan: config.json suara.kecepatan (default 1.12) x speed tiap kalimat (dibatasi seperti narasi_colab.py).
+Suara: project.json voice.edge_voice > config.json suara.edge_voice > id-ID-GadisNeural (wanita). Pilihan lain: id-ID-ArdiNeural (pria).
+Kecepatan: voice.kecepatan / config suara.kecepatan (bawaan 1.2), sama untuk semua kalimat kecuali kecepatan_tetap=false.
 Hasil sama dengan narasi_colab.py: audio/vo.wav (24 kHz mono) + audio/timing.json
   {"spans": [[mulai, akhir_suara, akhir_jeda], ...], "words": [[kata, mulai, akhir], ...]}
 Waktu per kata diambil dari WordBoundary milik layanan TTS, jadi tidak perlu Whisper.
@@ -28,7 +28,7 @@ def clean(t):
 
 
 def rate_str(base, speed):
-    v = min(base * 1.06, max(base * 0.95, base * speed))
+    v = base if speed == 1.0 else min(base * 1.06, max(base * 0.95, base * speed))
     pct = round((v - 1) * 100)
     return f"{pct:+d}%"
 
@@ -67,9 +67,11 @@ def main(pdir, voice=None):
     proj = json.load(open(os.path.join(pdir, "project.json"), encoding="utf-8"))
     conf = json.load(open("config.json", encoding="utf-8")) if os.path.exists("config.json") else {}
     su = conf.get("suara", {})
-    voice = voice or su.get("edge_voice") or "id-ID-ArdiNeural"
-    base = float(su.get("kecepatan") or 1.12)
     vcfg = proj.setdefault("voice", {})
+    # urutan: argumen > setelan proyek (voice.edge_voice / voice.kecepatan) > config.json suara > bawaan
+    voice = voice or vcfg.get("edge_voice") or su.get("edge_voice") or "id-ID-GadisNeural"
+    base = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.2)
+    tetap = vcfg.get("kecepatan_tetap", su.get("kecepatan_tetap", True))  # True: semua kalimat sama cepat
     out_wav = os.path.join(pdir, vcfg.get("audio", "audio/vo.wav"))
     out_tim = os.path.join(pdir, vcfg.get("timing", "audio/timing.json"))
     os.makedirs(os.path.dirname(out_wav), exist_ok=True)
@@ -81,7 +83,7 @@ def main(pdir, voice=None):
             if not text:
                 sys.exit(f"Kalimat {sc['id']} kosong. Isi naskah dulu.")
             mp3 = os.path.join(tmp, sc["id"] + ".mp3")
-            ws = asyncio.run(synth(text, voice, rate_str(base, float(sc.get("speed", 1))), mp3))
+            ws = asyncio.run(synth(text, voice, rate_str(base, 1.0 if tetap else float(sc.get("speed", 1))), mp3))
             pcm = to_pcm(mp3)
             # potong hening awal supaya jeda antar-kalimat sesuai field pause
             cut = max(0.0, lead_silence(pcm) - 0.05)
@@ -97,7 +99,7 @@ def main(pdir, voice=None):
             spans.append((round(st, 3), round(se, 3), round(T, 3)))
             for w, a, b in ws:
                 words.append((w, round(st + max(0.0, a - cut), 3), round(st + max(0.0, b - cut), 3)))
-            print(f"{sc['id']}: {dur:.2f} dtk, {len(ws)} kata, rate {rate_str(base, float(sc.get('speed', 1)))}")
+            print(f"{sc['id']}: {dur:.2f} dtk, {len(ws)} kata")
 
     with wave.open(out_wav, "wb") as w:
         w.setnchannels(1)

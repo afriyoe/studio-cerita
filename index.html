@@ -508,11 +508,11 @@ function viewNarasi(p) {
     ${na.ada ? `<p style="margin:6px 0">${na.cocok ? `<span class="badge b-klip_siap">siap</span> ${Math.round(na.durasi)} detik, ${na.n} kalimat` : `<span class="badge b-gagal">perlu dibuat ulang</span> narasi berisi ${na.n} kalimat, naskah sekarang ${p.scenes.length} kalimat`}</p>
       <audio controls preload="none" src="${projMedia(state.slug, v.audio || 'audio/vo.wav')}?t=${Date.now()}" style="width:100%;max-width:520px"></audio>`
       : `<p class="mut" style="margin:6px 0">Belum ada narasi untuk proyek ini. Naskah: ${p.scenes.length} kalimat, ±${words} kata (±${Math.round(words / 2.4)} detik).</p>`}
-    <p class="mut" style="font-size:13px;margin:8px 0 0">Suara narator: <b>${esc(su.label || 'belum dipilih')}</b> · kecepatan ${Number(su.kecepatan || 1.12).toFixed(2)}× · <a style="color:var(--blue)" href="#suara" onclick="setTimeout(route,0)">atur di halaman Suara</a>. Kalau naskah diubah, narasi harus dibuat ulang.</p></div>
+    <p class="mut" style="font-size:13px;margin:8px 0 0">Suara narator: <b>${esc(su.label || 'belum dipilih')}</b> · kecepatan ${Number((p.voice || {}).kecepatan || su.kecepatan || 1.2).toFixed(2)}× (sama semua kalimat) · <a style="color:var(--blue)" href="#suara" onclick="setTimeout(route,0)">atur di halaman Suara</a>. Kalau naskah diubah, narasi harus dibuat ulang.</p></div>
     <div class="card" style="margin-bottom:14px"><b>Narasi otomatis (tanpa Colab)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">GitHub Action membacakan semua kalimat dengan suara neural bahasa Indonesia (Microsoft Edge), lengkap dengan waktu per kata untuk teks di video. Selesai ±1–2 menit. Kecepatan mengikuti halaman Suara.</p>
       <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <select id="edgeVoice">${[['id-ID-ArdiNeural', 'Ardi (pria)'], ['id-ID-GadisNeural', 'Gadis (wanita)']].map(([k, v]) => `<option value="${k}" ${k === (su.edge_voice || 'id-ID-ArdiNeural') ? 'selected' : ''}>${v}</option>`).join('')}</select>
+        <select id="edgeVoice">${[['id-ID-ArdiNeural', 'Ardi (pria)'], ['id-ID-GadisNeural', 'Gadis (wanita)']].map(([k, v]) => `<option value="${k}" ${k === ((p.voice || {}).edge_voice || su.edge_voice || 'id-ID-GadisNeural') ? 'selected' : ''}>${v}</option>`).join('')}</select>
         <button class="pri sm" onclick="narasiAuto()">Buat narasi otomatis</button>
         <span id="narMsg" class="mut" style="font-size:13px"></span></div></div>
     <div class="card"><b>Atau: suara kloning OmniVoice di Google Colab (GPU T4)</b>

@@ -15,5 +15,10 @@
  "openart": {
   "saldo": 2,
   "waktu": "2026-12-07T15:23:08Z"
+ },
+ "suara": {
+  "edge_voice": "id-ID-GadisNeural",
+  "kecepatan": 1.2,
+  "kecepatan_tetap": true
  }
 }

@@ -25,10 +25,13 @@
   }
  ],
  "voice": {
-  "engine": "omnivoice",
+  "engine": "edge-tts",
   "instruct": "male, young adult, low pitch",
   "audio": "audio/vo.wav",
-  "timing": "audio/timing.json"
+  "timing": "audio/timing.json",
+  "edge_voice": "id-ID-GadisNeural",
+  "kecepatan": 1.2,
+  "kecepatan_tetap": true
  },
  "source": {
   "idea_file": "ide-20261206152527.json",
