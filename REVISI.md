@@ -28,3 +28,6 @@ Suara:
 Proses:
 12. Video uji pakai **360p** dulu (hemat kredit), 720p setelah disetujui.
 13. Sebut biaya kredit sebelum generate berbayar.
+
+## Setelan baku (disetujui 8 Des 2026)
+Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna di tiap shot, gaya "clean blocky 3D animated film", 360p untuk uji dan 720p untuk final. Setelan lengkap ada di `config.json` bagian `flow`.

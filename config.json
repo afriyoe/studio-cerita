@@ -25,5 +25,19 @@
   "label": "cowok-muda-rendah",
   "engine": "omnivoice",
   "ref_kecepatan": 1.2
+ },
+ "flow": {
+  "pekerja": "flow-mcp (Google Flow asli, akun Google AI Plus 'main') di laptop MSI",
+  "model_video": "Omni 1.2 Flash",
+  "resolusi_uji": "360p",
+  "resolusi_final": "720p",
+  "rasio": "9:16",
+  "referensi_tokoh": {
+   "Orna": "refs/orna.jpg (laptop: C:\\Users\\rasym\\Downloads\\StudioCerita\\refs\\orna.jpg)"
+  },
+  "gaya_prompt": "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Tanpa kata 'Roblox'.",
+  "durasi": "ikuti panjang kalimat narasi (3-15 dtk), tambah scene bila perlu, klip tidak boleh diulang",
+  "max_credits_per_klip": 10,
+  "urutan": "naskah -> narasi OmniVoice (cek Whisper) -> klip Flow sesuai durasi kalimat -> rakit"
  }
 }
