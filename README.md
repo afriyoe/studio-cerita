@@ -68,9 +68,11 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 - Field `start` per shot = ambil klip mulai detik ke-X, dan `weight` = porsi durasi shot dalam kalimatnya.
 - Repo bisa membesar karena video. Kalau mendekati 1 GB, pindahkan `output/` lama ke GitHub Releases.
 
-## Pekerja Google Flow (Flow by Pak, tanpa Tampermonkey)
+## Pekerja Google Flow (Flow by Pak)
 
-Tampermonkey bentrok dengan ekstensi Flow by Pak (Flow tidak mau terbuka), jadi pekerja Flow berjalan sebagai script Python yang mengendalikan Chrome lewat port debug. Tidak ada ekstensi tambahan di halaman Flow.
+**Cara utama:** ekstensi Chrome `extension/flow-pekerja` (lihat README di folder itu). Aplikasi desktop PakFlow memblokir port debug, dan Tampermonkey bentrok dengan Flow by Pak.
+
+**Cadangan (Python + port debug Chrome):**
 
 1. Di VPS: pasang Python, lalu `pip install playwright requests`.
 2. Jalankan `tools\buka_chrome_flow.bat`. Di jendela Chrome itu (profil khusus `C:\FlowWorker\chrome`), pasang ekstensi Flow by Pak sekali, login, lalu klik **Launch Google Flow**. Jangan pasang Tampermonkey di profil ini.
