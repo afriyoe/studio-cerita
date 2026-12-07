@@ -61,9 +61,11 @@ def main(pdir):
     def jelas(a, text):
         if asr is None:
             return 1.0
-        with tempfile.NamedTemporaryFile(suffix=".wav") as f:
-            sf.write(f.name, a, SR)
-            got = asr.transcribe(f.name, language="id")["text"]
+        # langsung dari array 16 kHz (tanpa ffmpeg)
+        x = np.asarray(a, dtype=np.float32).reshape(-1)
+        n16 = int(len(x) * 16000 / SR)
+        x16 = np.interp(np.linspace(0, len(x) - 1, n16), np.arange(len(x)), x).astype(np.float32)
+        got = asr.transcribe(x16, language="id", fp16=False)["text"]
         return difflib.SequenceMatcher(None, norm(text), norm(got)).ratio()
 
     parts, spans, words, T = [], [], [], 0.0

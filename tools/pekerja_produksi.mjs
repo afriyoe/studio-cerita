@@ -130,7 +130,7 @@ async function produksi(slug, req) {
   const aturShot = (spans, tambahSaja, pesan) => ubahProyek(slug, (d) => {
     d.scenes.forEach((sc, i) => {
       const [a, , c] = spans[i]; const span = c - a;
-      const n = Math.max(1, Math.ceil(span / maxLen));
+      const n = Math.max(1, Math.ceil(span / (maxLen * 1.15)));   // klip boleh diperlambat sedikit (≤15%) supaya tidak perlu klip baru hanya untuk sisa 1 detik
       const aktif = sc.shots.filter((s) => s.status !== "dilewati");
       while (aktif.length < n) {           // tambah scene baru di akhir dengan sudut kamera lain
         const last = aktif[aktif.length - 1] || sc.shots[0];
