@@ -23,7 +23,8 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 | `projects/<slug>/output/` | Video jadi |
 | `tools/rakit.py` | Merakit klip + narasi + teks per kata jadi MP4 9:16 |
 | `tools/narasi_colab.py` | Membuat narasi OmniVoice di Colab, langsung dari/ke repo |
-| `.github/workflows/rakit.yml` | Action "Rakit video" (dipicu dari dashboard) |
+| `tools/narasi_edge.py`, `.github/workflows/narasi.yml` | Narasi otomatis tanpa GPU (dipicu `audio/narasi.request.json`) |
+| `.github/workflows/rakit.yml` | Action "Rakit video" (dipicu `rakit.request.json` dari dashboard) |
 | `PROTOKOL.md` | Aturan main pekerja OpenArt (Claude) |
 | `tools/ambil_media.py`, `.github/workflows/simpan-media.yml` | Menyalin URL hasil OpenArt ke `media/` |
 | `userscript/cerita-chatgpt.user.js` | Pekerja ChatGPT (Tampermonkey): 5 ide, naskah, storyboard |
@@ -57,7 +58,7 @@ Setelah token diisi, buka **Pengaturan → Cek koneksi** untuk memeriksa repo, t
 ## Alur kerja satu video
 
 1. **Naskah:** tab *Naskah*, isi kalimat narasi, mood, speed, dan jeda.
-2. **Narasi (voice over):** tab *Narasi* → salin snippet (repo & slug sudah terisi) → jalankan di Colab (GPU T4). Colab hanya menanyakan token GitHub.
+2. **Narasi (voice over):** tab *Narasi* → **Buat narasi otomatis** (Action *Narasi otomatis*, suara neural Indonesia Ardi/Gadis, ±1–2 menit, waktu per kata dari layanan TTS). Untuk suara kloning: salin snippet Colab OmniVoice di tab yang sama.
 3. **Storyboard:** tab *Storyboard*. Pecah tiap kalimat jadi 2–3 shot (sekitar 2,5–3 detik per shot), lalu isi prompt gambar dan prompt gerak.
 4. **Klip (Google Flow, bawaan):** tab *Antrean* → **Salin perintah untuk Claude** → tempel di chat Claude yang tersambung ke laptop (flow-mcp). Claude membuat klip 9:16 dan langsung menyimpannya ke repo. Detail di `PROTOKOL.md`.
    **Atau OpenArt:** tab *Antrean OpenArt* → **Salin perintah untuk Claude** → tempel di chat Claude yang connector OpenArt-nya menyala → bilang "lanjut" → tempel balasan JSON-nya di **Tempel hasil dari Claude**. Detail di `PROTOKOL.md`.
