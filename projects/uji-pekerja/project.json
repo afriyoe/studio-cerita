@@ -16,7 +16,8 @@
   "engine": "omnivoice",
   "instruct": "male, young adult, low pitch",
   "audio": "audio/vo.wav",
-  "timing": "audio/timing.json"
+  "timing": "audio/timing.json",
+  "engine_last": "edge-tts:id-ID-ArdiNeural"
  },
  "scenes": [
   {
