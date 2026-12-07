@@ -1,8 +1,5 @@
 {
  "tahap": "klip",
- "pesan": "3/19 klip (narasi menyusul) selesai",
- "updated": "2026-12-07T22:24:39.661Z",
- "total": 19,
- "selesai": 3,
- "gagal": []
+ "pesan": "narasi dibuat di GitHub Action, klip dibuat bersamaan (perkiraan durasi dari teks)",
+ "updated": "2026-12-07T22:26:56.156Z"
 }
