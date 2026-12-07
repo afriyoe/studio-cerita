@@ -165,8 +165,20 @@ async function produksi(slug, req) {
       if (tokoh.length) sc.reference_images = tokoh.slice(0, 3).map((n) => refFiles[n]);
       return sc;
     });
-    const g = await flow("generate", { project: slug, scenes, ...(req.akun ? { account: req.akun } : {}) });
-    const jobs = g.jobs.map((j, i) => ({ id: j.id, shot: todo[i].id, done: false }));
+    // job proyek ini yang masih antre/jalan (mis. pekerja sempat dijalankan ulang): pakai, jangan dibuat dua kali
+    const jobs = [];
+    try {
+      const st = await flow("status", { detailed: false });
+      const aktif = (st.jobs || []).filter((j) => String(j.project || "").endsWith(slug) && !["done", "failed", "cancelled", "canceled"].includes(j.status));
+      for (const j of aktif) {
+        const i = todo.findIndex((s, k) => scenes[k] && j.prompt && j.prompt.includes(s.motion_prompt.slice(0, 80)));
+        if (i >= 0) { jobs.push({ id: j.id, shot: todo[i].id, done: false }); log(`pakai job yang sudah antre: ${todo[i].id}`); todo.splice(i, 1); scenes.splice(i, 1); }
+      }
+    } catch (e) { log("cek antrean flow:", e.message); }
+    if (scenes.length) {
+      const g = await flow("generate", { project: slug, scenes, ...(req.akun ? { account: req.akun } : {}) });
+      g.jobs.forEach((j, i) => jobs.push({ id: j.id, shot: todo[i].id, done: false }));
+    }
     let selesai = 0, gagal = [];
     while (jobs.some((j) => !j.done)) {
       const w = await flow("wait", { job_ids: jobs.filter((j) => !j.done).map((j) => j.id), timeout_seconds: 40 });
