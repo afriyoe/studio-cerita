@@ -23,8 +23,8 @@ a{color:#f5c542}
 <header><h1>Mode manual</h1><select id="proj"></select><label><input type="checkbox" id="sembunyi" checked> sembunyikan yang klip_siap</label><a href="index.html">← dashboard</a></header>
 <main>
 <div class="set"><b>Setelan di Flow</b><br>
-1. <b>Gambar kunci:</b> Image · <b>9:16</b> · Nano Banana 2.1 · <b>x1</b>. Tempel <i>prompt gambar</i>, generate, unduh, lalu klik <b>Unggah gambar</b> di shot itu.<br>
-2. <b>Klip:</b> Video · <b>Frames</b> · 9:16 · model & durasi sesuai shot · <b>x1</b>. Start = gambar kunci tadi, tempel <i>prompt gerak</i>, generate, unduh MP4, lalu klik <b>Unggah klip</b>.<br>
+1. <b>Gambar kunci:</b> Image · <b>9:16</b> · <b>Nano Banana Pro</b> · <b>x1</b>, menu setelan <b>biarkan terbuka</b> saat kirim. Tempel <i>prompt gambar</i>, generate, unduh, lalu klik <b>Unggah gambar</b> di shot itu.<br>
+2. <b>Klip:</b> Video · <b>Frames</b> · 9:16 · durasi sesuai shot · <b>model jangan diganti</b> (PakFlow memaksa Veo 3.1 Lite). Start = gambar kunci tadi, tempel <i>prompt gerak</i>, generate, unduh MP4, lalu klik <b>Unggah klip</b>.<br>
 Unggah butuh token di dashboard → Pengaturan (izin <i>Contents: Read and write</i>).</div>
 <div id="list">Memuat…</div>
 </main><div id="toast"></div>
@@ -33,6 +33,8 @@ const LS = k => localStorage.getItem('sc_' + k) || '';
 const m = location.hostname.match(/^([^.]+)\.github\.io$/);
 const cfg = { repo: LS('repo') || (m ? m[1] + '/' + location.pathname.split('/').filter(Boolean)[0] : 'afriyoe/studio-cerita'), branch: LS('branch') || 'main', token: LS('token') };
 const MODEL = { 'veo-lite': 'Veo 3.1 - Lite', omni: 'Omni 1.2 Flash' };
+const GAYA = 'Rendered like a frame from a high-end 3D animated feature film with soft cinematic lighting, NOT a video game screenshot and NOT a phone screen: no game UI, no HUD, no on-screen buttons, no exit button, no joystick, no menus, no health bars, no chat, no phone frame or screen border, no watermark. Absolutely no name tags, usernames or nicknames floating above any character, and no text anywhere. Characters are classic blocky toy-like avatars (Roblox-like body proportions, smooth plastic surfaces), never Minecraft, never voxel or pixel style. Keep Orna exactly the same in every image.';
+const rapikan = p => p.replace(/Roblox-style 3D game render/gi, 'stylized 3D animated film still').replace(/Roblox[- ]style/gi, 'blocky toy-style').replace(/\bRoblox\b/gi, 'blocky toy') + ' ' + GAYA;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const toast = (t, ms = 2500) => { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', ms); };
@@ -61,7 +63,7 @@ async function muat() {
     html += `<div class="shot ${sh.status === 'klip_siap' ? 'done' : ''}" id="sh-${sh.id}">
       <div class="top"><span class="id">#${no} · ${sh.id}</span><span class="badge ${sh.status}">${sh.status}</span>
       <span>Klip: <b>${MODEL[sh.model] || sh.model}</b> · <b>${det} detik</b></span>${sh.note ? `<span style="color:#e88">${esc(sh.note)}</span>` : ''}</div>
-      <div class="lbl">Prompt gambar</div><div class="p">${esc(sh.image_prompt)}</div>
+      <div class="lbl">Prompt gambar</div><div class="p">${esc(rapikan(sh.image_prompt))}</div>
       <div class="lbl">Prompt gerak</div><div class="p">${esc(sh.motion_prompt)}</div>
       ${sh.keyframe ? `<img class="kf" src="projects/${slug}/${sh.keyframe}?t=${Date.now()}">` : ''}
       <div class="row"><button data-c="image_prompt" data-id="${sh.id}">Salin prompt gambar</button><button data-c="motion_prompt" data-id="${sh.id}">Salin prompt gerak</button>
@@ -73,7 +75,7 @@ async function muat() {
 const cari = id => proj.scenes.flatMap(s => s.shots).find(s => s.id === id);
 document.addEventListener('click', async e => {
   const b = e.target.closest('button[data-c]'); if (!b) return;
-  await navigator.clipboard.writeText(cari(b.dataset.id)[b.dataset.c]); toast('Tersalin: ' + b.textContent.replace('Salin ', '') + ' ' + b.dataset.id);
+  const sh = cari(b.dataset.id); await navigator.clipboard.writeText(b.dataset.c === 'image_prompt' ? rapikan(sh.image_prompt) : sh[b.dataset.c]); toast('Tersalin: ' + b.textContent.replace('Salin ', '') + ' ' + b.dataset.id);
 });
 document.addEventListener('change', async e => {
   const inp = e.target.closest('input[data-up]'); if (!inp || !inp.files[0]) return;
