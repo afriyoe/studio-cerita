@@ -2,7 +2,8 @@
  "tokoh_utama": {
   "nama": "Orna",
   "visual_en": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
-  "catatan": "Orna adalah tokoh utama dan narator (\"aku\") di setiap cerita baru. Isi visual_en dengan deskripsi avatar Orna dalam bahasa Inggris agar tampilannya konsisten."
+  "catatan": "Orna adalah tokoh utama dan narator (\"aku\") di setiap cerita baru. Isi visual_en dengan deskripsi avatar Orna dalam bahasa Inggris agar tampilannya konsisten.",
+  "ref": "refs/orna.jpg"
  },
  "tiktok": {
   "akun": [
