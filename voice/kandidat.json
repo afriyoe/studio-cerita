@@ -9,18 +9,6 @@
    "ref_text": "Dulu, di sebuah kota kecil, ada seorang anak yang selalu menatap langit setiap malam. Semua orang bilang dia aneh. Tapi suatu malam... langit itu menjawab."
   },
   {
-   "id": "imut-remaja-sedang-1",
-   "file": "voice/kandidat/imut-remaja-sedang-1.wav",
-   "instruct": "female, teenager, moderate pitch",
-   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
-  },
-  {
-   "id": "imut-remaja-sedang-2",
-   "file": "voice/kandidat/imut-remaja-sedang-2.wav",
-   "instruct": "female, teenager, moderate pitch",
-   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
-  },
-  {
    "id": "imut-muda-sedang-1",
    "file": "voice/kandidat/imut-muda-sedang-1.wav",
    "instruct": "female, young adult, moderate pitch",
@@ -33,21 +21,27 @@
    "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
   },
   {
-   "id": "imut-remaja-tinggi",
-   "file": "voice/kandidat/imut-remaja-tinggi.wav",
-   "instruct": "female, teenager, high pitch",
+   "id": "cowok-remaja-rendah-1",
+   "file": "voice/kandidat/cowok-remaja-rendah-1.wav",
+   "instruct": "male, teenager, low pitch",
    "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
   },
   {
-   "id": "cerita-muda-rendah",
-   "file": "voice/kandidat/cerita-muda-rendah.wav",
-   "instruct": "female, young adult, low pitch",
+   "id": "cowok-remaja-rendah-2",
+   "file": "voice/kandidat/cowok-remaja-rendah-2.wav",
+   "instruct": "male, teenager, low pitch",
    "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
   },
   {
-   "id": "cerita-dewasa-sedang",
-   "file": "voice/kandidat/cerita-dewasa-sedang.wav",
-   "instruct": "female, middle-aged, moderate pitch",
+   "id": "cowok-remaja-sedang-1",
+   "file": "voice/kandidat/cowok-remaja-sedang-1.wav",
+   "instruct": "male, teenager, moderate pitch",
+   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
+  },
+  {
+   "id": "cowok-remaja-sedang-2",
+   "file": "voice/kandidat/cowok-remaja-sedang-2.wav",
+   "instruct": "male, teenager, moderate pitch",
    "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
   }
  ]
