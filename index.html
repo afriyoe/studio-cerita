@@ -130,10 +130,27 @@ const IMG_MODELS = {
   'nano-banana-2': { n: 'Nano Banana 2', c: 20 }
 };
 const DEF_VIDEO = 'vivix-w1', DEF_IMAGE = 'byte-plus-seedream-5-5';
-const vidModel = (p, s) => (MODELS[s.model] && !MODELS[s.model].old) ? s.model : (p.default_model || DEF_VIDEO);
-const clipSec = (p, s) => Math.max(MODELS[vidModel(p, s)].min || 2, Math.min(15, s.seconds || 5));
-const clipCost = (p, s) => Math.round(MODELS[vidModel(p, s)].c * Math.max(1, clipSec(p, s) / 5));
-const imgCost = p => (IMG_MODELS[p.image_model || DEF_IMAGE] || IMG_MODELS[DEF_IMAGE]).c;
+/* Google Flow lewat flow-mcp di laptop (tarif Flow, Des 2026): gambar 0 kredit.
+   Omni 1.2 Flash 720p 3 kredit/detik s.d. 10 dtk lalu 6/detik; 360p sepertiganya. Veo 3.1 Lite 10 kredit (8 dtk). */
+const FLOW_MODELS = {
+  'flow:omni-1.2-flash': { n: 'Omni 1.2 Flash', label: 'Omni 1.2 Flash', min: 3, max: 15 },
+  'flow:veo-3.1-lite': { n: 'Veo 3.1 Lite (8 dtk)', label: 'Veo 3.1 - Lite', min: 8, max: 8, flat: 10 }
+};
+const DEF_FLOW = 'flow:omni-1.2-flash';
+const isFlow = p => (p.worker || 'flow') === 'flow';
+const flowRes = p => p.flow_res || '720p';
+const flowModel = (p, s) => FLOW_MODELS[s.model] ? s.model : (p.flow_model || DEF_FLOW);
+const vidModel = (p, s) => isFlow(p) ? flowModel(p, s) : (MODELS[s.model] && !MODELS[s.model].old) ? s.model : (p.default_model || DEF_VIDEO);
+const modelInfo = (p, s) => isFlow(p) ? FLOW_MODELS[flowModel(p, s)] : MODELS[vidModel(p, s)];
+const clipSec = (p, s) => { const m = modelInfo(p, s); return Math.max(m.min || 2, Math.min(m.max || 15, s.seconds || 5)); };
+function flowCost(p, s) {
+  const m = FLOW_MODELS[flowModel(p, s)], sec = clipSec(p, s);
+  if (m.flat) return m.flat;
+  const c = Math.min(sec, 10) * 3 + Math.max(0, sec - 10) * 6;
+  return flowRes(p) === '360p' ? Math.ceil(c / 3) : c;
+}
+const clipCost = (p, s) => isFlow(p) ? flowCost(p, s) : Math.round(MODELS[vidModel(p, s)].c * Math.max(1, clipSec(p, s) / 5));
+const imgCost = p => isFlow(p) ? 0 : (IMG_MODELS[p.image_model || DEF_IMAGE] || IMG_MODELS[DEF_IMAGE]).c;
 const isUrl = p => /^https?:\/\//.test(p || '');
 const rawURL = p => `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`;
 let state = { proj: null, sha: null, slug: null, tab: 'storyboard', dirty: false, redone: new Set() };
@@ -207,7 +224,7 @@ async function openProj(slug, tab) {
 function shotsAll() { return state.proj.scenes.flatMap(sc => sc.shots.map(s => ({ ...s, _scene: sc.id }))); }
 function render() {
   const p = state.proj, t = state.tab, all = shotsAll();
-  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean OpenArt'], ['narasi', 'Narasi'], ['hasil', 'Hasil video']];
+  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean'], ['narasi', 'Narasi'], ['hasil', 'Hasil video']];
   let h = pipeline(p, all) + `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
     <span style="flex:1"></span><button id="btnSave" class="${state.dirty ? 'pri' : ''}" onclick="save()">${state.dirty ? 'Simpan perubahan' : 'Tersimpan'}</button></div>`;
   if (t === 'naskah') h += viewNaskah(p);
@@ -251,11 +268,17 @@ function setProj(k, v) { state.proj[k] = v; mark(); }
 
 function viewNaskah(p) {
   const opts = (o, cur) => Object.entries(o).filter(([, v]) => !v.old).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v.n} · ${v.c} kredit</option>`).join('');
-  let h = `<div class="card" style="margin-bottom:14px"><b>Model OpenArt</b>
+  const fopts = Object.entries(FLOW_MODELS).map(([k, v]) => `<option value="${k}" ${k === (p.flow_model || DEF_FLOW) ? 'selected' : ''}>${v.n}</option>`).join('');
+  let h = `<div class="card" style="margin-bottom:14px"><b>Pembuat gambar &amp; video</b>
     <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
-      <label class="mut" style="font-size:13px">Gambar kunci<br><select onchange="setProj('image_model',this.value)">${opts(IMG_MODELS, p.image_model || DEF_IMAGE)}</select></label>
-      <label class="mut" style="font-size:13px">Video (bawaan shot baru &amp; shot lama Flow)<br><select onchange="setProj('default_model',this.value)">${opts(MODELS, p.default_model || DEF_VIDEO)}</select></label></div>
-    <p class="mut" style="font-size:12px;margin:6px 0 0">Harga per klip 5 detik di setelan default. Klip lebih panjang dihitung sebanding.</p></div>
+      <label class="mut" style="font-size:13px">Pekerja<br><select onchange="setProj('worker',this.value);render()">
+        <option value="flow" ${isFlow(p) ? 'selected' : ''}>Google Flow (laptop, flow-mcp)</option>
+        <option value="openart" ${!isFlow(p) ? 'selected' : ''}>OpenArt (connector)</option></select></label>
+      ${isFlow(p) ? `<label class="mut" style="font-size:13px">Model video Flow<br><select onchange="setProj('flow_model',this.value);render()">${fopts}</select></label>
+      <label class="mut" style="font-size:13px">Resolusi<br><select onchange="setProj('flow_res',this.value);render()">${['720p', '360p'].map(r => `<option ${r === flowRes(p) ? 'selected' : ''}>${r}</option>`).join('')}</select></label>`
+      : `<label class="mut" style="font-size:13px">Gambar kunci<br><select onchange="setProj('image_model',this.value)">${opts(IMG_MODELS, p.image_model || DEF_IMAGE)}</select></label>
+      <label class="mut" style="font-size:13px">Video<br><select onchange="setProj('default_model',this.value)">${opts(MODELS, p.default_model || DEF_VIDEO)}</select></label>`}</div>
+    <p class="mut" style="font-size:12px;margin:6px 0 0">${isFlow(p) ? 'Flow: gambar 0 kredit. Omni 1.2 Flash 720p = 3 kredit/detik (5 dtk = 15), 360p = 1 kredit/detik (5 dtk = 5); lewat 10 detik tarifnya dua kali lipat. Klip dibuat langsung 9:16 dengan foto referensi karakter.' : 'Harga OpenArt per klip 5 detik di setelan default. Klip lebih panjang dihitung sebanding.'}</p></div>
     <div class="card" style="margin-bottom:14px"><b>Gaya visual (ditempel di depan setiap prompt gambar)</b>
     <textarea rows="3" oninput="setProj('style_prefix',this.value)">${esc(p.style_prefix)}</textarea>
     <b style="display:block;margin-top:10px">Karakter</b>
@@ -275,7 +298,7 @@ function addScene() {
   const n = state.proj.scenes.length + 1, id = 's' + String(n).padStart(2, '0');
   state.proj.scenes.push({ id, mood: 'tenang', speed: 1, pause: 0.5, text: '', shots: [newShot(id + 'a')] }); mark(); render();
 }
-function newShot(id) { return { id, image_prompt: '', motion_prompt: '', model: (state.proj && state.proj.default_model) || DEF_VIDEO, seconds: 5, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' }; }
+function newShot(id) { return { id, image_prompt: '', motion_prompt: '', model: state.proj && isFlow(state.proj) ? (state.proj.flow_model || DEF_FLOW) : (state.proj && state.proj.default_model) || DEF_VIDEO, seconds: 5, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' }; }
 
 function shotCard(s, sc) {
   const media = s.clip ? `<video src="${projMedia(state.slug, s.clip)}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" controls></video>`
@@ -285,7 +308,7 @@ function shotCard(s, sc) {
     <div class="row"><b>${s.id}</b><span class="badge b-${s.status}">${STATUS[s.status] || s.status}</span></div>
     <label class="mut">Prompt gambar</label><textarea oninput="setShot('${s.id}','image_prompt',this.value)">${esc(s.image_prompt)}</textarea>
     <label class="mut">Prompt gerak</label><textarea oninput="setShot('${s.id}','motion_prompt',this.value)">${esc(s.motion_prompt)}</textarea>
-    <select style="width:100%" onchange="setShot('${s.id}','model',this.value)">${Object.entries(MODELS).filter(([k, v]) => !v.old).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v.n} · ${v.c}</option>`).join('')}</select>
+    <select style="width:100%" onchange="setShot('${s.id}','model',this.value)">${(isFlow(state.proj) ? Object.entries(FLOW_MODELS) : Object.entries(MODELS).filter(([k, v]) => !v.old)).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v.n}${v.c ? ' · ' + v.c : ''}</option>`).join('')}</select>
     <div class="row"><span class="mut">durasi</span><input type="number" min="2" max="15" value="${s.seconds}" oninput="setShot('${s.id}','seconds',this.value)" title="Panjang klip yang dibuat">
       <span class="mut">mulai</span><input type="number" step="0.1" min="0" value="${s.start}" oninput="setShot('${s.id}','start',this.value)" title="Ambil klip mulai detik ke-"></div>
     <div class="row"><button class="sm" onclick="redo('${s.id}','klip')" title="Buat ulang klip saja">Ulang klip</button>
@@ -308,7 +331,7 @@ function redo(id, what) {
 }
 
 /* biaya shot yang belum jadi: gambar kunci (kalau belum ada) + klip */
-const shotNeed = (p, s) => (s.keyframe ? 0 : imgCost(p)) + clipCost(p, s);
+const shotNeed = (p, s) => (s.keyframe || isFlow(p) ? 0 : imgCost(p)) + clipCost(p, s);
 const QUEUED = ['menunggu', 'gambar_siap', 'gagal', 'dikerjakan'];
 function viewQueue(p, all) {
   const c = k => all.filter(s => s.status === k).length, done = c('klip_siap');
@@ -321,9 +344,9 @@ function viewQueue(p, all) {
     <div class="card"><span class="mut">Menunggu klip</span><b>${c('gambar_siap')}</b></div>
     <div class="card"><span class="mut">Gagal</span><b style="color:var(--bad)">${c('gagal')}</b></div>
     <div class="card"><span class="mut">Perkiraan kredit antrean</span><b>${credit.toLocaleString('id-ID')}</b></div>
-    <div class="card"><span class="mut">Saldo OpenArt terakhir</span><b>${saldoText()}</b>${saldoNote()}</div></div>
+    ${isFlow(p) ? '' : `<div class="card"><span class="mut">Saldo OpenArt terakhir</span><b>${saldoText()}</b>${saldoNote()}</div>`}</div>
     <div class="bar"><div style="width:${all.length ? 100 * done / all.length : 0}%"></div></div>
-    <div class="card" style="margin-bottom:14px"><b>1. Kirim antrean ke Claude (OpenArt)</b>
+    ${isFlow(p) ? viewFlowWorker(p, q, n) : `<div class="card" style="margin-bottom:14px"><b>1. Kirim antrean ke Claude (OpenArt)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">Claude dengan connector <b>OpenArt</b> membuat gambar kunci (pakai foto referensi karakter) lalu klip image-to-video, persis sesuai prompt di sini. Salin perintahnya, tempel di chat Claude baru yang connector OpenArt-nya menyala.</p>
       <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span class="mut">Kerjakan</span><input type="number" id="qN" min="1" max="${Math.max(1, q.length)}" value="${n}" style="width:64px" oninput="state.batch=Number(this.value)||1;$('#qCost').textContent=batchCost()">
@@ -333,10 +356,72 @@ function viewQueue(p, all) {
     <div class="card" style="margin-bottom:14px"><b>2. Tempel hasil dari Claude</b>
       <p class="mut" style="font-size:13px;margin:6px 0">Claude membalas dengan blok JSON berisi URL gambar/klip per shot. Tempel di sini, lalu <b>Terapkan & simpan</b>. GitHub Action <i>Simpan media OpenArt</i> menyalin file-nya ke repo dalam ±1 menit.</p>
       <textarea id="qPaste" rows="4" placeholder='{"hasil":[{"id":"s01a","keyframe":"https://…","clip":"https://…","status":"klip_siap"}]}'></textarea>
-      <button class="sm pri" style="margin-top:8px" onclick="applyClaude()">Terapkan & simpan</button></div>
+      <button class="sm pri" style="margin-top:8px" onclick="applyClaude()">Terapkan & simpan</button></div>`}
     <div class="card"><table><tr><th>#</th><th>Shot</th><th>Status</th><th>Model</th><th>Kredit</th><th>Prompt gerak</th><th>Catatan</th></tr>
-    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${MODELS[vidModel(p, s)].n} · ${clipSec(p, s)}s</td><td>${shotNeed(p, s)}</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="7" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
+    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${modelInfo(p, s).n} · ${clipSec(p, s)}s${isFlow(p) ? ' · ' + flowRes(p) : ''}</td><td>${shotNeed(p, s)}</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="7" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
     </table></div>`;
+}
+function viewFlowWorker(p, q, n) {
+  setTimeout(loadFlowAccounts, 0);
+  return `<div class="card" style="margin-bottom:14px"><b>Kirim antrean ke Claude (Google Flow di laptop)</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">Klip dibuat oleh Claude lewat <b>flow-mcp</b> di laptop (Chrome khusus Flow harus terbuka dan laptop tidak tidur). Claude langsung menyimpan klip ke repo, jadi tidak ada langkah tempel. Buka chat Claude yang tersambung ke laptop MSI, lalu tempel perintahnya.</p>
+      <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="mut">Kerjakan</span><input type="number" id="qN" min="1" max="${Math.max(1, q.length)}" value="${n}" style="width:64px" oninput="state.batch=Number(this.value)||1;$('#qCost').textContent=batchCost()">
+        <span class="mut">shot berikutnya · ±<b id="qCost">${batchCost(n)}</b> kredit Flow</span>
+        <button class="pri sm" onclick="copyFlow()">Salin perintah untuk Claude</button></div>
+      <p class="mut" style="font-size:12px;margin:8px 0 0">Claude menyebut total kredit dan menunggu "lanjut" sebelum generate. Kalau kredit satu akun habis, akun itu dimatikan dan shot-nya diulang di akun berikutnya.</p></div>
+    <div class="card" style="margin-bottom:14px"><b>Akun Google Flow</b><div id="flowAcc" class="mut" style="font-size:13px;margin-top:6px">Memuat…</div>
+      <p class="mut" style="font-size:12px;margin:8px 0 0">Tambah akun: di laptop, klik dua kali <code>Downloads\\StudioCerita\\2-TAMBAH-AKUN-FLOW.cmd</code> lalu login di jendela yang terbuka. Daftar ini diperbarui Claude setiap selesai bekerja.</p></div>`;
+}
+async function loadFlowAccounts() {
+  const el = $('#flowAcc'); if (!el) return;
+  try {
+    const w = JSON.parse((await readText('worker/flow.json')).text);
+    const age = (Date.now() - Date.parse(w.updated)) / 60000;
+    el.innerHTML = `<table><tr><th>Akun</th><th>Status</th><th>Kredit terakhir</th><th>Catatan</th></tr>${(w.accounts || []).map(a => `<tr><td><b>${esc(a.name)}</b></td><td><span class="badge ${a.enabled ? 'b-klip_siap' : 'b-gagal'}">${a.enabled ? 'aktif' : 'mati'}</span></td><td>${a.credits ?? '?'}</td><td class="mut">${esc(a.note || '')}</td></tr>`).join('')}</table>
+      <div class="mut" style="font-size:12px;margin-top:6px">Diperbarui ${wib(w.updated)} (${Math.round(age)} menit lalu)${w.message ? ' · ' + esc(w.message) : ''}</div>`;
+  } catch { el.textContent = 'Belum ada laporan (worker/flow.json dibuat setelah Claude bekerja pertama kali).'; }
+}
+/* perintah untuk Claude yang tersambung ke laptop (flow-mcp) + punya akses tulis repo */
+async function copyFlow() {
+  const p = state.proj, n = Number($('#qN').value) || 1, list = queuedShots(n);
+  if (!list.length) { toast('Tidak ada shot di antrean.'); return; }
+  let conf = {}; try { conf = JSON.parse((await readText('config.json')).text); } catch { }
+  const tok = conf.tokoh_utama || {};
+  const chars = p.characters.map(c => {
+    let ref = c.ref || '';
+    if (!ref && tok.ref && tok.nama && c.name.toLowerCase() === tok.nama.toLowerCase()) ref = tok.ref;
+    return { name: c.name, desc: c.desc, ref: ref && !isUrl(ref) ? (ref.startsWith('refs/') ? ref : `projects/${state.slug}/${ref}`) : '' };
+  });
+  const shots = list.map(s => {
+    const sc = p.scenes.find(x => x.shots.some(y => y.id === s.id));
+    const named = chars.filter(c => new RegExp('\\b' + c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(s.image_prompt + ' ' + s.motion_prompt + ' ' + (sc ? sc.text : '')));
+    return {
+      id: s.id,
+      prompt: [s.motion_prompt, s.image_prompt, ...named.map(c => `${c.name}: ${String(c.desc || '').trim().replace(/[.\s]*$/, '.')}`), p.style_prefix].filter(Boolean).join(' '),
+      referensi_repo: named.filter(c => c.ref).map(c => c.ref),
+      model: modelInfo(p, s).label,
+      durasi: clipSec(p, s),
+      kredit: shotNeed(p, s)
+    };
+  });
+  const total = shots.reduce((a, s) => a + s.kredit, 0);
+  const txt = `Kamu pekerja Google Flow untuk Studio Cerita (repo ${cfg.repo}, proyek "${state.slug}"). Pakai tool flow-mcp di laptop (mcp__remote-devices__flow__*) dan akses tulis repo (add_repo ${cfg.repo} dengan access push bila belum).
+
+Aturan:
+1. flow_status dan flow_accounts (lewat flow_call, action list). Kalau ada hint (belum login / tidak ada proyek), sampaikan ke saya dan berhenti. Pakai proyek Flow bernama atau berisi "Studio Cerita" kalau ada, atau buat dengan flow_new_project.
+2. Total perkiraan ${total} kredit Flow untuk ${shots.length} shot. Sebutkan, lalu TUNGGU saya bilang "lanjut".
+3. Pastikan file referensi ada di laptop: unduh tiap path di referensi_repo dari repo ke ~/Downloads/StudioCerita/<path yang sama> (device_commit_files), lalu pakai path Windows-nya (C:\\Users\\<nama>\\Downloads\\StudioCerita\\...) sebagai reference_images.
+4. Kirim SEMUA shot dalam SATU flow_generate: project "${state.slug}", type video, model sesuai field model, resolution ${flowRes(p)}, aspect_ratio 9:16, duration = durasi, max_credits = kredit + 2, reference_images sesuai poin 3, prompt apa adanya. Tanpa account (flow-mcp membagi ke semua akun aktif).
+5. flow_wait sampai finished. Kalau ada job gagal karena kredit habis / tidak cukup, matikan akun itu (flow_accounts action disable) lalu flow_retry job itu. Gagal lain: catat alasannya di note shot, status "gagal".
+6. Tiap klip jadi: device_stage_files file .mp4-nya, salin ke repo projects/${state.slug}/media/clips/<id>.mp4, buat gambar kunci dari frame pertama dengan ffmpeg ke projects/${state.slug}/media/keyframes/<id>.jpg. Di project.json shot itu: clip, keyframe, status "klip_siap", note "Flow <model> <resolusi>". Ubah HANYA field itu.
+7. Tulis worker/flow.json: {"updated": ISO waktu, "message": ringkas, "accounts": [{"name","enabled","credits": sisa bila terbaca dari flow_status, "note"}]}.
+8. Commit dan push (git pull --rebase dulu). Lalu laporkan ringkas: berapa klip jadi, kredit terpakai, akun yang dipakai/dimatikan.
+
+Shot:
+${JSON.stringify(shots, null, 1)}`;
+  try { await navigator.clipboard.writeText(txt); toast(`Perintah Flow ${shots.length} shot disalin (±${total} kredit). Tempel di chat Claude yang tersambung ke laptop.`, 5000); }
+  catch { const w = window.open('', '_blank'); if (w) { w.document.body.innerText = txt; } else toast('Tidak bisa menyalin otomatis.'); }
 }
 function queuedShots(n) {
   return shotsAll().filter(s => QUEUED.includes(s.status) && s.status !== 'dikerjakan').slice(0, n);

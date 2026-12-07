@@ -59,7 +59,8 @@ Setelah token diisi, buka **Pengaturan → Cek koneksi** untuk memeriksa repo, t
 1. **Naskah:** tab *Naskah*, isi kalimat narasi, mood, speed, dan jeda.
 2. **Narasi (voice over):** tab *Narasi* → salin snippet (repo & slug sudah terisi) → jalankan di Colab (GPU T4). Colab hanya menanyakan token GitHub.
 3. **Storyboard:** tab *Storyboard*. Pecah tiap kalimat jadi 2–3 shot (sekitar 2,5–3 detik per shot), lalu isi prompt gambar dan prompt gerak.
-4. **Gambar & klip (OpenArt):** tab *Antrean OpenArt* → **Salin perintah untuk Claude** → tempel di chat Claude yang connector OpenArt-nya menyala → bilang "lanjut" → tempel balasan JSON-nya di **Tempel hasil dari Claude**. Detail di `PROTOKOL.md`.
+4. **Klip (Google Flow, bawaan):** tab *Antrean* → **Salin perintah untuk Claude** → tempel di chat Claude yang tersambung ke laptop (flow-mcp). Claude membuat klip 9:16 dan langsung menyimpannya ke repo. Detail di `PROTOKOL.md`.
+   **Atau OpenArt:** tab *Antrean OpenArt* → **Salin perintah untuk Claude** → tempel di chat Claude yang connector OpenArt-nya menyala → bilang "lanjut" → tempel balasan JSON-nya di **Tempel hasil dari Claude**. Detail di `PROTOKOL.md`.
 5. **Rakit:** tab *Hasil video* → **Rakit video sekarang** (aktif setelah narasi siap). Status proses GitHub tampil di tab yang sama, dan musik latar OpenArt bisa ditambahkan di sana. Shot yang belum punya klip memakai gambar kunci dengan zoom pelan.
 
 ## Catatan
