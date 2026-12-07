@@ -79,17 +79,17 @@
     box.dispatchEvent(new InputEvent('input', { bubbles: true })); await W(600);
     return box;
   }
+  // PakFlow menyembunyikan tombol kirim (data-hide-submit) selama ia menyetel model atau ada >=2 generate berjalan
   async function kirim(box) {
-    const tb = $$('button[aria-label="Start generation"]').pop();
-    if (tb && tb.getAttribute('data-hide-submit') === 'true') throw new Error('tombol generate disembunyikan PakFlow');
-    if (tb && !tb.disabled) tb.click();
-    await W(3000);
-    if (box.innerText.trim()) {
-      box.focus();
-      for (const t of ['keydown', 'keypress', 'keyup']) box.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-      await W(3000);
+    const t0 = Date.now(); let tb;
+    while (Date.now() - t0 < 120000) {
+      tb = $$('button[aria-label="Start generation"]').pop();
+      if (tb && tb.getAttribute('data-hide-submit') !== 'true' && !tb.disabled) break;
+      tampil('menunggu tombol kirim dari PakFlow'); await W(2000); tb = null;
     }
-    if (box.innerText.trim()) throw new Error('prompt tidak terkirim (tombol generate tidak merespons)');
+    if (!tb) throw new Error('tombol kirim disembunyikan PakFlow > 2 menit (ada generate lain berjalan?)');
+    tb.click(); await W(3000);
+    if (box.innerText.trim()) throw new Error('prompt tidak terkirim');
   }
   const mediaSrc = () => new Set($$('img[alt^="Tile"], video').map(e => e.currentSrc || e.src).filter(Boolean));
   const persen = () => /(^|\s)\d{1,3}%(\s|$)/.test(document.querySelector('main')?.innerText || document.body.innerText);
@@ -146,7 +146,7 @@
   }
   async function buatKlip(proj, shot, blob) {
     await bukaSetelan(); await klik('Video'); await klik('Frames'); await klik(proj.aspect === '16:9' ? '16:9' : '9:16');
-    await pilihMenu($$('button[aria-label="Select model family"]').filter(vis).pop(), MODEL[shot.model] || MODEL['veo-lite']);
+    // model video TIDAK diubah: PakFlow selalu memaksa Veo 3.1 - Lite [Lower Priority] dan menyembunyikan tombol kirim bila diganti
     const det = [4, 6, 8].find(d => d >= (shot.seconds || 4)) || 8;
     await klik(det + 's'); await klik('x1'); await tutupMenu();
     // frame awal: selalu unggah gambar kunci sendiri dengan nama unik, lalu cari namanya

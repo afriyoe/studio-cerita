@@ -16,3 +16,8 @@ Pengganti Tampermonkey, yang bentrok dengan ekstensi Flow by Pak. Ekstensi ini m
 - Kalau gagal, status jadi `gagal` dan alasannya ditulis di `note`. Jeda 45 detik antar-generate. Detak ditulis ke `worker/status.json` tiap menit.
 
 Versi 0.1 belum diuji dengan generate video sungguhan. Pantau shot pertama, dan kalau ada `gagal`, kirim isi `note`-nya ke Claude.
+
+## Aturan PakFlow (dari kode ekstensinya)
+- Mode Video: PakFlow selalu memakai **Veo 3.1 - Lite [Lower Priority]** dan menyamarkan labelnya. Pekerja tidak mengganti model video; field `model` di shot diabaikan.
+- Tombol kirim disembunyikan selama PakFlow menyetel model atau saat ada 2+ generate berjalan di halaman. Pakai **proyek baru khusus pekerja** supaya generate orang lain tidak ikut menahan.
+- Mode Image tidak diatur PakFlow.
