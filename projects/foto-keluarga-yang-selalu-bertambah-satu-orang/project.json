@@ -47,16 +47,16 @@
    "shots": [
     {
      "id": "s01a",
-     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna, a teenage blocky boy avatar with a square head, messy dark brown hair with one strand sticking up, oversized black hoodie with a small white four-point star chest emblem, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace, stands frozen in front of an old framed family photograph. His eyes are wide with shock. The photograph contains several family members and one mysterious additional child. Dark antique living room, warm dim lighting, dramatic shadows, cinematic close-up, shallow depth of field, smooth plastic materials, soft global illumination, glowing bloom, vivid saturated colors, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna, a teenage blocky boy avatar with a square head, messy dark brown hair with one strand sticking up, oversized black hoodie with a small white four-point star chest emblem, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace, stands frozen in front of an old framed family photograph. His eyes are wide with shock. The photograph contains several family members and one mysterious additional child. Dark antique living room, warm dim lighting, dramatic shadows, cinematic close-up, shallow depth of field, smooth plastic materials, soft global illumination, glowing bloom, vivid saturated colors. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly leans toward the photograph, his eyes widening. The camera slowly pushes toward the mysterious child inside the frame.",
      "model": "minimax-h3-swift",
      "seconds": 8,
      "start": 0,
      "weight": 1,
-     "keyframe": "media/keyframes/s01a.jpg",
-     "clip": "media/clips/s01a.mp4",
-     "status": "klip_siap",
-     "note": "Flow PakFlow"
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": "ulang: foto berisi manusia asli"
     },
     {
      "id": "s01b",
