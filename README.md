@@ -67,3 +67,18 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 - Satu klip Veo 3.1 Lite (4/6/8 detik) = 10 kredit. Omni Flash 1.2 = 3 kredit/detik di 720p. Perkiraan sisa kredit tampil di tab antrean.
 - Field `start` per shot = ambil klip mulai detik ke-X, dan `weight` = porsi durasi shot dalam kalimatnya.
 - Repo bisa membesar karena video. Kalau mendekati 1 GB, pindahkan `output/` lama ke GitHub Releases.
+
+## Pekerja Google Flow (Flow by Pak, tanpa Tampermonkey)
+
+Tampermonkey bentrok dengan ekstensi Flow by Pak (Flow tidak mau terbuka), jadi pekerja Flow berjalan sebagai script Python yang mengendalikan Chrome lewat port debug. Tidak ada ekstensi tambahan di halaman Flow.
+
+1. Di VPS: pasang Python, lalu `pip install playwright requests`.
+2. Jalankan `tools\buka_chrome_flow.bat`. Di jendela Chrome itu (profil khusus `C:\FlowWorker\chrome`), pasang ekstensi Flow by Pak sekali, login, lalu klik **Launch Google Flow**. Jangan pasang Tampermonkey di profil ini.
+3. Buat `tools\flow_pekerja.ini`:
+   ```ini
+   [pekerja]
+   repo = afriyoe/studio-cerita
+   token = github_pat_xxx   ; fine-grained, repo ini saja, Contents: Read and write
+   ```
+4. `python tools\flow_pekerja.py cek` → harus muncul *Repo OK* dan daftar tab.
+5. `python tools\flow_pekerja.py rekam` → buka tiap tahap di Flow, ketik nama tahapnya. Struktur halaman + tangkapan layar diunggah ke `worker/rekaman/` (email disamarkan). Dari rekaman ini mode `kerja` (antrean otomatis) dibuat.
