@@ -53,10 +53,10 @@
      "seconds": 8,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": "ulang: foto berisi manusia asli"
+     "keyframe": "media/keyframes/s01a.jpg",
+     "clip": "media/clips/s01a.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     },
     {
      "id": "s01b",
