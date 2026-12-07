@@ -33,7 +33,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "list=${{ github.event.inputs.project }}" >> "$GITHUB_OUTPUT"
           else
-            echo "list=$(git diff --name-only HEAD~1 HEAD -- 'projects/*/rakit.request.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+            echo "list=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'projects/*/rakit.request.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Pasang ffmpeg dan font

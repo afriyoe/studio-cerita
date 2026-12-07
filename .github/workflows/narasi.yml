@@ -37,7 +37,7 @@ jobs:
             echo "list=${{ github.event.inputs.project }}" >> "$GITHUB_OUTPUT"
             echo "voice=${{ github.event.inputs.voice }}" >> "$GITHUB_OUTPUT"
           else
-            list=$(git diff --name-only HEAD~1 HEAD -- 'projects/*/audio/narasi.request.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+            list=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'projects/*/audio/narasi.request.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')
             echo "list=$list" >> "$GITHUB_OUTPUT"
             echo "voice=" >> "$GITHUB_OUTPUT"
           fi
