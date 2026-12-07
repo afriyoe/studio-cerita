@@ -701,7 +701,7 @@ async function setNarrator(b64, ref_text, label) {
 }
 async function pickVoice(i) {
   if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
-  const c = state.kand.kandidat[i], ref_text = state.kand.ref_text;
+  const c = state.kand.kandidat[i], ref_text = c.ref_text || state.kand.ref_text;
   try {
     const j = await gh(`/repos/${cfg.repo}/contents/${c.file}?ref=${cfg.branch}`);
     const b64 = j.content ? j.content.replace(/\n/g, '') : await fetch(j.download_url).then(r => r.blob()).then(b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(b); }));
