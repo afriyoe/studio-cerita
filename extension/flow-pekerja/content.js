@@ -7,7 +7,7 @@
   const vis = e => e && e.getClientRects().length > 0;
   const MODEL = { 'veo-lite': 'Veo 3.1 - Lite', omni: 'Omni 1.2 Flash' };
   const IMG_MODEL = 'Nano Banana Pro';
-  const GAYA = 'Rendered like a high-end 3D animated movie frame with soft cinematic lighting, NOT a video game screenshot: no game UI, no HUD, no on-screen buttons, no joystick, no menus, no health bars, no chat, no text. Characters are classic blocky Roblox-like avatars with smooth plastic surfaces, never Minecraft or voxel style. Keep Orna exactly the same in every image.';
+  const GAYA = 'Rendered like a frame from a high-end 3D animated feature film with soft cinematic lighting, NOT a video game screenshot and NOT a phone screen: no game UI, no HUD, no on-screen buttons, no exit button, no joystick, no menus, no health bars, no chat, no phone frame or screen border, no watermark. Absolutely no name tags, usernames or nicknames floating above any character, and no text anywhere. Characters are classic blocky toy-like avatars (Roblox-like body proportions, smooth plastic surfaces), never Minecraft, never voxel or pixel style. Keep Orna exactly the same in every image.';
   const JEDA = 45000; // jeda antar-generate (ms)
   const VERSI = chrome.runtime.getManifest().version;
   let cfg = { repo: 'afriyoe/studio-cerita', branch: 'main', token: '' }, jalan = false, sibuk = false, pesan = 'siap', saatIni = '';
@@ -151,7 +151,8 @@
     const lengkap = /roblox-style|blocky/i.test(shot.image_prompt) && shot.image_prompt.length > 250;
     const tokoh = lengkap ? '' : proj.characters.filter(c => new RegExp(`\\b${c.name}\\b`, 'i').test(shot.image_prompt)).map(c => `${c.name}: ${c.desc}`).join('. ');
     const dasar = lengkap ? shot.image_prompt : [proj.style_prefix, tokoh, shot.image_prompt].filter(Boolean).join(' ');
-    const prompt = dasar.replace(/Roblox-style 3D game render/gi, 'stylized 3D animated film still with blocky Roblox-like characters') + ' ' + GAYA;
+    // kata "Roblox" memancing tampilan game (nama di atas kepala, tombol); ganti dengan deskripsi netral
+    const prompt = dasar.replace(/Roblox-style 3D game render/gi, 'stylized 3D animated film still').replace(/Roblox[- ]style/gi, 'blocky toy-style').replace(/\bRoblox\b/gi, 'blocky toy') + ' ' + GAYA;
     const box = await isiPrompt(prompt);
     // menu setelan dibiarkan TERBUKA: PakFlow hanya memunculkan tombol kirim di mode Image selama menu ini terlihat
     await bukaSetelan(); await klik('Image');
