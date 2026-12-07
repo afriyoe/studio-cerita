@@ -22,7 +22,7 @@
   "kecepatan_tetap": true,
   "ref": "voice/narator.wav",
   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh.",
-  "label": "imut-muda-sedang-2",
+  "label": "cowok-muda-rendah",
   "engine": "omnivoice",
   "ref_kecepatan": 1.2
  }
