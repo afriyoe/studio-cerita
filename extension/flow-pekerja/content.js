@@ -7,6 +7,7 @@
   const vis = e => e && e.getClientRects().length > 0;
   const MODEL = { 'veo-lite': 'Veo 3.1 - Lite', omni: 'Omni 1.2 Flash' };
   const IMG_MODEL = 'Nano Banana Pro';
+  const GAYA = 'Rendered like a high-end 3D animated movie frame with soft cinematic lighting, NOT a video game screenshot: no game UI, no HUD, no on-screen buttons, no joystick, no menus, no health bars, no chat, no text. Characters are classic blocky Roblox-like avatars with smooth plastic surfaces, never Minecraft or voxel style. Keep Orna exactly the same in every image.';
   const JEDA = 45000; // jeda antar-generate (ms)
   const VERSI = chrome.runtime.getManifest().version;
   let cfg = { repo: 'afriyoe/studio-cerita', branch: 'main', token: '' }, jalan = false, sibuk = false, pesan = 'siap', saatIni = '';
@@ -82,6 +83,13 @@
     box.dispatchEvent(new InputEvent('input', { bubbles: true })); await W(600);
     return box;
   }
+  async function klikAsli(el) {
+    el.scrollIntoView({ block: 'center' }); await W(300);
+    const r = el.getBoundingClientRect();
+    const h = await chrome.runtime.sendMessage({ sc: 'klik', x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) });
+    if (h && !h.ok) throw new Error('klik asli gagal: ' + h.err);
+    await W(800);
+  }
   // PakFlow menyembunyikan tombol kirim (data-hide-submit) selama ia menyetel model atau ada >=2 generate berjalan
   async function kirim(box) {
     const t0 = Date.now(); let tb;
@@ -102,21 +110,22 @@
   }
   const mediaSrc = () => new Set($$('img[alt^="Tile"], video').map(e => e.currentSrc || e.src).filter(Boolean));
   const persen = () => /(^|\s)\d{1,3}%(\s|$)/.test(document.querySelector('main')?.innerText || document.body.innerText);
-  // hasil baru hanya diterima bila panel detailnya memuat potongan prompt kita (proyek bisa dipakai orang lain)
+  // hasil baru: tile baru yang sudah selesai (tanpa "%" di tile itu sendiri).
+  // Bila ada >1 kandidat (proyek bersama), pilih yang panel detailnya memuat potongan prompt kita.
   async function tungguHasil(sebelum, jenis, batasMs, potongan) {
-    const t0 = Date.now(), dicek = new Set(sebelum);
-    const cari = () => $$(jenis === 'video' ? 'video' : 'img[alt^="Tile"]').filter(e => { const s = e.currentSrc || e.src; return s && !dicek.has(s); });
+    const t0 = Date.now(), sel = jenis === 'video' ? 'video' : 'img[alt^="Tile"]';
+    const tileDari = el => { let t = el; for (let i = 0; i < 6 && t.parentElement; i++) { t = t.parentElement; if (t.getBoundingClientRect().height > 120) break; } return t; };
     while (Date.now() - t0 < batasMs) {
       await W(5000);
-      if (persen()) continue;
-      for (const el of cari()) {
-        const src = el.currentSrc || el.src; dicek.add(src);
+      const baru = $$(sel).filter(e => { const s = e.currentSrc || e.src; return s && !sebelum.has(s) && !/\b\d{1,3}%/.test(tileDari(e).innerText || ''); });
+      tampil(`menunggu hasil (${Math.round((Date.now() - t0) / 1000)} dtk, ${baru.length} baru)`);
+      if (baru.length === 1) return baru[0];
+      for (const el of baru) {
         el.scrollIntoView({ block: 'center' }); el.click(); await W(1500);
-        if (document.body.innerText.toLowerCase().includes(potongan)) return el;
-        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await W(500);
+        if (document.body.innerText.toLowerCase().replace(/\s+/g, ' ').includes(potongan)) return el;
       }
-      const teks = document.body.innerText;
-      if (Date.now() - t0 > 20000 && /couldn.t generate|generation failed|violat|not enough credits/i.test(teks.slice(-4000))) throw new Error('Flow menolak/gagal: ' + (teks.match(/[^\n]*(couldn.t generate|failed|violat|credits)[^\n]*/i) || [''])[0].slice(0, 120));
+      const teks = document.body.innerText.slice(-4000);
+      if (Date.now() - t0 > 20000 && /couldn.t generate|generation failed|violat|not enough credits/i.test(teks)) throw new Error('Flow menolak/gagal: ' + (teks.match(/[^\n]*(couldn.t generate|failed|violat|credits)[^\n]*/i) || [''])[0].slice(0, 120));
     }
     throw new Error('waktu habis menunggu hasil');
   }
@@ -141,7 +150,8 @@
     // prompt di storyboard biasanya sudah lengkap (gaya + tokoh); tambahkan hanya bila belum ada
     const lengkap = /roblox-style|blocky/i.test(shot.image_prompt) && shot.image_prompt.length > 250;
     const tokoh = lengkap ? '' : proj.characters.filter(c => new RegExp(`\\b${c.name}\\b`, 'i').test(shot.image_prompt)).map(c => `${c.name}: ${c.desc}`).join('. ');
-    const prompt = lengkap ? shot.image_prompt : [proj.style_prefix, tokoh, shot.image_prompt].filter(Boolean).join(' ');
+    const dasar = lengkap ? shot.image_prompt : [proj.style_prefix, tokoh, shot.image_prompt].filter(Boolean).join(' ');
+    const prompt = dasar.replace(/Roblox-style 3D game render/gi, 'stylized 3D animated film still with blocky Roblox-like characters') + ' ' + GAYA;
     const box = await isiPrompt(prompt);
     // menu setelan dibiarkan TERBUKA: PakFlow hanya memunculkan tombol kirim di mode Image selama menu ini terlihat
     await bukaSetelan(); await klik('Image');
@@ -167,7 +177,9 @@
     const namaFile = `sc_${proj.slug.slice(0, 12)}_${shot.id}_${Date.now() % 100000}`;
     if (!blob) blob = await ghRaw(`projects/${proj.slug}/${shot.keyframe}`);
     await unggahKeFlow(blob, namaFile + '.jpg');
-    $$('button').filter(vis).find(b => b.innerText.trim() === 'Start')?.click(); await W(1500);
+    const tStart = $$('button').filter(vis).find(b => b.innerText.trim() === 'Start');
+    if (!tStart) throw new Error('kotak Start tidak ada (mode Frames belum aktif?)');
+    await klikAsli(tStart); await W(1200);
     const dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText));
     if (!dlg) throw new Error('pemilih frame tidak terbuka');
     $$('button,[role=tab],[role=button]', dlg).find(b => /^uploads$/i.test(b.innerText.trim()))?.click(); await W(1000);
@@ -176,9 +188,9 @@
     const item = $$('button,[role=option],[role=button],[role=listitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || b.innerText.includes(namaFile.slice(0, 20))))
       || (cariBox ? null : $$('button,[role=option],[role=button]', dlg).filter(vis).find(b => b.querySelector('img')));
     if (!item) throw new Error('gambar kunci yang diunggah tidak ditemukan di pemilih');
-    item.click(); await W(800);
+    await klikAsli(item);
     const tambah = $$('button', dlg).find(b => /add to prompt/i.test(b.innerText)); if (!tambah) throw new Error('tombol Add to prompt tidak ada');
-    tambah.click(); await W(1200);
+    await klikAsli(tambah); await W(800);
     const sebelum = mediaSrc();
     await kirim(await isiPrompt(shot.motion_prompt));
     const el = await tungguHasil(sebelum, 'video', 10 * 60000, potong(shot.motion_prompt));
