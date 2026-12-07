@@ -25,6 +25,9 @@ jobs:
       - name: Pasang ffmpeg dan font
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
 
+      - name: Salin media OpenArt yang belum ada di repo
+        run: python3 tools/ambil_media.py "projects/${{ github.event.inputs.project }}"
+
       - name: Rakit
         run: python3 tools/rakit.py "projects/${{ github.event.inputs.project }}"
 
@@ -32,6 +35,7 @@ jobs:
         run: |
           git config user.name "studio-bot"
           git config user.email "studio-bot@users.noreply.github.com"
-          git add "projects/${{ github.event.inputs.project }}/output" "projects/${{ github.event.inputs.project }}/project.json"
+          git add "projects/${{ github.event.inputs.project }}"
+          git reset -q -- "projects/${{ github.event.inputs.project }}/_tmp" 2>/dev/null || true
           git commit -m "Rakit video ${{ github.event.inputs.project }}" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

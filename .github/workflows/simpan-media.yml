@@ -1,0 +1,40 @@
+name: Simpan media OpenArt
+
+on:
+  push:
+    paths:
+      - "projects/*/project.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simpan-media
+  cancel-in-progress: false
+
+jobs:
+  simpan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unduh URL OpenArt ke repo
+        run: python3 tools/ambil_media.py
+
+      - name: Commit
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add projects
+          git diff --cached --quiet && { echo "tidak ada media baru"; exit 0; }
+          git commit -m "Simpan media OpenArt ke repo"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push && exit 0
+            # bentrok dengan edit dashboard: ulangi dari data terbaru
+            git rebase --abort 2>/dev/null || true
+            git reset -q --hard origin/main && python3 tools/ambil_media.py && git add projects && git commit -qm "Simpan media OpenArt ke repo" || exit 0
+            sleep 5
+          done
+          exit 1

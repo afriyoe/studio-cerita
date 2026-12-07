@@ -1,12 +1,12 @@
 # Studio Cerita
 
-Dashboard untuk membuat video cerita vertikal (gaya animasi 3D blok): naskah, storyboard per shot, antrean Google Flow, dan hasil video, semuanya tersimpan di repo ini.
+Dashboard untuk membuat video cerita vertikal (gaya animasi 3D blok), semuanya dengan AI: ide & naskah (ChatGPT), gambar kunci & klip per scene (OpenArt lewat Claude), narasi (OmniVoice), lalu dirakit otomatis jadi MP4. Semua tersimpan di repo ini.
 
 ```
 Dashboard (GitHub Pages)  ──baca/tulis──►  repo (project.json, gambar, klip, video)
                                                ▲                 │
-Worker VPS Windows (Flow + Tampermonkey) ──────┘                 ▼
-                                       GitHub Action "Rakit video" → output/*.mp4
+Claude + connector OpenArt ── URL hasil ───────┘                 ▼
+  (Action "Simpan media OpenArt" salin ke repo)   GitHub Action "Rakit video" → output/*.mp4
 Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 ```
 
@@ -18,13 +18,14 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 | `projects/index.json` | Daftar proyek |
 | `projects/<slug>/project.json` | Naskah, gaya, karakter, kalimat → shot (prompt, model, status) |
 | `projects/<slug>/media/keyframes/` | Gambar kunci per shot |
-| `projects/<slug>/media/clips/` | Klip dari Flow per shot |
+| `projects/<slug>/media/clips/` | Klip dari OpenArt per shot |
 | `projects/<slug>/audio/` | `vo.wav`, `timing.json`, opsional `ref_<mood>.wav` dan `musik.mp3` |
 | `projects/<slug>/output/` | Video jadi |
 | `tools/rakit.py` | Merakit klip + narasi + teks per kata jadi MP4 9:16 |
 | `tools/narasi_colab.py` | Membuat narasi OmniVoice di Colab, langsung dari/ke repo |
 | `.github/workflows/rakit.yml` | Action "Rakit video" (dipicu dari dashboard) |
-| `PROTOKOL.md` | Aturan main untuk worker Flow di VPS |
+| `PROTOKOL.md` | Aturan main pekerja OpenArt (Claude) |
+| `tools/ambil_media.py`, `.github/workflows/simpan-media.yml` | Menyalin URL hasil OpenArt ke `media/` |
 | `userscript/cerita-chatgpt.user.js` | Pekerja ChatGPT (Tampermonkey): 5 ide, naskah, storyboard |
 | `jobs/chatgpt.json` | Antrean tugas untuk pekerja ChatGPT |
 | `ideas/` | Hasil 5 ide per permintaan |
@@ -59,16 +60,19 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
    %run narasi_colab.py
    ```
 3. **Storyboard:** tab *Storyboard*. Pecah tiap kalimat jadi 2–3 shot (sekitar 2,5–3 detik per shot), lalu isi prompt gambar dan prompt gerak.
-4. **Klip:** worker di VPS mengambil antrean dan mengisi gambar kunci dan klip. Pantau di tab *Antrean Flow*.
+4. **Gambar & klip (OpenArt):** tab *Antrean OpenArt* → **Salin perintah untuk Claude** → tempel di chat Claude yang connector OpenArt-nya menyala → bilang "lanjut" → tempel balasan JSON-nya di **Tempel hasil dari Claude**. Detail di `PROTOKOL.md`.
 5. **Rakit:** tab *Hasil video* → **Rakit video sekarang**. Shot yang belum punya klip memakai gambar kunci dengan zoom pelan.
 
 ## Catatan
 
-- Satu klip Veo 3.1 Lite (4/6/8 detik) = 10 kredit. Omni Flash 1.2 = 3 kredit/detik di 720p. Perkiraan sisa kredit tampil di tab antrean.
+- Harga OpenArt per klip 5 detik (default): Vivix W1 25, MiniMax H3 Swift 40, PixVerse V6 50, Wan 2.7 125, Kling 3 Omni 175. Gambar kunci Seedream 5.5 = 13. Perkiraan total tampil di tab antrean. Pilih model di tab *Naskah*.
+- Musik latar opsional: buat dengan OpenArt `text-to-music`, isi `music_url` di project.json.
 - Field `start` per shot = ambil klip mulai detik ke-X, dan `weight` = porsi durasi shot dalam kalimatnya.
 - Repo bisa membesar karena video. Kalau mendekati 1 GB, pindahkan `output/` lama ke GitHub Releases.
 
-## Pekerja Google Flow (Flow by Pak)
+## Arsip: pekerja Google Flow (tidak dipakai lagi)
+
+Diganti OpenArt. Bagian di bawah hanya untuk catatan.
 
 **Cara utama:** ekstensi Chrome `extension/flow-pekerja` (lihat README di folder itu). Aplikasi desktop PakFlow memblokir port debug, dan Tampermonkey bentrok dengan Flow by Pak.
 

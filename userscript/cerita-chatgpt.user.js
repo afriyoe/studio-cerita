@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.3.2
+// @version      1.4.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -62,11 +62,11 @@
       `Tokoh utama bernama ${t.nama}` + (t.visual_en ? `, penampilannya selalu: ${t.visual_en}` : '') + `. Tulis namanya ("${t.nama}") di image_prompt setiap shot tempat ia tampil.\n` +
       `Tiap shot berisi:\n- "image_prompt": bahasa Inggris, deskripsi SATU frame vertikal 9:16 (subjek, latar, cahaya, sudut kamera). Sebut nama tokoh persis seperti di "characters" bila tampil.\n` +
       `- "motion_prompt": bahasa Inggris, gerakan subjek + gerakan kamera selama klip.\n` +
-      `- "model": "omni" untuk aksi atau efek besar (maksimal 8 shot), selain itu "veo-lite".\n` +
-      `- "seconds": 4, 6, atau 8 untuk veo-lite; 3–8 untuk omni.\n` +
+      `- "aksi": true hanya untuk shot dengan aksi atau efek besar (maksimal 8 shot), selain itu false.\n` +
+      `- "seconds": 5 (boleh 6–8 hanya bila gerakannya memang panjang; klip dibuat di OpenArt, makin panjang makin mahal).\n` +
       `Variasikan sudut kamera (wide, medium, close-up, low angle, over-the-shoulder, top-down) agar tidak monoton.\n\n` +
       'Balas HANYA satu blok ```json tanpa teks lain:\n' +
-      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","model":"veo-lite","seconds":8}]}]}`;
+      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","aksi":false,"seconds":5}]}]}`;
   }
 
   function extractJSON(text) {
@@ -92,11 +92,11 @@
     const scenes = (naskah.scenes || []).map((sc, i) => {
       const id = 's' + String(i + 1).padStart(2, '0');
       const raw = byScene[sc.id] || byScene[id] || [];
-      const shots = (raw.length ? raw : [{ image_prompt: sc.text, motion_prompt: 'slow camera push-in', model: 'veo-lite', seconds: 8 }])
+      const shots = (raw.length ? raw : [{ image_prompt: sc.text, motion_prompt: 'slow camera push-in', seconds: 5 }])
         .slice(0, 4).map((s, k) => {
-          const model = s.model === 'omni' ? 'omni' : 'veo-lite';
-          let sec = Number(s.seconds) || 8;
-          sec = model === 'omni' ? Math.min(8, Math.max(3, Math.round(sec))) : [4, 6, 8].find(v => v >= sec) || 8;
+          // model OpenArt: shot aksi pakai MiniMax H3 Swift, lainnya Vivix W1 (bisa diganti di dashboard)
+          const model = (s.aksi === true || s.model === 'omni') ? 'minimax-h3-swift' : 'vivix-w1';
+          const sec = Math.min(8, Math.max(5, Math.round(Number(s.seconds) || 5)));
           return { id: id + 'abcd'[k], image_prompt: String(s.image_prompt || ''), motion_prompt: String(s.motion_prompt || ''), model, seconds: sec, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' };
         });
       return { id, mood: MOODS.includes(sc.mood) ? sc.mood : 'tenang', speed: Math.min(1.2, Math.max(0.8, Number(sc.speed) || 1)),
@@ -105,12 +105,14 @@
     if (!scenes.length) throw new Error('Naskah tidak berisi kalimat');
     return {
       slug, title: String(naskah.title || slug), aspect: '9:16', language: 'id', style_prefix: STYLE_DEFAULT,
+      image_model: 'byte-plus-seedream-5-5', default_model: 'vivix-w1',
       characters: (() => {
         const t = tokoh || { nama: 'Orna' };
         const list = (naskah.characters || []).map((c, i) => ({ id: slugify(c.id || c.name || 'tokoh' + i), name: String(c.name || c.id || 'Tokoh'), desc: String(c.desc || ''), ref: '' }));
         let main = list.find(c => c.name.toLowerCase() === String(t.nama).toLowerCase());
         if (!main) { main = { id: slugify(t.nama), name: t.nama, desc: '', ref: '' }; list.unshift(main); }
         if (t.visual_en) main.desc = t.visual_en; // penampilan tokoh utama selalu dari pengaturan
+        if (t.ref) main.ref = t.ref; // foto referensi tokoh utama untuk OpenArt
         return [main, ...list.filter(c => c !== main)];
       })(),
       voice: { engine: 'omnivoice', instruct: 'male, young adult, low pitch', audio: 'audio/vo.wav', timing: 'audio/timing.json' },

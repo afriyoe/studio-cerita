@@ -100,7 +100,32 @@ function guessRepo() {
 }
 const cfg = { repo: LS('repo') || guessRepo(), branch: LS('branch') || 'main', token: LS('token') };
 const STATUS = { menunggu: 'Menunggu gambar', gambar_siap: 'Menunggu klip', dikerjakan: 'Dikerjakan', klip_siap: 'Klip siap', gagal: 'Gagal', dilewati: 'Dilewati' };
-const MODELS = { 'veo-lite': 'Veo 3.1 Lite', 'omni': 'Omni Flash 1.2' };
+/* model video OpenArt (image-to-video). c = kredit per klip 5 detik pada setelan default (daftar harga OpenArt, Des 2026) */
+const MODELS = {
+  'vivix-w1': { n: 'Vivix W1 · 720p', c: 25 },
+  'minimax-h3-swift': { n: 'MiniMax H3 Swift · 480p', c: 40 },
+  'pixverseV6': { n: 'PixVerse V6', c: 50 },
+  'fal-h3-max-turbo': { n: 'MiniMax H3 Max Turbo', c: 75 },
+  'wan3-0': { n: 'Wan 3.0', c: 100 },
+  'veo3-1': { n: 'Veo 3.1', c: 120 },
+  'wan2-7': { n: 'Wan 2.7', c: 125 },
+  'kling-3-omni': { n: 'Kling 3 Omni', c: 175 },
+  'veo-lite': { n: 'Veo 3.1 Lite (Flow, lama)', c: 25, old: 1 },
+  'omni': { n: 'Omni Flash 1.2 (Flow, lama)', c: 25, old: 1 }
+};
+/* model gambar kunci OpenArt (image-to-image dengan foto referensi karakter) */
+const IMG_MODELS = {
+  'byte-plus-seedream-5-5': { n: 'Seedream 5.5', c: 13 },
+  'kling-3-omni': { n: 'Kling 3 Omni Image', c: 10 },
+  'nano-banana-2-lite': { n: 'Nano Banana 2 Lite', c: 15 },
+  'nano-banana-2': { n: 'Nano Banana 2', c: 20 }
+};
+const DEF_VIDEO = 'vivix-w1', DEF_IMAGE = 'byte-plus-seedream-5-5';
+const vidModel = (p, s) => (MODELS[s.model] && !MODELS[s.model].old) ? s.model : (p.default_model || DEF_VIDEO);
+const clipCost = (p, s) => Math.round(MODELS[vidModel(p, s)].c * Math.max(1, (s.seconds || 5) / 5));
+const imgCost = p => (IMG_MODELS[p.image_model || DEF_IMAGE] || IMG_MODELS[DEF_IMAGE]).c;
+const isUrl = p => /^https?:\/\//.test(p || '');
+const rawURL = p => `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`;
 let state = { proj: null, sha: null, slug: null, tab: 'storyboard', dirty: false, redone: new Set() };
 
 /* ---------- util ---------- */
@@ -130,7 +155,9 @@ async function writeText(path, text, sha, msg) {
   return j.content.sha;
 }
 /* media: kalau repo publik lewat Pages, path relatif; kalau tidak, raw.githubusercontent */
-const mediaURL = p => p ? (location.hostname.endsWith('github.io') || !cfg.repo ? p : `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`) : '';
+const mediaURL = p => p ? (isUrl(p) ? p : location.hostname.endsWith('github.io') || !cfg.repo ? p : `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`) : '';
+/* path media milik proyek: URL OpenArt (belum disalin Action) dipakai apa adanya */
+const projMedia = (slug, p) => p ? mediaURL(isUrl(p) ? p : `projects/${slug}/${p}`) : '';
 
 /* ---------- daftar proyek ---------- */
 async function home() {
@@ -145,7 +172,7 @@ async function home() {
       const shots = p.scenes.flatMap(s => s.shots); const done = shots.filter(s => s.status === 'klip_siap').length;
       const cover = shots.find(s => s.keyframe)?.keyframe;
       return `<div class="card proj" onclick="openProj('${slug}')">
-        ${cover ? `<img src="${mediaURL(`projects/${slug}/${cover}`)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:10px">` : ''}
+        ${cover ? `<img src="${projMedia(slug, cover)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:10px">` : ''}
         <b>${esc(p.title)}</b><div class="mut" style="font-size:13px">${p.scenes.length} kalimat · ${shots.length} shot · ${done}/${shots.length} klip · ${(p.outputs || []).length} video</div>
         <div class="bar"><div style="width:${shots.length ? 100 * done / shots.length : 0}%"></div></div></div>`;
     } catch (e) { return `<div class="card">${esc(slug)}: <span class="mut">${esc(e.message)}</span></div>`; }
@@ -168,7 +195,7 @@ async function openProj(slug, tab) {
 function shotsAll() { return state.proj.scenes.flatMap(sc => sc.shots.map(s => ({ ...s, _scene: sc.id }))); }
 function render() {
   const p = state.proj, t = state.tab, all = shotsAll();
-  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean Flow'], ['hasil', 'Hasil video']];
+  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean OpenArt'], ['hasil', 'Hasil video']];
   let h = `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
     <span style="flex:1"></span><button id="btnSave" class="${state.dirty ? 'pri' : ''}" onclick="save()">${state.dirty ? 'Simpan perubahan' : 'Tersimpan'}</button></div>`;
   if (t === 'naskah') h += viewNaskah(p);
@@ -184,10 +211,16 @@ function setScene(i, k, v) { state.proj.scenes[i][k] = (k === 'speed' || k === '
 function setProj(k, v) { state.proj[k] = v; mark(); }
 
 function viewNaskah(p) {
-  let h = `<div class="card" style="margin-bottom:14px"><b>Gaya visual (ditempel di depan setiap prompt gambar)</b>
+  const opts = (o, cur) => Object.entries(o).filter(([, v]) => !v.old).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v.n} · ${v.c} kredit</option>`).join('');
+  let h = `<div class="card" style="margin-bottom:14px"><b>Model OpenArt</b>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
+      <label class="mut" style="font-size:13px">Gambar kunci<br><select onchange="setProj('image_model',this.value)">${opts(IMG_MODELS, p.image_model || DEF_IMAGE)}</select></label>
+      <label class="mut" style="font-size:13px">Video (bawaan shot baru &amp; shot lama Flow)<br><select onchange="setProj('default_model',this.value)">${opts(MODELS, p.default_model || DEF_VIDEO)}</select></label></div>
+    <p class="mut" style="font-size:12px;margin:6px 0 0">Harga per klip 5 detik di setelan default. Klip lebih panjang dihitung sebanding.</p></div>
+    <div class="card" style="margin-bottom:14px"><b>Gaya visual (ditempel di depan setiap prompt gambar)</b>
     <textarea rows="3" oninput="setProj('style_prefix',this.value)">${esc(p.style_prefix)}</textarea>
     <b style="display:block;margin-top:10px">Karakter</b>
-    ${p.characters.map((c, i) => `<div class="row" style="display:flex;gap:8px;margin-top:6px"><input value="${esc(c.name)}" style="width:110px" oninput="state.proj.characters[${i}].name=this.value;mark()"><input value="${esc(c.desc)}" style="flex:1" oninput="state.proj.characters[${i}].desc=this.value;mark()"></div>`).join('')}
+    ${p.characters.map((c, i) => `<div class="row" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><input value="${esc(c.name)}" style="width:110px" oninput="state.proj.characters[${i}].name=this.value;mark()"><input value="${esc(c.desc)}" style="flex:1;min-width:200px" oninput="state.proj.characters[${i}].desc=this.value;mark()"><input value="${esc(c.ref || '')}" style="width:180px" placeholder="foto referensi, mis. refs/orna.jpg" title="Path gambar di repo. Dikirim ke OpenArt supaya wajah/baju konsisten." oninput="state.proj.characters[${i}].ref=this.value;mark()"></div>`).join('')}
     <button class="sm" style="margin-top:8px" onclick="state.proj.characters.push({id:'k'+Date.now(),name:'Nama',desc:'',ref:''});mark();render()">+ Karakter</button></div>
     <div class="card"><div class="line mut" style="font-size:12px"><span>ID</span><span>Kalimat narasi</span><span>Mood</span><span>Speed</span><span>Jeda (dtk)</span></div>`;
   p.scenes.forEach((sc, i) => {
@@ -203,18 +236,18 @@ function addScene() {
   const n = state.proj.scenes.length + 1, id = 's' + String(n).padStart(2, '0');
   state.proj.scenes.push({ id, mood: 'tenang', speed: 1, pause: 0.5, text: '', shots: [newShot(id + 'a')] }); mark(); render();
 }
-function newShot(id) { return { id, image_prompt: '', motion_prompt: '', model: 'veo-lite', seconds: 8, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' }; }
+function newShot(id) { return { id, image_prompt: '', motion_prompt: '', model: (state.proj && state.proj.default_model) || DEF_VIDEO, seconds: 5, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' }; }
 
 function shotCard(s, sc) {
-  const base = `projects/${state.slug}/`;
-  const media = s.clip ? `<video src="${mediaURL(base + s.clip)}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" controls></video>`
-    : s.keyframe ? `<img src="${mediaURL(base + s.keyframe)}" loading="lazy">` : `<span class="mut">belum ada gambar</span>`;
+  const media = s.clip ? `<video src="${projMedia(state.slug, s.clip)}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" controls></video>`
+    : s.keyframe ? `<img src="${projMedia(state.slug, s.keyframe)}" loading="lazy">` : `<span class="mut">belum ada gambar</span>`;
+  const cur = vidModel(state.proj, s);
   return `<div class="shot"><div class="media">${media}</div><div class="body">
     <div class="row"><b>${s.id}</b><span class="badge b-${s.status}">${STATUS[s.status] || s.status}</span></div>
     <label class="mut">Prompt gambar</label><textarea oninput="setShot('${s.id}','image_prompt',this.value)">${esc(s.image_prompt)}</textarea>
     <label class="mut">Prompt gerak</label><textarea oninput="setShot('${s.id}','motion_prompt',this.value)">${esc(s.motion_prompt)}</textarea>
-    <select style="width:100%" onchange="setShot('${s.id}','model',this.value)">${Object.entries(MODELS).map(([k, v]) => `<option value="${k}" ${k === s.model ? 'selected' : ''}>${v}</option>`).join('')}</select>
-    <div class="row"><span class="mut">durasi</span><input type="number" min="3" max="15" value="${s.seconds}" oninput="setShot('${s.id}','seconds',this.value)" title="Panjang klip yang dibuat">
+    <select style="width:100%" onchange="setShot('${s.id}','model',this.value)">${Object.entries(MODELS).filter(([k, v]) => !v.old).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v.n} · ${v.c}</option>`).join('')}</select>
+    <div class="row"><span class="mut">durasi</span><input type="number" min="2" max="15" value="${s.seconds}" oninput="setShot('${s.id}','seconds',this.value)" title="Panjang klip yang dibuat">
       <span class="mut">mulai</span><input type="number" step="0.1" min="0" value="${s.start}" oninput="setShot('${s.id}','start',this.value)" title="Ambil klip mulai detik ke-"></div>
     <div class="row"><button class="sm" onclick="redo('${s.id}','klip')" title="Buat ulang klip saja">Ulang klip</button>
       <button class="sm" onclick="redo('${s.id}','semua')" title="Buat ulang gambar dan klip">Ulang semua</button>
@@ -235,32 +268,106 @@ function redo(id, what) {
   mark(); render(); toast(id + ' masuk antrean lagi. Jangan lupa Simpan.');
 }
 
+/* biaya shot yang belum jadi: gambar kunci (kalau belum ada) + klip */
+const shotNeed = (p, s) => (s.keyframe ? 0 : imgCost(p)) + clipCost(p, s);
+const QUEUED = ['menunggu', 'gambar_siap', 'gagal', 'dikerjakan'];
 function viewQueue(p, all) {
   const c = k => all.filter(s => s.status === k).length, done = c('klip_siap');
-  const credit = all.filter(s => s.status !== 'klip_siap' && s.status !== 'dilewati').reduce((a, s) => a + (s.model === 'omni' ? 3 * s.seconds : 10), 0);
-  const q = all.filter(s => !['klip_siap', 'dilewati'].includes(s.status));
+  const q = all.filter(s => QUEUED.includes(s.status));
+  const credit = q.reduce((a, s) => a + shotNeed(p, s), 0);
+  const n = Math.min(state.batch || 3, q.length || 1);
   return `<div class="kpi">
     <div class="card"><span class="mut">Klip siap</span><b>${done}/${all.length}</b></div>
     <div class="card"><span class="mut">Menunggu gambar</span><b>${c('menunggu')}</b></div>
     <div class="card"><span class="mut">Menunggu klip</span><b>${c('gambar_siap')}</b></div>
     <div class="card"><span class="mut">Gagal</span><b style="color:var(--bad)">${c('gagal')}</b></div>
-    <div class="card"><span class="mut">Perkiraan kredit sisa</span><b>${credit}</b></div></div>
-    <div class="bar"><div style="width:${100 * done / all.length}%"></div></div>
-    <div class="card" id="worker"><span class="mut">Status worker VPS…</span></div><br>
-    <div class="card"><table><tr><th>#</th><th>Shot</th><th>Status</th><th>Model</th><th>Prompt gerak</th><th>Catatan</th></tr>
-    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${MODELS[s.model]} · ${s.seconds}s</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="6" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
-    </table></div>` + (setTimeout(loadWorker, 0), '');
+    <div class="card"><span class="mut">Perkiraan kredit OpenArt</span><b>${credit.toLocaleString('id-ID')}</b></div></div>
+    <div class="bar"><div style="width:${all.length ? 100 * done / all.length : 0}%"></div></div>
+    <div class="card" style="margin-bottom:14px"><b>1. Kirim antrean ke Claude (OpenArt)</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">Claude dengan connector <b>OpenArt</b> membuat gambar kunci (pakai foto referensi karakter) lalu klip image-to-video, persis sesuai prompt di sini. Salin perintahnya, tempel di chat Claude baru yang connector OpenArt-nya menyala.</p>
+      <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="mut">Kerjakan</span><input type="number" id="qN" min="1" max="${Math.max(1, q.length)}" value="${n}" style="width:64px" oninput="state.batch=Number(this.value)||1;$('#qCost').textContent=batchCost()">
+        <span class="mut">shot berikutnya · ±<b id="qCost">${batchCost(n)}</b> kredit</span>
+        <button class="pri sm" onclick="copyClaude()">Salin perintah untuk Claude</button></div>
+      <p class="mut" style="font-size:12px;margin:8px 0 0">Saran: mulai 1–3 shot dulu untuk cek gaya dan kredit. Claude akan menyebut total kredit dan menunggu "lanjut" sebelum generate.</p></div>
+    <div class="card" style="margin-bottom:14px"><b>2. Tempel hasil dari Claude</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">Claude membalas dengan blok JSON berisi URL gambar/klip per shot. Tempel di sini, lalu <b>Terapkan & simpan</b>. GitHub Action <i>Simpan media OpenArt</i> menyalin file-nya ke repo dalam ±1 menit.</p>
+      <textarea id="qPaste" rows="4" placeholder='{"hasil":[{"id":"s01a","keyframe":"https://…","clip":"https://…","status":"klip_siap"}]}'></textarea>
+      <button class="sm pri" style="margin-top:8px" onclick="applyClaude()">Terapkan & simpan</button></div>
+    <div class="card"><table><tr><th>#</th><th>Shot</th><th>Status</th><th>Model</th><th>Kredit</th><th>Prompt gerak</th><th>Catatan</th></tr>
+    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${MODELS[vidModel(p, s)].n} · ${s.seconds}s</td><td>${shotNeed(p, s)}</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="7" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
+    </table></div>`;
 }
-async function loadWorker() {
-  const el = $('#worker'); if (!el) return;
-  try {
-    const w = JSON.parse((await readText('worker/status.json')).text);
-    const age = (Date.now() - Date.parse(w.last_seen)) / 60000;
-    el.innerHTML = `<b>Worker VPS:</b> <span class="badge ${age < 10 ? 'b-klip_siap' : 'b-gagal'}">${age < 10 ? 'aktif' : 'tidak aktif'}</span>
-      <span class="mut">terakhir terlihat ${Math.round(age)} menit lalu · ${esc(w.message || '')} ${w.current ? '· sedang: ' + esc(w.current) : ''}</span>`;
-  } catch { el.innerHTML = '<b>Worker VPS:</b> <span class="mut">belum pernah melapor (worker/status.json belum ada).</span>'; }
+function queuedShots(n) {
+  return shotsAll().filter(s => QUEUED.includes(s.status) && s.status !== 'dikerjakan').slice(0, n);
+}
+function batchCost(n) { n = n || state.batch || 3; return queuedShots(n).reduce((a, s) => a + shotNeed(state.proj, s), 0); }
+
+/* perintah lengkap untuk Claude + connector OpenArt */
+async function copyClaude() {
+  const p = state.proj, n = Number($('#qN').value) || 1, list = queuedShots(n);
+  if (!list.length) { toast('Tidak ada shot di antrean.'); return; }
+  if (!cfg.repo) { toast('Isi repo di Pengaturan dulu.'); return; }
+  let conf = {}; try { conf = JSON.parse((await readText('config.json')).text); } catch { }
+  const tok = conf.tokoh_utama || {};
+  const chars = p.characters.map(c => {
+    let ref = c.ref || '';
+    if (!ref && tok.ref && tok.nama && c.name.toLowerCase() === tok.nama.toLowerCase()) ref = tok.ref;
+    return { name: c.name, desc: c.desc, ref: ref ? (isUrl(ref) ? ref : rawURL(ref.startsWith('refs/') ? ref : `projects/${state.slug}/${ref}`)) : '' };
+  });
+  const shots = list.map(s => {
+    const sc = p.scenes.find(x => x.shots.some(y => y.id === s.id));
+    const named = chars.filter(c => new RegExp('\\b' + c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(s.image_prompt + ' ' + s.motion_prompt + ' ' + (sc ? sc.text : '')));
+    return {
+      id: s.id,
+      kerjakan: s.keyframe ? 'klip' : 'gambar+klip',
+      narasi: sc ? sc.text : '',
+      prompt_gambar: [p.style_prefix, ...named.map(c => `${c.name}: ${c.desc}`), s.image_prompt].filter(Boolean).join(' '),
+      referensi_karakter: named.filter(c => c.ref).map(c => ({ nama: c.name, url: c.ref })),
+      gambar_kunci_ada: s.keyframe ? (isUrl(s.keyframe) ? s.keyframe : rawURL(`projects/${state.slug}/${s.keyframe}`)) : '',
+      prompt_gerak: s.motion_prompt,
+      model_video: vidModel(p, s),
+      durasi_detik: Math.max(2, Math.min(15, s.seconds || 5)),
+      perkiraan_kredit: shotNeed(p, s)
+    };
+  });
+  const total = shots.reduce((a, s) => a + s.perkiraan_kredit, 0);
+  const txt = `Kamu adalah pekerja OpenArt untuk Studio Cerita (proyek "${p.title}", repo ${cfg.repo}). Pakai connector OpenArt.
+
+Aturan:
+1. Cek saldo dengan openart_account_get. Perkiraan total ${total} kredit untuk ${shots.length} shot. Sebutkan saldo dan biaya, lalu TUNGGU saya bilang "lanjut" sebelum generate apa pun. Jangan generate shot yang tidak terjangkau.
+2. Simpan semua hasil di project OpenArt bawaan (default project), tanpa folder. Jangan tanya lokasi lagi.
+3. Untuk shot "gambar+klip": buat gambar kunci dulu dengan model ${p.image_model || DEF_IMAGE} mode image2image (kalau ada referensi_karakter, masukkan URL-nya sebagai visualReferences; kalau tidak ada, pakai text2image), aspectRatio ${p.aspect || '9:16'}, 1 gambar, prompt = prompt_gambar apa adanya.
+4. Klip: model_video mode image2video, startFrame = URL gambar kunci (hasil langkah 3 atau gambar_kunci_ada), prompt = prompt_gerak, duration = durasi_detik, aspectRatio ${p.aspect || '9:16'} bila ada, videoCount 1, tanpa audio bila ada pilihan generateAudio.
+5. Tunggu tiap generate selesai (openart_creation_wait / openart_creation_get), lalu ambil URL file hasilnya (openart_creation_find kalau perlu).
+6. Kalau gagal atau ditolak, lanjut ke shot berikutnya dan catat alasannya.
+7. Di akhir, balas HANYA dengan satu blok JSON seperti ini (URL harus https langsung ke file gambar/video):
+{"hasil":[{"id":"s01a","keyframe":"https://…jpg","clip":"https://…mp4","status":"klip_siap","note":""}]}
+status: "klip_siap" kalau klip jadi, "gambar_siap" kalau hanya gambar yang jadi, "gagal" kalau tidak ada yang jadi (isi note).
+
+Shot:
+${JSON.stringify(shots, null, 1)}`;
+  try { await navigator.clipboard.writeText(txt); toast(`Perintah ${shots.length} shot disalin (±${total} kredit). Tempel di chat Claude.`, 5000); }
+  catch { const w = window.open('', '_blank'); if (w) { w.document.body.innerText = txt; } else toast('Tidak bisa menyalin otomatis.'); }
 }
 
+/* terapkan JSON hasil dari Claude ke project.json */
+async function applyClaude() {
+  const raw = $('#qPaste').value, a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+  let data; try { data = JSON.parse(raw.slice(a, b + 1)); } catch { toast('JSON tidak terbaca. Tempel blok JSON dari Claude apa adanya.', 5000); return; }
+  const list = Array.isArray(data) ? data : (data.hasil || []);
+  let n = 0, bad = [];
+  for (const r of list) {
+    const s = r && findShot(r.id); if (!s) { if (r && r.id) bad.push(r.id); continue; }
+    if (r.keyframe && isUrl(r.keyframe)) s.keyframe = r.keyframe;
+    if (r.clip && isUrl(r.clip)) s.clip = r.clip;
+    s.status = s.clip ? 'klip_siap' : s.keyframe ? (r.status === 'gagal' ? 'gagal' : 'gambar_siap') : 'gagal';
+    s.note = r.note || ''; n++;
+  }
+  if (!n) { toast('Tidak ada shot yang cocok.' + (bad.length ? ' ID tak dikenal: ' + bad.join(', ') : ''), 6000); return; }
+  mark(); await save();
+  if (!state.dirty) toast(`${n} shot diperbarui. File disalin ke repo oleh Action dalam ±1 menit.` + (bad.length ? ' Dilewati: ' + bad.join(', ') : ''), 6000);
+}
 function viewHasil(p) {
   const base = `projects/${state.slug}/`;
   return `<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><button class="pri" onclick="rakit()">Rakit video sekarang</button>

@@ -1,47 +1,42 @@
-# Protokol worker Flow (VPS)
+# Protokol pekerja OpenArt
 
-Dokumen ini menjelaskan cara worker di VPS Windows (browser + Google Flow, nanti lewat Tampermonkey) berkomunikasi dengan repo ini. Dashboard dan worker hanya berbagi **file di repo**. Tidak ada server lain.
+Gambar kunci dan klip dibuat oleh **Claude dengan connector OpenArt** (MCP `https://mcp.openart.ai/mcp`). Dashboard dan pekerja hanya berbagi **file di repo**. Tidak ada server lain.
 
-## Akses
+Pekerja Google Flow (ekstensi `extension/flow-pekerja`, `tools/flow_pekerja.py`) sudah **tidak dipakai**. File-nya dibiarkan untuk arsip.
 
-Worker memakai GitHub REST API dengan fine-grained token khusus worker. Izin yang dibutuhkan hanya repo ini, **Contents: Read and write**. Jangan pakai token yang sama dengan dashboard.
+## Cara A — dari chat Claude mana saja (salin/tempel)
 
-## Mencari tugas
+1. Dashboard → proyek → tab **Antrean OpenArt** → atur jumlah shot → **Salin perintah untuk Claude**.
+2. Buka chat Claude baru, nyalakan connector **OpenArt**, tempel perintahnya.
+3. Claude menyebut saldo dan perkiraan kredit, lalu menunggu kamu bilang **lanjut**.
+4. Claude membalas dengan blok JSON `{"hasil":[...]}`. Tempel di kotak **Tempel hasil dari Claude** → **Terapkan & simpan**.
+5. Action **Simpan media OpenArt** mengunduh URL hasil ke `media/keyframes/` dan `media/clips/`, lalu mengganti URL di `project.json` dengan path file.
 
-1. Baca `projects/index.json` untuk mendapat daftar `slug`.
-2. Untuk tiap proyek, baca `projects/<slug>/project.json` lewat API (simpan `sha`-nya).
-3. Ambil shot pertama, berurutan per kalimat, yang statusnya:
-   - `menunggu`: belum ada gambar kunci. Buat gambar dulu.
-   - `gambar_siap`: gambar sudah ada. Buat klip.
+## Cara B — sesi Claude yang punya akses tulis ke repo ini
 
-   Shot berstatus `klip_siap`, `dikerjakan`, `gagal`, atau `dilewati` dilewati.
+Claude boleh langsung mengedit `projects/<slug>/project.json` dengan aturan yang sama di bawah, lalu commit dan push. URL OpenArt boleh langsung ditulis ke `keyframe` / `clip`: Action yang menyalin file-nya.
 
 ## Mengerjakan satu shot
 
-1. **Klaim:** ubah `status` jadi `dikerjakan`, lalu tulis `project.json` dengan `sha` lama. Kalau API membalas **409** (file sudah berubah), baca ulang dan coba lagi.
-2. **Gambar kunci** (bila `menunggu`): buat dengan Nano Banana di Flow.
-   - Prompt: `style_prefix` + deskripsi karakter yang namanya disebut + `image_prompt`. Rasio sesuai `aspect` (9:16).
-   - Unggah hasilnya ke `projects/<slug>/media/keyframes/<shot_id>.jpg`, lalu isi `keyframe` dengan path relatif itu.
-3. **Klip:** di Flow, pakai *Frames to Video* dengan gambar kunci sebagai frame awal dan `motion_prompt` sebagai prompt.
-   - Model sesuai field `model`: `veo-lite` = Veo 3.1 Lite, `omni` = Omni Flash 1.2.
-   - Durasi sesuai `seconds`. Veo Lite hanya mendukung 4, 6, atau 8 detik, jadi pakai nilai terdekat di atasnya.
-   - **Jumlah hasil per perintah = 1**, supaya kredit tidak terpotong dua kali.
-4. Unggah MP4 ke `projects/<slug>/media/clips/<shot_id>.mp4`. Isi `clip`, lalu set `status` ke `klip_siap`.
-5. **Gagal** (ditolak filter, kredit habis, error): set `status` ke `gagal` dan tulis alasannya di `note`. Lanjut ke shot berikutnya.
+Urutan: per kalimat, shot berstatus `menunggu` (belum ada gambar), `gambar_siap` (tinggal klip), atau `gagal` (ulang).
 
-Selalu ubah **hanya** field `status`, `keyframe`, `clip`, dan `note` milik shot yang dikerjakan. Field lain milik dashboard.
+1. **Gambar kunci** (kalau `keyframe` kosong)
+   - Model: `image_model` proyek (bawaan `byte-plus-seedream-5-5`).
+   - Mode `image2image` dengan foto referensi karakter yang namanya disebut (`characters[].ref`, atau `config.json → tokoh_utama.ref` untuk tokoh utama) sebagai `visualReferences`, lewat URL `https://raw.githubusercontent.com/<repo>/main/<path>`. Tanpa referensi: `text2image`.
+   - Prompt: `style_prefix` + deskripsi karakter yang disebut + `image_prompt`. `aspectRatio` = `aspect` proyek (9:16), 1 gambar.
+2. **Klip**
+   - Model: field `model` shot (id model OpenArt). Nilai lama `veo-lite` / `omni` → pakai `default_model` proyek (bawaan `vivix-w1`).
+   - Mode `image2video`, `startFrame` = URL gambar kunci, prompt = `motion_prompt`, `duration` = `seconds` (2–15), 1 video, tanpa audio.
+3. Tulis hasil: `keyframe` dan `clip` = URL https file hasil, `status` = `klip_siap` (atau `gambar_siap` kalau hanya gambar yang jadi).
+4. **Gagal** (ditolak filter, kredit habis, error): `status` = `gagal`, alasan di `note`. Lanjut ke shot berikutnya.
 
-## Detak jantung
+Selalu ubah **hanya** `status`, `keyframe`, `clip`, dan `note` milik shot yang dikerjakan. Field lain milik dashboard.
 
-Setiap ±1 menit, tulis `worker/status.json`:
+## Kredit
 
-```json
-{"last_seen": "2026-12-06T12:00:00Z", "current": "anak-tanpa-cahaya/s07a", "message": "membuat klip", "credits_left": 1234}
-```
+Perkiraan di dashboard memakai harga default OpenArt per klip 5 detik (mis. Vivix W1 25, MiniMax H3 Swift 40, Wan 2.7 125) ditambah gambar kunci (Seedream 5.5 13). Klip lebih panjang dihitung sebanding. Saldo sebenarnya: `openart_account_get`. Jangan generate kalau saldo tidak cukup.
 
-Dashboard menganggap worker **tidak aktif** kalau `last_seen` lebih dari 10 menit lalu.
+## Suara dan musik
 
-## Batas wajar
-
-- Jeda minimal 30–60 detik antar-generate, dan berhenti saat kredit habis.
-- Otomatisasi Flow mungkin melanggar ketentuan layanan Google. Gunakan dengan risiko sendiri dan dengan kecepatan wajar.
+- **Narasi (voice over):** tetap OmniVoice di Colab (`tools/narasi_colab.py`). OpenArt belum punya text-to-speech.
+- **Musik latar (opsional):** minta Claude membuat musik dengan OpenArt `text-to-music`, lalu isi `music_url` di `project.json` dengan URL hasilnya. Action menyalinnya ke `audio/musik.mp3`, dan `tools/rakit.py` mencampurnya pelan di bawah narasi.
