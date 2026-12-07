@@ -145,6 +145,28 @@
     await W(9000);
   }
 
+  // referensi Orna (refs/orna.jpg di repo) ditempel lewat tombol + (Add ingredients) supaya karakternya konsisten
+  async function tempelRef() {
+    const nama = 'orna_ref';
+    if (!sessionStorage.getItem('sc_ref_' + location.pathname)) {
+      await unggahKeFlow(await ghRaw('refs/orna.jpg'), nama + '.jpg');
+      sessionStorage.setItem('sc_ref_' + location.pathname, '1');
+    }
+    const plus = $$('button[aria-label="Add ingredients to the prompt box"]').filter(vis).pop();
+    if (!plus) throw new Error('tombol + tidak ada');
+    await klikAsli(plus); await W(1200);
+    const dlg = $$('[role=dialog],[role=menu]').filter(vis).pop();
+    if (!dlg) throw new Error('pemilih bahan tidak terbuka');
+    const up = $$('button,[role=tab],[role=button],[role=menuitem]', dlg).find(b => /^uploads$/i.test(b.innerText.trim())); if (up) { await klikAsli(up); }
+    const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
+    if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, nama); await W(2000); }
+    const item = $$('button,[role=option],[role=button],[role=listitem],[role=menuitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || /orna_ref/i.test(b.innerText)));
+    if (!item) throw new Error('gambar referensi tidak ditemukan');
+    await klikAsli(item);
+    const tambah = $$('button', dlg).filter(vis).find(b => /add to prompt|^add$|done|select/i.test(b.innerText.trim())); if (tambah) await klikAsli(tambah);
+    await W(800);
+  }
+
   // ---------- satu shot ----------
   async function buatGambar(proj, shot) {
     // prompt di storyboard biasanya sudah lengkap (gaya + tokoh); tambahkan hanya bila belum ada
@@ -154,6 +176,10 @@
     // kata "Roblox" memancing tampilan game (nama di atas kepala, tombol); ganti dengan deskripsi netral
     const prompt = dasar.replace(/Roblox-style 3D game render/gi, 'stylized 3D animated film still').replace(/Roblox[- ]style/gi, 'blocky toy-style').replace(/\bRoblox\b/gi, 'blocky toy') + ' ' + GAYA;
     const box = await isiPrompt(prompt);
+    if (/\borna\b/i.test(prompt)) {
+      try { await tempelRef(); } catch (e) { tampil('referensi Orna gagal ditempel: ' + e.message); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await W(500); }
+      if (!box.innerText.trim()) { box.focus(); document.execCommand('insertText', false, prompt); await W(400); }
+    }
     // menu setelan dibiarkan TERBUKA: PakFlow hanya memunculkan tombol kirim di mode Image selama menu ini terlihat
     await bukaSetelan(); await klik('Image');
     const rasio = $$('button').filter(vis).find(b => /^\d+:\d+\s*arrow_drop_down/.test(b.innerText.trim()));

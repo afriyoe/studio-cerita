@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Studio Cerita - Pekerja Flow",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Mengambil antrean shot dari repo Studio Cerita, membuat gambar kunci dan klip di Google Flow, lalu mengunggah hasilnya.",
   "permissions": ["storage", "debugger"],
   "background": { "service_worker": "background.js" },
