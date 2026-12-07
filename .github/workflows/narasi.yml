@@ -49,7 +49,9 @@ jobs:
           v="${{ steps.p.outputs.voice }}"
           for s in ${{ steps.p.outputs.list }}; do req="projects/$s/audio/narasi.request.json"; if [ -z "$v" ] && [ -f "$req" ]; then v=$(python3 -c "import json;print(json.load(open('$req')).get('voice',''))"); fi; done
           if [ -z "$v" ]; then v=$(python3 -c "import json;print(json.load(open('config.json')).get('suara',{}).get('engine',''))"); fi
-          if [ "$v" = "omnivoice" ] && [ -f voice/narator.wav ]; then echo "engine=omnivoice" >> "$GITHUB_OUTPUT"; else echo "engine=edge" >> "$GITHUB_OUTPUT"; fi
+          ada=no; [ -f voice/narator.wav ] && ada=yes
+          for s in ${{ steps.p.outputs.list }}; do n=$(python3 -c "import json;print(json.load(open('projects/$s/project.json')).get('voice',{}).get('narator',''))"); [ -n "$n" ] && [ -f "$n" ] && ada=yes; done
+          if [ "$v" = "omnivoice" ] && [ "$ada" = yes ]; then echo "engine=omnivoice" >> "$GITHUB_OUTPUT"; else echo "engine=edge" >> "$GITHUB_OUTPUT"; fi
           echo "voice=$v" >> "$GITHUB_OUTPUT"
 
       - name: Pasang ffmpeg dan edge-tts
