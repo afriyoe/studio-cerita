@@ -59,6 +59,10 @@ chrome.runtime.onMessage.addListener((m, sender, balas) => {
         balas({ ok: true, path: await siapkanFile(m) }); return;
       } else if (m.sc === 'unggahFile') {
         await unggahFile(tabId, m);
+      } else if (m.sc === 'tombol') {
+        const k = { ArrowRight: 39, ArrowLeft: 37 }[m.key] || 0;
+        await kirimCdp(tabId, 'Input.dispatchKeyEvent', { type: 'keyDown', key: m.key, code: m.key, windowsVirtualKeyCode: k });
+        await kirimCdp(tabId, 'Input.dispatchKeyEvent', { type: 'keyUp', key: m.key, code: m.key, windowsVirtualKeyCode: k });
       } else if (m.sc === 'enter') {
         const k = { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 };
         await kirimCdp(tabId, 'Input.dispatchKeyEvent', { type: 'keyDown', text: '\r', ...k });

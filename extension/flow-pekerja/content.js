@@ -54,28 +54,33 @@
   }
 
   // ---------- halaman Flow ----------
-  const radio = t => $$('[role=radio]').filter(vis).find(e => e.innerText.trim().endsWith(t));
+  // label Flow dalam bahasa Inggris dan Indonesia
+  const L = (...a) => a.map(x => `[aria-label="${x}"]`).join(',');
+  const SEL = { setelan: L('Settings trigger', 'Pemicu setelan'), model: L('Select model family', 'Pilih rangkaian model'), kirim: L('Start generation', 'Mulai pembuatan'),
+    plus: L('Add ingredients to the prompt box', 'Tambahkan bahan ke kotak perintah'), prompt: L('What do you want to create?', 'Apa yang ingin Anda buat?') };
+  const RADIO = { Image: ['Image', 'Gambar'], Video: ['Video'], Frames: ['Frames', 'Frame'] };
+  const radio = t => $$('[role=radio]').filter(vis).find(e => (RADIO[t] || [t]).some(x => e.innerText.trim().endsWith(x)));
   async function bukaSetelan() {
-    for (let i = 0; i < 3 && !radio('Video'); i++) { $$('button[aria-label="Settings trigger"]').filter(vis).pop()?.click(); await W(900); }
+    for (let i = 0; i < 3 && !radio('Video'); i++) { const t = $$('button').filter(b => b.matches(SEL.setelan) && vis(b)).pop(); if (t) await klikAsli(t); await W(700); }
     if (!radio('Video')) throw new Error('panel setelan tidak terbuka');
   }
-  async function tutupMenu() { if (radio('Video')) { document.querySelector('button[aria-label="Settings trigger"]')?.click(); await W(500); } }
+  async function tutupMenu() { if (radio('Video')) { const t = $$('button').filter(b => b.matches(SEL.setelan) && vis(b)).pop(); if (t) await klikAsli(t); await W(400); } }
   const nama = e => e.innerText.split('\n')[0].replace(/arrow_drop_down/g, '').replace(/^[^\w]+/, '').trim();
   const cocok = (e, t) => { const n = nama(e); return n === t || (n.startsWith(t + ' ') && !n.includes('[')); };
   // label tombol Flow kadang basi, jadi item selalu diklik ulang
   async function pilihMenu(tombol, teks) {
     if (!tombol) throw new Error(`menu untuk "${teks}" tidak ada`);
-    tombol.click(); await W(700);
+    await klikAsli(tombol); await W(500);
     const lama = new Set($$('[role=menuitem],[role=option],[role=menuitemradio]').filter(vis));
     const it = [...lama].find(e => cocok(e, teks));
     if (!it) { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); throw new Error(`pilihan "${teks}" tidak ada`); }
-    it.click(); await W(700);
+    await klikAsli(it); await W(500);
     const sub = $$('[role=menuitem],[role=option],[role=menuitemradio]').filter(e => vis(e) && !lama.has(e));
-    if (sub.length) { (sub.find(e => !/lower priority/i.test(e.innerText)) || sub[0]).click(); await W(600); }
+    if (sub.length) { await klikAsli(sub.find(e => !/lower priority/i.test(e.innerText)) || sub[0]); }
   }
-  async function klik(t) { const r = radio(t); if (!r) throw new Error(`tombol "${t}" tidak ada`); if (r.getAttribute('aria-checked') !== 'true') { r.click(); await W(400); } }
+  async function klik(t) { const r = radio(t); if (!r) throw new Error(`tombol "${t}" tidak ada`); if (r.getAttribute('aria-checked') !== 'true') { await klikAsli(r); } }
   async function isiPrompt(teks) {
-    const box = document.querySelector('[contenteditable=true][aria-label="What do you want to create?"]') || $$('[contenteditable=true]').filter(vis).pop();
+    const box = document.querySelector('[contenteditable=true]:is(' + SEL.prompt + ')') || $$('[contenteditable=true]').filter(vis).pop();
     if (!box) throw new Error('kotak prompt tidak ada');
     box.focus(); await W(200);
     document.execCommand('selectAll'); document.execCommand('insertText', false, teks); await W(400);
@@ -94,7 +99,7 @@
   async function kirim(box) {
     const t0 = Date.now(); let tb;
     while (Date.now() - t0 < 120000) {
-      tb = $$('button[aria-label="Start generation"]').pop();
+      tb = $$('button').filter(b => b.matches(SEL.kirim)).pop();
       if (tb && tb.getAttribute('data-hide-submit') !== 'true' && !tb.disabled) break;
       tampil('menunggu tombol kirim dari PakFlow'); await W(2000); tb = null;
     }
@@ -108,12 +113,13 @@
     if (box.innerText.trim()) { box.focus(); await chrome.runtime.sendMessage({ sc: 'enter' }); await W(3000); }
     if (box.innerText.trim()) throw new Error('prompt tidak terkirim');
   }
-  const mediaSrc = () => new Set($$('img[alt^="Tile"], video').map(e => e.currentSrc || e.src).filter(Boolean));
+  const TILE = 'img[src*="/asb/"]';
+  const mediaSrc = () => new Set($$(TILE + ', video').map(e => e.currentSrc || e.src).filter(Boolean));
   const persen = () => /(^|\s)\d{1,3}%(\s|$)/.test(document.querySelector('main')?.innerText || document.body.innerText);
   // hasil baru: tile baru yang sudah selesai (tanpa "%" di tile itu sendiri).
   // Bila ada >1 kandidat (proyek bersama), pilih yang panel detailnya memuat potongan prompt kita.
   async function tungguHasil(sebelum, jenis, batasMs, potongan) {
-    const t0 = Date.now(), sel = jenis === 'video' ? 'video' : 'img[alt^="Tile"]';
+    const t0 = Date.now(), sel = jenis === 'video' ? 'video' : TILE;
     const tileDari = el => { let t = el; for (let i = 0; i < 6 && t.parentElement; i++) { t = t.parentElement; if (t.getBoundingClientRect().height > 120) break; } return t; };
     while (Date.now() - t0 < batasMs) {
       await W(5000);
@@ -121,7 +127,7 @@
       tampil(`menunggu hasil (${Math.round((Date.now() - t0) / 1000)} dtk, ${baru.length} baru)`);
       if (baru.length === 1) return baru[0];
       for (const el of baru) {
-        el.scrollIntoView({ block: 'center' }); el.click(); await W(1500);
+        await klikAsli(el); await W(1000);
         if (document.body.innerText.toLowerCase().replace(/\s+/g, ' ').includes(potongan)) return el;
       }
       const teks = document.body.innerText.slice(-4000);
@@ -152,23 +158,23 @@
     await W(9000);
   }
   async function pilihDiDialog(dlg, nama) {
-    const up = $$('button,[role=tab],[role=button],[role=menuitem]', dlg).find(b => /^uploads$/i.test(b.innerText.trim())); if (up) await klikAsli(up);
-    const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
+    const up = $$('button,[role=tab],[role=button],[role=menuitem]', dlg).find(b => /uploads$|file yang diupload/i.test(b.innerText.trim())); if (up) await klikAsli(up);
+    const cariBox = $$('input', dlg).find(i => /search|telusuri/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
     if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, nama); cariBox.dispatchEvent(new Event('input', { bubbles: true })); await W(2500); }
     const item = $$('button,[role=option],[role=button],[role=listitem],[role=menuitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || b.innerText.toLowerCase().includes(nama.toLowerCase().slice(0, 18))));
     if (!item) throw new Error('gambar "' + nama + '" tidak ditemukan di pemilih');
     await klikAsli(item);
-    const tambah = $$('button', dlg).filter(vis).find(b => /add to prompt|^add$|done|select/i.test(b.innerText.trim()));
+    const tambah = $$('button', dlg).filter(vis).find(b => /add to prompt|tambahkan ke|^add$|^tambahkan$|done|selesai|select|pilih$/i.test(b.innerText.trim()));
     if (!tambah) throw new Error('tombol Add to prompt tidak ada');
     await klikAsli(tambah); await W(800);
   }
 
   // referensi Orna (refs/orna.jpg di repo) ditempel lewat tombol + (Add ingredients) supaya karakternya konsisten
   async function tempelRef() {
-    const plus = $$('button[aria-label="Add ingredients to the prompt box"]').filter(vis).pop();
+    const plus = $$('button').filter(b => b.matches(SEL.plus) && vis(b)).pop();
     if (!plus) throw new Error('tombol + tidak ada');
     await klikAsli(plus); await W(1200);
-    const dlg = $$('[role=dialog],[role=menu]').filter(vis).pop();
+    const dlg = $$('.add-menu-popover-container,[role=dialog],[role=menu]').filter(vis).pop();
     if (!dlg) throw new Error('pemilih bahan tidak terbuka');
     if (!sessionStorage.getItem('sc_ref_' + location.pathname)) { await unggahLewat(dlg, 'refs/orna.jpg', 'orna_ref.jpg'); sessionStorage.setItem('sc_ref_' + location.pathname, '1'); }
     await pilihDiDialog(dlg, 'orna_ref');
@@ -205,15 +211,22 @@
   async function buatKlip(proj, shot) {
     await bukaSetelan(); await klik('Video'); await klik('Frames'); await klik(proj.aspect === '16:9' ? '16:9' : '9:16');
     // dengan PakFlow model video TIDAK diubah (PakFlow memaksa Veo 3.1 - Lite [Lower Priority]); tanpa PakFlow pakai model shot
-    if (!adaPakFlow()) await pilihMenu($$('button[aria-label="Select model family"]').filter(vis).pop(), MODEL[shot.model] || MODEL['veo-lite']);
+    if (!adaPakFlow()) await pilihMenu($$('button').filter(b => b.matches(SEL.model) && vis(b)).pop(), MODEL[shot.model] || MODEL['veo-lite']);
     const det = [4, 6, 8].find(d => d >= (shot.seconds || 4)) || 8;
-    await klik(det + 's'); await klik('x1'); await tutupMenu();
+    if (radio(det + 's')) await klik(det + 's');
+    const slider = $$('input[type=range]').filter(vis).find(i => /durasi|duration/i.test(i.getAttribute('aria-label') || ''));
+    if (slider) { // Omni: nilai slider = detik - 3
+      const target = Math.max(+slider.min, Math.min(+slider.max, (shot.seconds || 4) - 3));
+      slider.focus(); const beda = target - +slider.value;
+      for (let i = 0; i < Math.abs(beda); i++) await chrome.runtime.sendMessage({ sc: 'tombol', key: beda > 0 ? 'ArrowRight' : 'ArrowLeft' });
+    }
+    await klik('x1'); await tutupMenu();
     // frame awal: unggah gambar kunci dari repo dengan nama unik, lalu pilih lewat pencarian
     const namaFile = `sc_${shot.id}_${Date.now() % 100000}`;
-    const tStart = $$('button').filter(vis).find(b => b.innerText.trim() === 'Start');
+    const tStart = $$('button').filter(vis).find(b => /^(start|awal)$/i.test(b.innerText.trim()));
     if (!tStart) throw new Error('kotak Start tidak ada (mode Frames belum aktif?)');
     await klikAsli(tStart); await W(1200);
-    const dlg = $$('[role=dialog]').filter(vis).find(d => /frame image/i.test(d.innerText));
+    const dlg = $$('.add-menu-popover-container,[role=dialog]').filter(vis).find(d => /frame image|gambar bingkai/i.test(d.innerText));
     if (!dlg) throw new Error('pemilih frame tidak terbuka');
     await unggahLewat(dlg, `projects/${proj.slug}/${shot.keyframe}`, namaFile + '.jpg');
     await pilihDiDialog(dlg, namaFile);
