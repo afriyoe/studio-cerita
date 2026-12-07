@@ -102,7 +102,7 @@ const cfg = { repo: LS('repo') || guessRepo(), branch: LS('branch') || 'main', t
 const STATUS = { menunggu: 'Menunggu gambar', gambar_siap: 'Menunggu klip', dikerjakan: 'Dikerjakan', klip_siap: 'Klip siap', gagal: 'Gagal', dilewati: 'Dilewati' };
 /* model video OpenArt (image-to-video). c = kredit per klip 5 detik pada setelan default (daftar harga OpenArt, Des 2026) */
 const MODELS = {
-  'vivix-w1': { n: 'Vivix W1 · 720p', c: 25 },
+  'vivix-w1': { n: 'Vivix W1 · 720p', c: 25, min: 5 },
   'minimax-h3-swift': { n: 'MiniMax H3 Swift · 480p', c: 40 },
   'pixverseV6': { n: 'PixVerse V6', c: 50 },
   'fal-h3-max-turbo': { n: 'MiniMax H3 Max Turbo', c: 75 },
@@ -122,7 +122,8 @@ const IMG_MODELS = {
 };
 const DEF_VIDEO = 'vivix-w1', DEF_IMAGE = 'byte-plus-seedream-5-5';
 const vidModel = (p, s) => (MODELS[s.model] && !MODELS[s.model].old) ? s.model : (p.default_model || DEF_VIDEO);
-const clipCost = (p, s) => Math.round(MODELS[vidModel(p, s)].c * Math.max(1, (s.seconds || 5) / 5));
+const clipSec = (p, s) => Math.max(MODELS[vidModel(p, s)].min || 2, Math.min(15, s.seconds || 5));
+const clipCost = (p, s) => Math.round(MODELS[vidModel(p, s)].c * Math.max(1, clipSec(p, s) / 5));
 const imgCost = p => (IMG_MODELS[p.image_model || DEF_IMAGE] || IMG_MODELS[DEF_IMAGE]).c;
 const isUrl = p => /^https?:\/\//.test(p || '');
 const rawURL = p => `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`;
@@ -295,7 +296,7 @@ function viewQueue(p, all) {
       <textarea id="qPaste" rows="4" placeholder='{"hasil":[{"id":"s01a","keyframe":"https://…","clip":"https://…","status":"klip_siap"}]}'></textarea>
       <button class="sm pri" style="margin-top:8px" onclick="applyClaude()">Terapkan & simpan</button></div>
     <div class="card"><table><tr><th>#</th><th>Shot</th><th>Status</th><th>Model</th><th>Kredit</th><th>Prompt gerak</th><th>Catatan</th></tr>
-    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${MODELS[vidModel(p, s)].n} · ${s.seconds}s</td><td>${shotNeed(p, s)}</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="7" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
+    ${q.map((s, i) => `<tr><td>${i + 1}</td><td><b>${s.id}</b></td><td><span class="badge b-${s.status}">${STATUS[s.status]}</span></td><td>${MODELS[vidModel(p, s)].n} · ${clipSec(p, s)}s</td><td>${shotNeed(p, s)}</td><td>${esc(s.motion_prompt)}</td><td class="mut">${esc(s.note)}</td></tr>`).join('') || '<tr><td colspan="7" class="mut">Antrean kosong. Semua klip sudah jadi.</td></tr>'}
     </table></div>`;
 }
 function queuedShots(n) {
@@ -327,7 +328,7 @@ async function copyClaude() {
       gambar_kunci_ada: s.keyframe ? (isUrl(s.keyframe) ? s.keyframe : rawURL(`projects/${state.slug}/${s.keyframe}`)) : '',
       prompt_gerak: s.motion_prompt,
       model_video: vidModel(p, s),
-      durasi_detik: Math.max(2, Math.min(15, s.seconds || 5)),
+      durasi_detik: clipSec(p, s),
       perkiraan_kredit: shotNeed(p, s)
     };
   });
