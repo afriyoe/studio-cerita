@@ -52,14 +52,14 @@
      "id": "u02a",
      "image_prompt": "Orna stands at the edge of a dark forest at night, a soft blue glow shining between the trees, he looks curious, medium shot from behind.",
      "motion_prompt": "Blue light pulses softly between the trees, Orna takes a step forward.",
-     "model": "veo-lite",
+     "model": "flow:omni-1.2-flash",
      "seconds": 4,
      "start": 0,
      "weight": 1,
      "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "clip": "media/clips/u02a.mp4",
+     "status": "klip_siap",
+     "note": "Google Flow, Omni 1.2 Flash 360p, 4 kredit"
     }
    ]
   },
