@@ -16,10 +16,11 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "omnivoice", "open
 import numpy as np
 import soundfile as sf
 
-REPO = input("Repo GitHub (pemilik/nama): ").strip()
-SLUG = input("Slug proyek: ").strip()
-BRANCH = (input("Branch [main]: ").strip() or "main")
-TOKEN = getpass.getpass("Token GitHub: ").strip()
+# Bisa diisi lewat %env (snippet dari dashboard → tab Narasi) supaya tidak perlu mengetik.
+REPO = os.environ.get("SC_REPO") or input("Repo GitHub (pemilik/nama): ").strip()
+SLUG = os.environ.get("SC_SLUG") or input("Slug proyek: ").strip()
+BRANCH = os.environ.get("SC_BRANCH") or (input("Branch [main]: ").strip() or "main")
+TOKEN = os.environ.get("SC_TOKEN") or getpass.getpass("Token GitHub: ").strip()
 API = f"https://api.github.com/repos/{REPO}/contents"
 
 

@@ -34,6 +34,9 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 
 ## Pemasangan (sekali)
 
+Setelah token diisi, buka **Pengaturan → Cek koneksi** untuk memeriksa repo, token, semua Action, dan pekerja ChatGPT sekaligus.
+
+
 1. **GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Dashboard akan ada di `https://<pemilik>.github.io/<repo>/`.
 2. **Token dashboard:** buat fine-grained token (Settings → Developer settings → Fine-grained tokens), hanya untuk repo ini, dengan izin *Contents: Read and write* dan *Actions: Read and write*. Masukkan di dashboard → **Pengaturan**. Token hanya disimpan di browsermu.
 3. **Actions:** Settings → Actions → General → *Workflow permissions* → **Read and write**.
@@ -54,14 +57,10 @@ Colab (OmniVoice) ── narasi → audio/vo.wav + audio/timing.json
 ## Alur kerja satu video
 
 1. **Naskah:** tab *Naskah*, isi kalimat narasi, mood, speed, dan jeda.
-2. **Narasi:** di Colab (GPU T4), jalankan:
-   ```
-   !wget -q https://raw.githubusercontent.com/<pemilik>/<repo>/main/tools/narasi_colab.py
-   %run narasi_colab.py
-   ```
+2. **Narasi (voice over):** tab *Narasi* → salin snippet (repo & slug sudah terisi) → jalankan di Colab (GPU T4). Colab hanya menanyakan token GitHub.
 3. **Storyboard:** tab *Storyboard*. Pecah tiap kalimat jadi 2–3 shot (sekitar 2,5–3 detik per shot), lalu isi prompt gambar dan prompt gerak.
 4. **Gambar & klip (OpenArt):** tab *Antrean OpenArt* → **Salin perintah untuk Claude** → tempel di chat Claude yang connector OpenArt-nya menyala → bilang "lanjut" → tempel balasan JSON-nya di **Tempel hasil dari Claude**. Detail di `PROTOKOL.md`.
-5. **Rakit:** tab *Hasil video* → **Rakit video sekarang**. Shot yang belum punya klip memakai gambar kunci dengan zoom pelan.
+5. **Rakit:** tab *Hasil video* → **Rakit video sekarang** (aktif setelah narasi siap). Status proses GitHub tampil di tab yang sama, dan musik latar OpenArt bisa ditambahkan di sana. Shot yang belum punya klip memakai gambar kunci dengan zoom pelan.
 
 ## Catatan
 

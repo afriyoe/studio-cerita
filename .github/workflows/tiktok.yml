@@ -1,0 +1,54 @@
+name: Referensi TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      akun:
+        description: "Username TikTok (tanpa @) atau 'acak'"
+        required: false
+        default: "acak"
+      tema:
+        description: "Tema / arah cerita (opsional)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 1 * * *"   # 08:17 WIB; hanya jalan kalau config.json tiktok.otomatis_harian = true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-jobs
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang ffmpeg, yt-dlp, faster-whisper
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U yt-dlp faster-whisper
+
+      - name: Ambil dan analisis referensi
+        env:
+          AKUN: ${{ github.event.inputs.akun }}
+          TEMA: ${{ github.event.inputs.tema }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 tools/tiktok_ref.py acak "" --jadwal
+          else
+            python3 tools/tiktok_ref.py "${AKUN:-acak}" "$TEMA"
+          fi
+
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add refs jobs
+          git diff --cached --quiet && { echo "tidak ada yang baru"; exit 0; }
+          git commit -m "Referensi TikTok"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

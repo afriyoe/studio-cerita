@@ -55,6 +55,13 @@ dialog{background:var(--card);color:var(--text);border:1px solid var(--line);bor
 dialog label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mut)}
 dialog input{width:100%}
 .dirty{outline:2px solid var(--warn)}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.pipe button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:10px;padding:8px 10px;min-width:0}
+.pipe button small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pipe .ok{border-color:var(--ok)}.pipe .part{border-color:var(--warn)}.pipe .no{opacity:.75}
+.pipe .ok b::before{content:'✓ ';color:var(--ok)}
+pre.snip{background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:12.5px;margin:6px 0}
+@media(max-width:760px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.line{grid-template-columns:1fr}main{padding:12px}}
 </style>
 </head>
@@ -75,7 +82,9 @@ dialog input{width:100%}
   <label>Repo (pemilik/nama)</label><input id="setRepo" placeholder="namakamu/studio-cerita">
   <label>Branch</label><input id="setBranch" placeholder="main">
   <label>Token GitHub</label><input id="setToken" type="password" placeholder="github_pat_…">
+  <div id="connRes" style="font-size:13px;margin-top:12px"></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+    <button onclick="checkConn()" style="margin-right:auto">Cek koneksi</button>
     <button onclick="dlgSet.close()">Batal</button><button class="pri" id="btnSaveSet">Simpan</button>
   </div>
 </dialog>
@@ -190,20 +199,49 @@ async function openProj(slug, tab) {
   $('#app').innerHTML = '<p class="mut">Memuat…</p>';
   const r = await readText(`projects/${slug}/project.json`);
   state.proj = JSON.parse(r.text); state.sha = r.sha;
+  state.narasi = await loadNarasi(slug, state.proj);
+  try { state.conf = JSON.parse((await readText('config.json')).text); } catch { state.conf = state.conf || {}; }
   $('#crumb').innerHTML = `<a href="#" onclick="home();return false" style="color:var(--mut);text-decoration:none">Studio Cerita</a> / ${esc(state.proj.title)}`;
   render();
 }
 function shotsAll() { return state.proj.scenes.flatMap(sc => sc.shots.map(s => ({ ...s, _scene: sc.id }))); }
 function render() {
   const p = state.proj, t = state.tab, all = shotsAll();
-  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean OpenArt'], ['hasil', 'Hasil video']];
-  let h = `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
+  const tabs = [['naskah', 'Naskah'], ['storyboard', 'Storyboard'], ['antrean', 'Antrean OpenArt'], ['narasi', 'Narasi'], ['hasil', 'Hasil video']];
+  let h = pipeline(p, all) + `<div class="tabs">${tabs.map(([k, v]) => `<button class="${k === t ? 'on' : ''}" onclick="state.tab='${k}';history.replaceState(null,'','#${state.slug}/${k}');render()">${v}</button>`).join('')}
     <span style="flex:1"></span><button id="btnSave" class="${state.dirty ? 'pri' : ''}" onclick="save()">${state.dirty ? 'Simpan perubahan' : 'Tersimpan'}</button></div>`;
   if (t === 'naskah') h += viewNaskah(p);
   if (t === 'storyboard') h += viewStory(p);
   if (t === 'antrean') h += viewQueue(p, all);
+  if (t === 'narasi') h += viewNarasi(p);
   if (t === 'hasil') h += viewHasil(p);
   $('#app').innerHTML = h;
+}
+function goTab(k) { state.tab = k; history.replaceState(null, '', '#' + state.slug + '/' + k); render(); }
+/* status narasi: audio/timing.json ada & jumlah kalimatnya cocok dengan naskah */
+async function loadNarasi(slug, p) {
+  const v = p.voice || {};
+  try {
+    const t = JSON.parse((await readText(`projects/${slug}/${v.timing || 'audio/timing.json'}`)).text);
+    const spans = t.spans || [];
+    return { ada: true, n: spans.length, cocok: spans.length === p.scenes.length, durasi: spans.length ? spans[spans.length - 1][2] : 0 };
+  } catch { return { ada: false }; }
+}
+/* bar alur kerja: naskah → storyboard → gambar → klip → narasi → video */
+function pipeline(p, all) {
+  const n = all.length, txt = p.scenes.filter(sc => (sc.text || '').trim()).length;
+  const sb = all.filter(s => (s.image_prompt || '').trim() && (s.motion_prompt || '').trim()).length;
+  const kf = all.filter(s => s.keyframe).length, cl = all.filter(s => s.clip).length, na = state.narasi || {}, out = (p.outputs || []).length;
+  const st = (d, t) => d >= t && t > 0 ? 'ok' : d > 0 ? 'part' : 'no';
+  const steps = [
+    ['naskah', '1. Naskah', `${txt}/${p.scenes.length} kalimat`, st(txt, p.scenes.length)],
+    ['storyboard', '2. Storyboard', `${sb}/${n} shot berprompt`, st(sb, n)],
+    ['antrean', '3. Foto scene', `${kf}/${n} gambar kunci`, st(kf, n)],
+    ['antrean', '4. Video scene', `${cl}/${n} klip`, st(cl, n)],
+    ['narasi', '5. Voice over', na.ada ? (na.cocok ? `${Math.round(na.durasi)} dtk, siap` : `perlu dibuat ulang`) : 'belum ada', na.ada ? (na.cocok ? 'ok' : 'part') : 'no'],
+    ['hasil', '6. Video jadi', out ? `${out} video` : 'belum dirakit', out ? 'ok' : 'no']
+  ];
+  return `<div class="pipe">${steps.map(([k, a, b, c]) => `<button class="${c}" onclick="goTab('${k}')"><b>${a}</b><small>${b}</small></button>`).join('')}</div>`;
 }
 function mark() { state.dirty = true; const b = $('#btnSave'); if (b) { b.className = 'pri'; b.textContent = 'Simpan perubahan'; } }
 function findShot(id) { for (const sc of state.proj.scenes) for (const s of sc.shots) if (s.id === id) return s; }
@@ -282,7 +320,8 @@ function viewQueue(p, all) {
     <div class="card"><span class="mut">Menunggu gambar</span><b>${c('menunggu')}</b></div>
     <div class="card"><span class="mut">Menunggu klip</span><b>${c('gambar_siap')}</b></div>
     <div class="card"><span class="mut">Gagal</span><b style="color:var(--bad)">${c('gagal')}</b></div>
-    <div class="card"><span class="mut">Perkiraan kredit OpenArt</span><b>${credit.toLocaleString('id-ID')}</b></div></div>
+    <div class="card"><span class="mut">Perkiraan kredit antrean</span><b>${credit.toLocaleString('id-ID')}</b></div>
+    <div class="card"><span class="mut">Saldo OpenArt terakhir</span><b>${saldoText()}</b>${saldoNote()}</div></div>
     <div class="bar"><div style="width:${all.length ? 100 * done / all.length : 0}%"></div></div>
     <div class="card" style="margin-bottom:14px"><b>1. Kirim antrean ke Claude (OpenArt)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">Claude dengan connector <b>OpenArt</b> membuat gambar kunci (pakai foto referensi karakter) lalu klip image-to-video, persis sesuai prompt di sini. Salin perintahnya, tempel di chat Claude baru yang connector OpenArt-nya menyala.</p>
@@ -343,7 +382,8 @@ Aturan:
 5. Tunggu tiap generate selesai (openart_creation_wait / openart_creation_get), lalu ambil URL file hasilnya (openart_creation_find kalau perlu).
 6. Kalau gagal atau ditolak, lanjut ke shot berikutnya dan catat alasannya.
 7. Di akhir, balas HANYA dengan satu blok JSON seperti ini (URL harus https langsung ke file gambar/video):
-{"hasil":[{"id":"s01a","keyframe":"https://…jpg","clip":"https://…mp4","status":"klip_siap","note":""}]}
+{"saldo_akhir":123,"hasil":[{"id":"s01a","keyframe":"https://…jpg","clip":"https://…mp4","status":"klip_siap","note":""}]}
+saldo_akhir = sisa kredit OpenArt setelah selesai (openart_account_get).
 status: "klip_siap" kalau klip jadi, "gambar_siap" kalau hanya gambar yang jadi, "gagal" kalau tidak ada yang jadi (isi note).
 
 Shot:
@@ -367,14 +407,71 @@ async function applyClaude() {
   }
   if (!n) { toast('Tidak ada shot yang cocok.' + (bad.length ? ' ID tak dikenal: ' + bad.join(', ') : ''), 6000); return; }
   mark(); await save();
+  if (!state.dirty && Number.isFinite(Number(data.saldo_akhir))) {
+    try { state.conf = await updateJSON('config.json', d => { d = d || {}; d.openart = { saldo: Number(data.saldo_akhir), waktu: new Date().toISOString() }; return d; }, `Saldo OpenArt ${data.saldo_akhir}`); } catch { }
+  }
   if (!state.dirty) toast(`${n} shot diperbarui. File disalin ke repo oleh Action dalam ±1 menit.` + (bad.length ? ' Dilewati: ' + bad.join(', ') : ''), 6000);
 }
+function saldoText() { const o = (state.conf || {}).openart; return o && Number.isFinite(o.saldo) ? o.saldo.toLocaleString('id-ID') : '?'; }
+function saldoNote() { const o = (state.conf || {}).openart; return `<div class="mut" style="font-size:12px">${o && o.waktu ? 'dicatat ' + wib(o.waktu) : 'tercatat otomatis dari hasil Claude'}</div>`; }
+
+function viewNarasi(p) {
+  const na = state.narasi || {}, v = p.voice || {}, su = (state.conf || {}).suara || {};
+  const snip = `%env SC_REPO=${cfg.repo || 'afriyoe/studio-cerita'}\n%env SC_SLUG=${state.slug}\n%env SC_BRANCH=${cfg.branch}\n!wget -q -O narasi_colab.py https://raw.githubusercontent.com/${cfg.repo || 'afriyoe/studio-cerita'}/${cfg.branch}/tools/narasi_colab.py\n%run narasi_colab.py`;
+  const words = p.scenes.reduce((a, sc) => a + (sc.text || '').split(/\s+/).filter(Boolean).length, 0);
+  return `<div class="card" style="margin-bottom:14px"><b>Status voice over</b>
+    ${na.ada ? `<p style="margin:6px 0">${na.cocok ? `<span class="badge b-klip_siap">siap</span> ${Math.round(na.durasi)} detik, ${na.n} kalimat` : `<span class="badge b-gagal">perlu dibuat ulang</span> narasi berisi ${na.n} kalimat, naskah sekarang ${p.scenes.length} kalimat`}</p>
+      <audio controls preload="none" src="${projMedia(state.slug, v.audio || 'audio/vo.wav')}?t=${Date.now()}" style="width:100%;max-width:520px"></audio>`
+      : `<p class="mut" style="margin:6px 0">Belum ada narasi untuk proyek ini. Naskah: ${p.scenes.length} kalimat, ±${words} kata (±${Math.round(words / 2.4)} detik).</p>`}
+    <p class="mut" style="font-size:13px;margin:8px 0 0">Suara narator: <b>${esc(su.label || 'belum dipilih')}</b> · kecepatan ${Number(su.kecepatan || 1.12).toFixed(2)}× · <a style="color:var(--blue)" href="#suara" onclick="setTimeout(route,0)">atur di halaman Suara</a>. Kalau naskah diubah, narasi harus dibuat ulang.</p></div>
+    <div class="card"><b>Buat narasi di Google Colab (GPU T4)</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">OmniVoice membacakan tiap kalimat dengan suara narator, lalu Whisper mencatat waktu tiap kata untuk teks di video. Hasilnya (<code>audio/vo.wav</code> + <code>audio/timing.json</code>) langsung diunggah ke repo. Colab hanya akan menanyakan token GitHub.</p>
+      <pre class="snip">${esc(snip)}</pre>
+      <button class="sm" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);toast('Disalin')">Salin</button>
+      <a class="sm" style="margin-left:8px;color:var(--blue)" href="https://colab.research.google.com/#create=true" target="_blank">Buka Colab baru</a>
+      <button class="sm" style="margin-left:8px" onclick="openProj(state.slug,'narasi')">Cek ulang status</button>
+      <p class="mut" style="font-size:12px;margin:8px 0 0">Di Colab: Runtime → Change runtime type → T4 GPU, lalu jalankan sel di atas (±5–8 menit).</p></div>`;
+}
+
 function viewHasil(p) {
-  const base = `projects/${state.slug}/`;
-  return `<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><button class="pri" onclick="rakit()">Rakit video sekarang</button>
-    <span class="mut" style="font-size:13px">Menjalankan GitHub Action: klip yang sudah ada dipakai, sisanya memakai gambar kunci. Selesai dalam beberapa menit.</span></div>
+  const base = `projects/${state.slug}/`, na = state.narasi || {};
+  const kurang = !na.ada ? 'Narasi belum ada: buat dulu di tab Narasi.' : !na.cocok ? 'Jumlah kalimat narasi beda dengan naskah: buat ulang narasi.' : '';
+  setTimeout(loadRuns, 0);
+  return `<div class="card" style="margin-bottom:14px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="pri" onclick="rakit()" ${kurang ? 'disabled title="' + esc(kurang) + '"' : ''}>Rakit video sekarang</button>
+    <span class="mut" style="font-size:13px">${kurang ? '<span style="color:var(--warn)">' + esc(kurang) + '</span>' : 'GitHub Action menggabungkan klip + narasi + teks per kata (+ musik bila ada) jadi MP4 9:16. Shot tanpa klip memakai gambar kunci dengan zoom pelan. Selesai ±3–5 menit.'}</span></div></div>
+    <div class="card" style="margin-bottom:14px"><b>Musik latar (opsional)</b>
+      ${p.music ? `<audio controls preload="none" src="${projMedia(state.slug, p.music)}?t=${Date.now()}" style="width:100%;max-width:520px;margin:8px 0"></audio>` : '<p class="mut" style="font-size:13px;margin:6px 0">Belum ada musik. Video tetap bisa dirakit tanpa musik.</p>'}
+      <p class="mut" style="font-size:13px;margin:6px 0">Buat dengan OpenArt <i>text-to-music</i> lewat Claude, lalu tempel URL hasilnya. Action menyalinnya ke <code>audio/musik.mp3</code> dan dicampur pelan (12%) di bawah narasi.</p>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" onclick="copyMusic()">Salin perintah musik untuk Claude</button>
+        <input id="musUrl" style="flex:1;min-width:220px" placeholder="https://… (URL file musik dari OpenArt)" value="${esc(p.music_url || '')}"><button class="sm pri" onclick="setMusic()">Simpan URL musik</button></div></div>
+    <div class="card" style="margin-bottom:14px"><b>Proses GitHub terakhir</b><div id="runs" class="mut" style="font-size:13px;margin-top:6px">Memuat…</div></div>
     <div class="vids">${(p.outputs || []).map(o => `<div class="card"><video src="${mediaURL(base + o.file)}" controls preload="metadata" playsinline></video>
       <b>${esc(o.label)}</b><div class="mut" style="font-size:13px">${esc(o.date)} · <a style="color:var(--blue)" href="${mediaURL(base + o.file)}" download>unduh</a></div></div>`).join('') || '<p class="mut">Belum ada video.</p>'}</div>`;
+}
+async function loadRuns() {
+  const el = $('#runs'); if (!el || !cfg.repo) return;
+  try {
+    const j = await gh(`/repos/${cfg.repo}/actions/runs?per_page=8`);
+    const ico = r => r.status !== 'completed' ? '<span class="badge b-dikerjakan">berjalan</span>' : r.conclusion === 'success' ? '<span class="badge b-klip_siap">berhasil</span>' : `<span class="badge b-gagal">${esc(r.conclusion || 'gagal')}</span>`;
+    el.innerHTML = (j.workflow_runs || []).length ? `<table>${j.workflow_runs.map(r => `<tr><td>${esc(r.name)}</td><td>${ico(r)}</td><td>${wib(r.created_at)}</td><td><a style="color:var(--blue)" target="_blank" href="${esc(r.html_url)}">log</a></td></tr>`).join('')}</table>` : 'Belum ada proses.';
+    if ((j.workflow_runs || []).some(r => r.status !== 'completed') && state.tab === 'hasil') setTimeout(() => state.tab === 'hasil' && loadRuns(), 15000);
+  } catch (e) { el.textContent = 'Tidak bisa membaca daftar proses: ' + e.message; }
+}
+async function copyMusic() {
+  const p = state.proj, moods = [...new Set(p.scenes.map(sc => sc.mood))].join(', ');
+  const dur = Math.round((state.narasi && state.narasi.durasi) || p.scenes.length * 6);
+  const txt = `Pakai connector OpenArt, tool openart_run_audio_tool dengan tool "text-to-music". Simpan di project OpenArt bawaan tanpa folder, jangan tanya lokasi.
+Buat musik latar instrumental (tanpa vokal) untuk video cerita TikTok berjudul "${p.title}", durasi ±${dur} detik.
+Suasana cerita berurutan: ${moods}. Isi cerita: ${p.scenes.slice(0, 4).map(sc => sc.text).join(' ')} …
+Gaya: sinematik lembut, cocok di bawah narasi suara (tidak ramai), bisa diulang.
+Sebutkan dulu harganya (openart_tool_form_get dengan params) lalu tunggu saya bilang "lanjut". Setelah jadi, balas hanya dengan URL https file audionya.`;
+  try { await navigator.clipboard.writeText(txt); toast('Perintah musik disalin. Tempel di chat Claude.'); } catch { toast('Tidak bisa menyalin otomatis.'); }
+}
+async function setMusic() {
+  const u = $('#musUrl').value.trim();
+  if (!isUrl(u)) { toast('Isi URL https file musik.'); return; }
+  state.proj.music_url = u; mark(); await save();
+  if (!state.dirty) toast('URL musik disimpan. Action menyalinnya ke audio/musik.mp3 dalam ±1 menit.', 5000);
 }
 async function rakit() {
   if (state.dirty) { toast('Simpan perubahan dulu.'); return; }
@@ -420,6 +517,37 @@ $('#btnSaveSet').onclick = () => {
   cfg.repo = $('#setRepo').value.trim(); cfg.branch = $('#setBranch').value.trim() || 'main'; cfg.token = $('#setToken').value.trim();
   setLS('repo', cfg.repo); setLS('branch', cfg.branch); setLS('token', cfg.token); dlgSet.close(); showWho(); route();
 };
+/* cek semua sambungan: repo, token, Actions, pekerja ChatGPT, data OpenArt */
+async function checkConn() {
+  const el = $('#connRes'), out = [];
+  const repo = $('#setRepo').value.trim() || cfg.repo, tok = $('#setToken').value.trim() || cfg.token;
+  const call = (path) => fetch('https://api.github.com' + path, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) } });
+  const line = (ok, t) => out.push(`<div>${ok === true ? '✅' : ok === false ? '❌' : '⚠️'} ${t}</div>`);
+  el.innerHTML = '<span class="mut">Mengecek…</span>';
+  try {
+    const r = await call(`/repos/${repo}`);
+    if (!r.ok) { line(false, `Repo <b>${esc(repo)}</b> tidak terbaca (${r.status}).`); el.innerHTML = out.join(''); return; }
+    const j = await r.json();
+    line(true, `Repo <b>${esc(j.full_name)}</b> (${j.private ? 'private' : 'publik'})`);
+    if (j.private) line(null, 'Repo private: gambar referensi tidak bisa dibaca OpenArt lewat URL raw. Jadikan publik atau unggah referensi ke OpenArt.');
+    if (!tok) line(null, 'Belum ada token: dashboard hanya bisa membaca.');
+    else if (j.permissions && j.permissions.push) line(true, 'Token bisa menulis ke repo (Contents: Read and write).');
+    else line(false, 'Token tidak punya izin tulis. Beri izin <i>Contents: Read and write</i>.');
+    const w = await call(`/repos/${repo}/actions/workflows`);
+    if (w.ok) {
+      const names = ((await w.json()).workflows || []).map(x => x.path.split('/').pop());
+      for (const [f, t] of [['rakit.yml', 'Rakit video'], ['simpan-media.yml', 'Simpan media OpenArt'], ['analisis.yml', 'Analisis referensi'], ['tiktok.yml', 'Referensi TikTok']])
+        line(names.includes(f), `Action <b>${t}</b> ${names.includes(f) ? 'terpasang' : 'tidak ditemukan'}`);
+    } else line(false, `Daftar Action tidak terbaca (${w.status}).`);
+    if (tok) { const d = await call(`/repos/${repo}/actions/workflows/rakit.yml`); line(d.ok, d.ok ? 'Token bisa membaca Actions (untuk tombol Rakit, beri juga izin <i>Actions: Read and write</i>).' : 'Token belum punya izin <i>Actions: Read and write</i>.'); }
+    const wk = await call(`/repos/${repo}/contents/worker/chatgpt.json`);
+    if (wk.ok) { const x = JSON.parse(b64d((await wk.json()).content)); const age = (Date.now() - Date.parse(x.last_seen)) / 60000; line(age < 20, `Pekerja ChatGPT ${age < 20 ? 'aktif' : 'tidak aktif'} (terakhir ${Math.round(age)} menit lalu).`); }
+    else line(null, 'Pekerja ChatGPT belum pernah melapor.');
+    const o = (state.conf || {}).openart;
+    line(null, `OpenArt: lewat Claude + connector OpenArt. Saldo terakhir tercatat: ${o ? o.saldo + ' kredit (' + wib(o.waktu) + ')' : 'belum ada'}.`);
+  } catch (e) { line(false, 'Gagal mengecek: ' + esc(e.message)); }
+  el.innerHTML = out.join('');
+}
 function showWho() { $('#who').textContent = (cfg.repo || 'repo belum diatur') + (cfg.token ? ' · bisa edit' : ' · hanya baca'); }
 function route() { const [slug, tab] = location.hash.slice(1).split('/'); slug === 'ide' ? ideaPage() : slug === 'suara' ? voicePage() : slug ? openProj(slug, tab) : home(); }
 
