@@ -34,7 +34,8 @@
   "kecepatan_tetap": true,
   "narator": "voice/kandidat/cowok-remaja-rendah-1.wav",
   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh.",
-  "ref_kecepatan": 1.2
+  "ref_kecepatan": 1.2,
+  "engine_last": "omnivoice:cowok-remaja-rendah-1"
  },
  "source": {
   "idea_file": "ide-20261206152527.json",
@@ -315,10 +316,10 @@
      "seconds": 4,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "keyframe": "media/keyframes/s08b.jpg",
+     "clip": "media/clips/s08b.mp4",
+     "status": "klip_siap",
+     "note": "Flow Omni 1.2 Flash 360p"
     }
    ]
   },
@@ -512,10 +513,10 @@
      "seconds": 4,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "keyframe": "media/keyframes/s14a.jpg",
+     "clip": "media/clips/s14a.mp4",
+     "status": "klip_siap",
+     "note": "Flow Omni 1.2 Flash 360p"
     },
     {
      "id": "s14b",
