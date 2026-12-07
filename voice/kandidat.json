@@ -21,28 +21,11 @@
    "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
   },
   {
-   "id": "cowok-remaja-rendah-1",
-   "file": "voice/kandidat/cowok-remaja-rendah-1.wav",
-   "instruct": "male, teenager, low pitch",
-   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
-  },
-  {
-   "id": "cowok-remaja-rendah-2",
-   "file": "voice/kandidat/cowok-remaja-rendah-2.wav",
-   "instruct": "male, teenager, low pitch",
-   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
-  },
-  {
-   "id": "cowok-remaja-sedang-1",
-   "file": "voice/kandidat/cowok-remaja-sedang-1.wav",
-   "instruct": "male, teenager, moderate pitch",
-   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
-  },
-  {
-   "id": "cowok-remaja-sedang-2",
-   "file": "voice/kandidat/cowok-remaja-sedang-2.wav",
-   "instruct": "male, teenager, moderate pitch",
-   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh."
+   "id": "cowok-muda-rendah",
+   "file": "voice/kandidat/cowok-muda-rendah.wav",
+   "instruct": "male, young adult, low pitch",
+   "ref_text": "Kalian tahu nggak... aku pernah masuk ke desa yang penduduknya punya wajah, tapi nggak punya bayangan! Awalnya aku kira cuma perasaan. Tapi waktu matahari tepat di atas kepala... semuanya mulai aneh.",
+   "skor": 0.96
   }
  ]
 }

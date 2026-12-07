@@ -71,7 +71,7 @@ jobs:
         if: steps.p.outputs.list != '' && steps.m.outputs.engine == 'omnivoice'
         run: |
           pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
-          pip install -q omnivoice soundfile
+          pip install -q omnivoice soundfile openai-whisper
 
       - name: Buat narasi
         if: steps.p.outputs.list != ''

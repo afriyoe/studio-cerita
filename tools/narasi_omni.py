@@ -50,13 +50,39 @@ def main(pdir):
     SR = int(getattr(model, "sampling_rate", None) or SR)
     prompt = model.create_voice_clone_prompt(ref_audio=ref_audio, ref_text=ref_text)
 
+    # cek kejelasan tiap kalimat dengan Whisper (bila terpasang); ulang maks. 2x bila ucapan tidak cocok naskah
+    try:
+        import whisper, difflib, tempfile, soundfile as sf
+        asr = whisper.load_model("base")
+    except Exception:
+        asr = None
+    norm = lambda t: re.sub(r"[^a-z ]", "", t.lower())
+
+    def jelas(a, text):
+        if asr is None:
+            return 1.0
+        with tempfile.NamedTemporaryFile(suffix=".wav") as f:
+            sf.write(f.name, a, SR)
+            got = asr.transcribe(f.name, language="id")["text"]
+        return difflib.SequenceMatcher(None, norm(text), norm(got)).ratio()
+
     parts, spans, words, T = [], [], [], 0.0
     for sc in proj["scenes"]:
         text = clean(sc.get("text", ""))
         if not text:
             sys.exit(f"Kalimat {sc['id']} kosong. Isi naskah dulu.")
-        a = model.generate(text=text, language="id", voice_clone_prompt=prompt, speed=speed)[0]
-        a = trim(np.asarray(a, dtype=np.float32))
+        best = None
+        for coba in range(3):
+            a = model.generate(text=text, language="id", voice_clone_prompt=prompt, speed=speed)[0]
+            a = trim(np.asarray(a, dtype=np.float32))
+            sk = jelas(a, text)
+            if best is None or sk > best[0]:
+                best = (sk, a)
+            if sk >= 0.8:
+                break
+        sk, a = best
+        if sk < 0.6:
+            print(f"PERINGATAN {sc['id']}: ucapan kurang jelas (skor {sk:.2f})", flush=True)
         dur = len(a) / SR
         st, se = T, T + dur
         parts.append(a)
@@ -71,7 +97,7 @@ def main(pdir):
             d = dur * b / tot
             words.append((w, round(t, 3), round(t + d, 3)))
             t += d
-        print(f"{sc['id']}: {dur:.2f} dtk, {len(ws)} kata", flush=True)
+        print(f"{sc['id']}: {dur:.2f} dtk, {len(ws)} kata, jelas {sk:.2f}", flush=True)
 
     audio = np.concatenate(parts)
     audio = audio / max(1e-6, float(np.max(np.abs(audio)))) * 0.9
