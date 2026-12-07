@@ -509,7 +509,13 @@ function viewNarasi(p) {
       <audio controls preload="none" src="${projMedia(state.slug, v.audio || 'audio/vo.wav')}?t=${Date.now()}" style="width:100%;max-width:520px"></audio>`
       : `<p class="mut" style="margin:6px 0">Belum ada narasi untuk proyek ini. Naskah: ${p.scenes.length} kalimat, ±${words} kata (±${Math.round(words / 2.4)} detik).</p>`}
     <p class="mut" style="font-size:13px;margin:8px 0 0">Suara narator: <b>${esc(su.label || 'belum dipilih')}</b> · kecepatan ${Number(su.kecepatan || 1.12).toFixed(2)}× · <a style="color:var(--blue)" href="#suara" onclick="setTimeout(route,0)">atur di halaman Suara</a>. Kalau naskah diubah, narasi harus dibuat ulang.</p></div>
-    <div class="card"><b>Buat narasi di Google Colab (GPU T4)</b>
+    <div class="card" style="margin-bottom:14px"><b>Narasi otomatis (tanpa Colab)</b>
+      <p class="mut" style="font-size:13px;margin:6px 0">GitHub Action membacakan semua kalimat dengan suara neural bahasa Indonesia (Microsoft Edge), lengkap dengan waktu per kata untuk teks di video. Selesai ±1–2 menit. Kecepatan mengikuti halaman Suara.</p>
+      <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="edgeVoice">${[['id-ID-ArdiNeural', 'Ardi (pria)'], ['id-ID-GadisNeural', 'Gadis (wanita)']].map(([k, v]) => `<option value="${k}" ${k === (su.edge_voice || 'id-ID-ArdiNeural') ? 'selected' : ''}>${v}</option>`).join('')}</select>
+        <button class="pri sm" onclick="narasiAuto()">Buat narasi otomatis</button>
+        <span id="narMsg" class="mut" style="font-size:13px"></span></div></div>
+    <div class="card"><b>Atau: suara kloning OmniVoice di Google Colab (GPU T4)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">OmniVoice membacakan tiap kalimat dengan suara narator, lalu Whisper mencatat waktu tiap kata untuk teks di video. Hasilnya (<code>audio/vo.wav</code> + <code>audio/timing.json</code>) langsung diunggah ke repo. Colab hanya akan menanyakan token GitHub.</p>
       <pre class="snip">${esc(snip)}</pre>
       <button class="sm" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);toast('Disalin')">Salin</button>
@@ -559,12 +565,27 @@ async function setMusic() {
   state.proj.music_url = u; mark(); await save();
   if (!state.dirty) toast('URL musik disimpan. Action menyalinnya ke audio/musik.mp3 dalam ±1 menit.', 5000);
 }
+async function requestFile(path, data, msg) {
+  let sha = null; try { sha = (await readText(path)).sha; } catch { }
+  return writeText(path, JSON.stringify({ ...data, requested: new Date().toISOString() }, null, 1), sha, msg);
+}
+async function narasiAuto() {
+  if (state.dirty) { toast('Simpan perubahan dulu.'); return; }
+  if (!cfg.token) { toast('Isi token di Pengaturan untuk memulai narasi.'); return; }
+  const voice = $('#edgeVoice').value;
+  try {
+    await requestFile(`projects/${state.slug}/audio/narasi.request.json`, { voice }, `Minta narasi otomatis ${state.slug}`);
+    $('#narMsg').textContent = 'Action "Narasi otomatis" berjalan (±1–2 menit). Klik "Cek ulang status" setelahnya.';
+    toast('Narasi otomatis dimulai.', 4000);
+  } catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
+}
 async function rakit() {
   if (state.dirty) { toast('Simpan perubahan dulu.'); return; }
   try {
-    await gh(`/repos/${cfg.repo}/actions/workflows/rakit.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: cfg.branch, inputs: { project: state.slug } }) });
-    toast('Perakitan dimulai. Cek lagi tab ini dalam 3–5 menit.', 5000);
-  } catch (e) { toast('Gagal: ' + e.message, 6000); }
+    await requestFile(`projects/${state.slug}/rakit.request.json`, {}, `Minta rakit video ${state.slug}`);
+    toast('Perakitan dimulai. Proses tampil di "Proses GitHub terakhir" (±3–5 menit).', 5000);
+    setTimeout(loadRuns, 4000);
+  } catch (e) { if (e.message !== 'no token') toast('Gagal: ' + e.message, 6000); }
 }
 
 async function save() {

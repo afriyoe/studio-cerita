@@ -1,0 +1,70 @@
+name: Narasi otomatis
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Slug proyek (folder di projects/)"
+        required: true
+      voice:
+        description: "Suara (id-ID-ArdiNeural pria / id-ID-GadisNeural wanita); kosong = config.json"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "projects/*/audio/narasi.request.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narasi
+  cancel-in-progress: false
+
+jobs:
+  narasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Tentukan proyek
+        id: p
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "list=${{ github.event.inputs.project }}" >> "$GITHUB_OUTPUT"
+            echo "voice=${{ github.event.inputs.voice }}" >> "$GITHUB_OUTPUT"
+          else
+            list=$(git diff --name-only HEAD~1 HEAD -- 'projects/*/audio/narasi.request.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+            echo "list=$list" >> "$GITHUB_OUTPUT"
+            echo "voice=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pasang ffmpeg dan edge-tts
+        if: steps.p.outputs.list != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts
+
+      - name: Buat narasi
+        if: steps.p.outputs.list != ''
+        run: |
+          for s in ${{ steps.p.outputs.list }}; do
+            v="${{ steps.p.outputs.voice }}"
+            req="projects/$s/audio/narasi.request.json"
+            if [ -z "$v" ] && [ -f "$req" ]; then v=$(python3 -c "import json;print(json.load(open('$req')).get('voice',''))"); fi
+            python3 tools/narasi_edge.py "projects/$s" $v
+            rm -f "$req"
+          done
+
+      - name: Simpan ke repo
+        if: steps.p.outputs.list != ''
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add -A projects
+          git diff --cached --quiet && exit 0
+          git commit -m "Narasi otomatis: ${{ steps.p.outputs.list }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

@@ -7,12 +7,15 @@ on:
         description: "Slug proyek (folder di projects/)"
         required: true
         default: "anak-tanpa-cahaya"
+  push:
+    paths:
+      - "projects/*/rakit.request.json"
 
 permissions:
   contents: write
 
 concurrency:
-  group: rakit-${{ github.event.inputs.project }}
+  group: rakit
   cancel-in-progress: false
 
 jobs:
@@ -21,21 +24,37 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Tentukan proyek
+        id: p
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "list=${{ github.event.inputs.project }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "list=$(git diff --name-only HEAD~1 HEAD -- 'projects/*/rakit.request.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Pasang ffmpeg dan font
+        if: steps.p.outputs.list != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
 
-      - name: Salin media OpenArt yang belum ada di repo
-        run: python3 tools/ambil_media.py "projects/${{ github.event.inputs.project }}"
-
-      - name: Rakit
-        run: python3 tools/rakit.py "projects/${{ github.event.inputs.project }}"
+      - name: Salin media OpenArt yang belum ada di repo, lalu rakit
+        if: steps.p.outputs.list != ''
+        run: |
+          for s in ${{ steps.p.outputs.list }}; do
+            python3 tools/ambil_media.py "projects/$s"
+            python3 tools/rakit.py "projects/$s"
+            rm -f "projects/$s/rakit.request.json"
+          done
 
       - name: Simpan hasil ke repo
+        if: steps.p.outputs.list != ''
         run: |
           git config user.name "studio-bot"
           git config user.email "studio-bot@users.noreply.github.com"
-          git add "projects/${{ github.event.inputs.project }}"
-          git reset -q -- "projects/${{ github.event.inputs.project }}/_tmp" 2>/dev/null || true
-          git commit -m "Rakit video ${{ github.event.inputs.project }}" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
+          for s in ${{ steps.p.outputs.list }}; do git add -A "projects/$s"; git reset -q -- "projects/$s/_tmp" 2>/dev/null || true; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Rakit video: ${{ steps.p.outputs.list }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
