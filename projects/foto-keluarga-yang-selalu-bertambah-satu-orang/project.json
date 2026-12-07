@@ -50,7 +50,7 @@
      "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna, a teenage blocky boy avatar with a square head, messy dark brown hair with one strand sticking up, oversized black hoodie with a small white four-point star chest emblem, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace, stands frozen in front of an old framed family photograph. His eyes are wide with shock. The photograph contains several family members and one mysterious additional child. Dark antique living room, warm dim lighting, dramatic shadows, cinematic close-up, shallow depth of field, smooth plastic materials, soft global illumination, glowing bloom, vivid saturated colors, no text, no watermark.",
      "motion_prompt": "Orna slowly leans toward the photograph, his eyes widening. The camera slowly pushes toward the mysterious child inside the frame.",
      "model": "minimax-h3-swift",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -68,8 +68,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -85,7 +85,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna, wearing his consistent oversized black hoodie, light grey cargo pants, white chunky sneakers, silver chain, and messy dark brown hair, climbs a narrow wooden staircase leading into his grandmother's dusty attic. Old wooden beams, cardboard boxes, antique furniture, cobwebs, and a small attic window. Wide shot from behind Orna, warm sunlight streaming through the window, floating dust particles, cinematic depth of field, smooth plastic materials, soft global illumination, gentle shadows, vivid colors, no text, no watermark.",
      "motion_prompt": "Orna carefully walks up the creaking stairs while the camera follows behind him with a slow upward tracking movement.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -103,8 +103,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -120,7 +120,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of an old framed family photograph held by Orna, a blocky teenage boy wearing a black hoodie with a small white star emblem. Inside the photograph stands an elderly woman with silver hair in a bun and round glasses, an elderly man, and several adult blocky family members wearing vintage clothing. Everyone has simple flat cartoon faces and neutral expressions. Warm sepia atmosphere, antique wooden living room in the background, cinematic depth of field, smooth plastic materials, soft lighting, no text, no watermark.",
      "motion_prompt": "The camera slowly pans across the faces in the photograph from left to right, ending on an empty space between the family members.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -138,8 +138,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -155,7 +155,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits alone in the dark antique living room at midnight, wearing his black hoodie, light grey cargo pants, white sneakers and silver chain. He holds the old family photograph under a small table lamp. An antique wall clock and vintage furniture fill the background. Medium shot from a slightly low angle, deep blue moonlight mixed with warm amber lamp lighting, eerie shadows, smooth plastic materials, cinematic depth of field, glowing bloom, no text, no watermark.",
      "motion_prompt": "Orna glances between the photograph and the clock, then suddenly freezes as the clock reaches midnight. The camera slowly pushes toward him.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -173,8 +173,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -190,7 +190,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna, teenage blocky boy with messy dark brown hair, black oversized hoodie with small white four-point star emblem, grey cargo pants and silver chain, stares at the photograph with wide eyes and a shocked expression. He holds the frame close to his face. Dark antique living room, warm lamp light illuminating his square face, close-up camera angle, smooth plastic materials, soft global illumination, dramatic shadows, shallow depth of field, no text, no watermark.",
      "motion_prompt": "Orna slowly brings the photograph closer to his eyes, blinks twice and leans backward in disbelief. The camera makes a subtle push-in.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -208,8 +208,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -225,7 +225,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna stands beside an antique wooden table on the following night, examining the family photograph with growing fear. His signature messy dark brown hair, black hoodie with white star emblem, grey cargo pants, white sneakers and silver chain remain consistent. The family photograph shows more figures than before. Medium over-the-shoulder shot, dim blue moonlight through vintage windows, warm table lamp, eerie shadows, cinematic depth of field, no text, no watermark.",
      "motion_prompt": "Orna slowly counts the figures in the photograph using his finger. The camera moves over his shoulder toward the increasingly crowded image.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -243,8 +243,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -260,7 +260,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna stands in front of the photograph in the dark living room, holding it with both hands. His teenage blocky appearance, messy dark brown hair, black hoodie, grey cargo pants, white sneakers and silver chain are consistent. His expression is tense and confused. Low-angle medium shot, antique furniture behind him, moonlight illuminating one side of his face, dramatic shadows, soft global illumination, no text, no watermark.",
      "motion_prompt": "Orna slowly steps backward while keeping his eyes fixed on the photograph. The camera subtly tracks backward with him.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -278,8 +278,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -295,7 +295,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at the antique dining table in the middle of the night, using his smartphone to photograph the old family portrait. He wears his consistent black hoodie with small white star emblem, grey cargo pants, silver chain and messy dark brown hair. The smartphone screen illuminates his face. Over-the-shoulder camera angle, dark vintage living room, warm candlelight, cinematic depth of field, smooth plastic materials, no text, no watermark.",
      "motion_prompt": "Orna carefully raises his smartphone, aligns it with the photograph and taps the screen to take a picture. The camera gently moves closer from behind his shoulder.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -308,7 +308,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna's smartphone dominates the foreground, displaying a detailed digital image of the old family photograph. Orna's blocky face is visible behind the phone, concentrating intensely. On the screen, two mysterious children stand together near the front of the family portrait. His black hoodie and messy dark brown hair remain visible. Close-up shot, dark antique room, screen glow, cinematic lighting, shallow depth of field, no readable text, no watermark.",
      "motion_prompt": "Orna pinches the smartphone screen to enlarge the photograph. The camera smoothly zooms toward the two children appearing together.",
      "model": "minimax-h3-swift",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -330,7 +330,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of two Roblox-style blocky boys standing together inside an old family photograph. The first is Orna, with messy dark brown hair, black oversized hoodie with white four-point star emblem, light grey cargo pants, white sneakers and thin silver chain. Beside him is Aren, with slightly rounder cheeks, neatly combed dark brown hair, innocent eyes, cream sweater, dark brown shorts, white socks and black shoes, holding a tiny wooden toy airplane. Both have similar facial features. Warm nostalgic lighting, cinematic depth of field, no text, no watermark.",
      "motion_prompt": "The camera slowly pans from Orna's photographed figure toward Aren, revealing their nearly identical facial features.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -348,8 +348,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -365,7 +365,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna suddenly turns around in surprise inside the dark antique living room. Behind him stands Nenek Rumi, a Roblox-style elderly blocky woman with silver hair in a neat bun, round spectacles, soft sorrowful eyes, floral lavender blouse, long dark skirt and brown slippers. She holds a small framed family photograph. Over-the-shoulder shot from behind Orna, warm light from a nearby lamp, dramatic shadows, smooth plastic materials, no text, no watermark.",
      "motion_prompt": "Orna quickly turns his head and shoulders toward Nenek Rumi. The camera makes a gentle reveal movement to show her standing silently behind him.",
      "model": "minimax-h3-swift",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -383,8 +383,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -400,7 +400,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Nenek Rumi sits on an antique wooden sofa beside Orna, telling him a painful family secret. Nenek Rumi has silver hair in a bun, round spectacles, lavender floral blouse and long dark skirt. Orna wears his black hoodie with white star emblem, grey cargo pants and silver chain. Both sit close together, Orna listening silently. Medium two-shot from the side, warm nostalgic lamp lighting, vintage family photographs on the wall, cinematic depth of field, no text, no watermark.",
      "motion_prompt": "Nenek Rumi gently speaks while holding the photograph in her lap. Orna slowly lowers his head, listening carefully. The camera slowly tracks sideways.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -418,8 +418,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -435,7 +435,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits motionless on an antique sofa, staring downward after hearing about his twin brother. His messy dark brown hair, black hoodie with small white star emblem, grey cargo pants and silver chain are clearly visible. His bright eyes now look deeply sad. Close-up frontal portrait, warm soft lighting, vintage living room blurred behind him, cinematic depth of field, gentle shadows, smooth plastic materials, no text, no watermark.",
      "motion_prompt": "Orna slowly blinks and lowers his head. His hands gradually tighten together on his knees. The camera slowly pushes toward his emotional expression.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -453,8 +453,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "dilewati",
+     "note": "tidak perlu (kalimat pendek)"
     }
    ]
   },
@@ -470,7 +470,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Nenek Rumi gently explains the truth to Orna while pointing toward an empty space between family members in an old framed photograph. Nenek Rumi wears her lavender floral blouse, dark skirt, round spectacles and silver hair bun. Orna stands beside her in his consistent black hoodie, grey cargo pants and silver chain. Medium over-the-shoulder shot, warm antique living room, emotional golden lighting, cinematic depth of field, no text, no watermark.",
      "motion_prompt": "Nenek Rumi slowly points at the empty space in the photograph. Orna follows her finger with his eyes. The camera gently moves toward the frame.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -483,7 +483,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D render. A close-up of an old family portrait showing a previously empty space now occupied by Aren, a young blocky boy with neat dark brown hair, cream sweater, dark brown shorts, white socks and black shoes. His tiny wooden airplane rests in his hands. The other family members stand together around him, creating a complete family portrait. Warm golden nostalgic lighting, beautiful soft bloom, cinematic composition, smooth plastic materials, no text, no watermark.",
      "motion_prompt": "The camera slowly pulls back to reveal Aren standing naturally among the family members, emphasizing the completed family composition.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -505,7 +505,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at an antique wooden table holding the old family photograph with trembling hands. His black hoodie, grey cargo pants, messy dark brown hair and silver chain are consistent. His face shows a mixture of fear and sadness. Close-up low-angle shot focusing on his hands turning the wooden photo frame over, warm candlelight, dramatic shadows, cinematic depth of field, smooth plastic materials, no text, no watermark.",
      "motion_prompt": "Orna slowly turns the photograph over, revealing its aged wooden backing. His fingers hesitate before exposing the back completely. The camera tilts downward following his hands.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -518,7 +518,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of the back of an antique wooden family photograph frame resting on a dark wooden table. An old handwritten inscription is visible on the aged backing, but no readable letters are rendered. Orna's blocky fingertips gently touch the writing. A warm golden supernatural glow illuminates the frame, dark vintage room blurred in the background, cinematic macro photography, shallow depth of field, soft shadows, no watermark.",
      "motion_prompt": "A soft golden glow gradually spreads across the handwritten inscription as Orna's fingers gently trace it. The camera slowly zooms in.",
      "model": "minimax-h3-swift",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -540,7 +540,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at an antique family dining table, looking emotional as he remembers his grandmother's unusual habit. His signature black hoodie with small white star emblem, grey cargo pants, messy dark brown hair and silver chain are clearly visible. In front of him are two beautifully arranged ceramic dinner plates, two sets of utensils and two glasses. One chair is empty. Medium wide shot from a slightly elevated angle, warm nostalgic dining room lighting, cinematic depth of field, gentle shadows, no text, no watermark.",
      "motion_prompt": "Orna slowly looks from his own dinner plate toward the empty chair and the second untouched plate. The camera gently pans across the table.",
      "model": "vivix-w1",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
@@ -553,7 +553,7 @@
      "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Final emotional supernatural scene. Orna stands beside the antique dining table with tears in his eyes, wearing his signature black hoodie, grey cargo pants, white sneakers and silver chain. Beside the empty chair, a faint translucent but friendly Roblox-style young boy avatar resembling Aren appears, wearing a cream sweater, dark brown shorts, white socks and black shoes, holding a tiny wooden toy airplane. Nenek Rumi watches silently from the background with a gentle smile. Warm golden light fills the room, the two dinner plates are visible in the foreground, cinematic wide shot, emotional atmosphere, soft glowing bloom, gentle shadows, smooth plastic materials, no text, no watermark.",
      "motion_prompt": "Aren slowly appears beside the empty chair, looking warmly toward Orna. Orna turns toward him with tears in his eyes. Nenek Rumi smiles gently in the background. The camera slowly pulls backward, leaving the three family members together in the warm golden light before fading to black.",
      "model": "minimax-h3-swift",
-     "seconds": 5,
+     "seconds": 8,
      "start": 0,
      "weight": 1,
      "keyframe": "",
