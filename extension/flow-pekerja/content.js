@@ -1,5 +1,5 @@
 // Studio Cerita – pekerja Flow. Aturan main: PROTOKOL.md di repo.
-// Tekan "Jalan" di panel kuning saat membuka satu proyek Flow. Setelah reload, lanjut otomatis di halaman proyek.
+// Klik ikon ekstensi → Jalan saat membuka satu proyek Flow. Setelah reload, lanjut otomatis di halaman proyek.
 (() => {
   if (window.top !== window) return;
   const W = ms => new Promise(r => setTimeout(r, ms));
@@ -112,35 +112,19 @@
     throw new Error('waktu habis menunggu hasil');
   }
   const potong = t => t.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
-  function tungguUnduhan(batasMs = 90000) {
-    return new Promise((ok, gagal) => {
-      const to = setTimeout(() => { window.removeEventListener('message', h); gagal(new Error('unduhan tidak tertangkap')); }, batasMs);
-      function h(e) { if (e.source === window && e.data?.sc === 'dl') { clearTimeout(to); window.removeEventListener('message', h); e.data.err ? gagal(new Error(e.data.err)) : ok(e.data.buf); } }
-      window.addEventListener('message', h);
-    });
-  }
   async function unduh(el) {
-    const tunggu = tungguUnduhan();
-    window.postMessage({ sc: 'cap' }, '*');
-    const tb = $$('button[aria-label="Download"]').filter(vis).pop();
-    if (!tb) throw new Error('tombol Download tidak ada');
-    tb.click(); await W(1200);
-    const opsi = $$('[role=menuitem],[role=option]').filter(vis);
-    if (opsi.length) (opsi.find(o => /720|original|asli/i.test(o.innerText)) || opsi[0]).click();
-    return tunggu;
+    let src = el.currentSrc || el.src || el.querySelector?.('source')?.src || '';
+    if (el.tagName === 'IMG') { const besar = $$('img').filter(i => vis(i) && i.naturalWidth > el.naturalWidth && i.src.includes('/asb/')).sort((x, y) => y.naturalWidth - x.naturalWidth)[0]; if (besar) src = besar.src; }
+    if (!src || src.startsWith('blob:') && el.tagName !== 'VIDEO') throw new Error('alamat file hasil tidak ditemukan');
+    const r = await fetch(src, { credentials: 'include' });
+    if (!r.ok) throw new Error('unduh hasil gagal ' + r.status);
+    return r.arrayBuffer();
   }
   async function unggahKeFlow(blob, nama) {
-    const tunggu = new Promise(r => { const h = e => { if (e.source === window && e.data?.sc === 'file-ready') { window.removeEventListener('message', h); r(); } }; window.addEventListener('message', h); setTimeout(r, 8000); });
-    window.postMessage({ sc: 'file' }, '*');
-    const tb = $$('button,[role=button]').filter(vis).find(b => /upload media/i.test(b.innerText));
-    if (!tb) throw new Error('tombol Upload media tidak ada');
-    tb.click(); await tunggu;
-    const inp = document.querySelector('input[data-sc-file]') || $$('input[type=file]').pop();
-    if (!inp) throw new Error('input file tidak ditemukan');
-    inp.removeAttribute('data-sc-file');
     const dt = new DataTransfer(); dt.items.add(new File([blob], nama, { type: blob.type || 'image/jpeg' }));
-    inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
-    await W(8000);
+    const target = document.querySelector('main') || document.body;
+    for (const t of ['dragenter', 'dragover', 'drop']) { target.dispatchEvent(new DragEvent(t, { dataTransfer: dt, bubbles: true, cancelable: true })); await W(300); }
+    await W(9000);
   }
 
   // ---------- satu shot ----------
@@ -168,11 +152,10 @@
     // frame awal: selalu unggah gambar kunci sendiri dengan nama unik, lalu cari namanya
     const namaFile = `sc_${proj.slug.slice(0, 12)}_${shot.id}_${Date.now() % 100000}`;
     if (!blob) blob = await ghRaw(`projects/${proj.slug}/${shot.keyframe}`);
-    $$('button').filter(vis).find(b => b.innerText.trim() === 'Start')?.click(); await W(1500);
-    let dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText));
-    if (!dlg) throw new Error('pemilih frame tidak terbuka');
     await unggahKeFlow(blob, namaFile + '.jpg');
-    dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText)) || dlg;
+    $$('button').filter(vis).find(b => b.innerText.trim() === 'Start')?.click(); await W(1500);
+    const dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText));
+    if (!dlg) throw new Error('pemilih frame tidak terbuka');
     $$('button,[role=tab],[role=button]', dlg).find(b => /^uploads$/i.test(b.innerText.trim()))?.click(); await W(1000);
     const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
     if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, namaFile); cariBox.dispatchEvent(new Event('input', { bubbles: true })); await W(2500); }
@@ -229,31 +212,18 @@
     sibuk = false; tampil();
   }
 
-  // ---------- panel ----------
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:12px;bottom:60px;z-index:2147483647;background:#111;color:#eee;border:1px solid #f5c542;border-radius:10px;padding:8px 10px;font:12px system-ui;max-width:320px';
-  const judul = document.createElement('b'); judul.textContent = 'Pekerja Flow v' + VERSI + ' '; judul.style.color = '#f5c542';
-  const st = document.createElement('div'); st.style.margin = '4px 0';
-  const bJ = document.createElement('button'), bA = document.createElement('button'), bP = document.createElement('button');
-  for (const b of [bJ, bA, bP]) b.style.cssText = 'background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:3px 8px;margin-right:6px;cursor:pointer';
-  bA.textContent = 'atur'; bP.textContent = 'perbarui'; bP.title = 'Muat ulang ekstensi setelah file diperbarui';
-  box.append(judul, st, bJ, bA, bP);
-  function tampil(m) { if (m) pesan = m; st.textContent = (jalan ? '● jalan' : '○ berhenti') + ' — ' + pesan; bJ.textContent = jalan ? 'Berhenti' : 'Jalan'; }
-  bP.onclick = () => { try { chrome.runtime.sendMessage({ sc: 'reload' }); } catch (e) {} setTimeout(() => location.reload(), 1500); };
-  bJ.onclick = () => { if (!cfg.token) return bA.onclick(); jalan = !jalan; chrome.storage.local.set({ jalan }); tampil(); if (jalan) { detak(); putaran(); } };
-  bA.onclick = () => {
-    const repo = prompt('Repo (pemilik/nama):', cfg.repo); if (repo === null) return;
-    const token = prompt('Token pekerja (fine-grained, repo ini saja, Contents: Read and write):', cfg.token ? '(tetap)' : ''); if (token === null) return;
-    cfg.repo = repo.trim(); if (token && token !== '(tetap)') cfg.token = token.trim();
-    chrome.storage.local.set({ cfg }); tampil('tersimpan');
-  };
+  // ---------- kendali lewat popup ekstensi (tidak ada apa pun yang ditambahkan ke halaman Flow) ----------
+  function tampil(m) { if (m) pesan = m; try { chrome.storage.local.set({ status: { pesan, jalan, saatIni, url: location.pathname, t: Date.now() } }); } catch (e) {} }
+  const diProyek = () => location.pathname.startsWith('/project/');
   chrome.storage.local.get(['cfg', 'jalan'], v => {
     if (v.cfg) cfg = { ...cfg, ...v.cfg };
-    jalan = !!v.jalan && location.pathname.startsWith('/project/');
-    document.documentElement.appendChild(box); tampil();
+    jalan = !!v.jalan && diProyek(); if (diProyek()) tampil();
     if (jalan) { detak(); putaran(); }
   });
-  setInterval(() => { if (!box.isConnected) document.documentElement.appendChild(box); }, 3000);
+  chrome.storage.onChanged.addListener(ch => {
+    if (ch.cfg) cfg = { ...cfg, ...ch.cfg.newValue };
+    if (ch.jalan && diProyek()) { jalan = !!ch.jalan.newValue; tampil(jalan ? 'mulai' : 'berhenti'); if (jalan) { detak(); putaran(); } }
+  });
   setInterval(putaran, 60000);
   setInterval(() => { if (jalan) detak(); }, 60000);
 })();

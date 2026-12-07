@@ -6,7 +6,7 @@ Pengganti Tampermonkey, yang bentrok dengan ekstensi Flow by Pak. Ekstensi ini m
 1. Unduh repo: **Code → Download ZIP**, lalu ekstrak. Folder yang dipakai: `extension/flow-pekerja`.
 2. Buka `chrome://extensions`, nyalakan **Developer mode**, klik **Load unpacked**, lalu pilih folder `flow-pekerja`.
 3. Buka Flow lewat Flow by Pak, lalu buat atau buka **satu proyek khusus pekerja** (misalnya "Studio Cerita").
-4. Panel kuning **Pekerja Flow** muncul di kiri bawah. Klik **atur**, isi repo `afriyoe/studio-cerita` dan token pekerja (fine-grained, repo ini saja, *Contents: Read and write*).
+4. Klik ikon ekstensi **Pekerja Flow** di toolbar Chrome, isi token pekerja (fine-grained, repo ini saja, *Contents: Read and write*), lalu **Simpan**. Ekstensi tidak menambahkan apa pun ke halaman Flow (PakFlow menyembunyikan tombol generate bila halaman diubah).
 5. Klik **Jalan**. Biarkan tab itu terbuka.
 
 ## Cara kerja per shot
