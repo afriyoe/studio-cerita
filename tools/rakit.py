@@ -56,9 +56,29 @@ def render_shot(src, dur, start, out, k):
            f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},format=yuv420p",
            "-c:v", "libx264", "-preset", "veryfast", out)
     else:
-        ff("-ss", f"{start:.3f}", "-stream_loop", "-1", "-i", src, "-frames:v", str(n), "-an", "-vf",
-           f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p",
+        # klip TIDAK PERNAH diulang dari awal: bila slot lebih panjang dari klip, klip diperlambat
+        # (maks. 1/0.75 = 1,33x lebih lambat), sisanya ditahan di frame terakhir.
+        L = max(0.1, clip_len(src) - start)
+        f = min(1.0, L / dur) if dur > 0 else 1.0
+        slow = max(f, 0.75)
+        vf = f"setpts=PTS/{slow:.4f}," if slow < 0.999 else ""
+        hold = max(0.0, dur - L / slow)
+        if hold > 0.01:
+            vf += f"tpad=stop_mode=clone:stop_duration={hold + 0.1:.3f},"
+        ff("-ss", f"{start:.3f}", "-i", src, "-frames:v", str(n), "-an", "-vf",
+           f"{vf}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p",
            "-c:v", "libx264", "-preset", "veryfast", out)
+        return hold
+    return 0.0
+
+
+def clip_len(src):
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                             capture_output=True, text=True).stdout.strip()
+        return float(out or 0)
+    except Exception:
+        return 0.0
 
 
 def main(pdir, out_name=None):
@@ -73,19 +93,26 @@ def main(pdir, out_name=None):
     parts, k, report = [], 0, []
     for sc, (a, _, c) in zip(proj["scenes"], spans):
         shots = sc["shots"]
-        wsum = sum(s.get("weight", 1) for s in shots)
-        t = a
-        for j, s in enumerate(shots):
-            dur = (c - a) * s.get("weight", 1) / wsum
-            if j == len(shots) - 1:
-                dur = c - t
+        srcs = []
+        for s in shots:
             src = None
             for key in ("clip", "keyframe"):
                 if s.get(key) and os.path.exists(os.path.join(pdir, s[key])):
                     src = os.path.join(pdir, s[key]); break
+            srcs.append(src)
+        # bobot = panjang klip asli (gambar diam: 4 dtk), supaya klip pendek tidak dipaksa mengisi slot panjang
+        lens = [(clip_len(x) - float(s.get("start", 0))) if x and not x.lower().endswith((".png", ".jpg", ".jpeg", ".webp")) else 4.0
+                for s, x in zip(shots, srcs)]
+        lsum = sum(max(0.5, v) for v in lens)
+        t = a
+        for j, (s, src) in enumerate(zip(shots, srcs)):
+            dur = (c - a) * max(0.5, lens[j]) / lsum
+            if j == len(shots) - 1:
+                dur = c - t
             p = os.path.join(tmp, f"{k:03d}.mp4")
-            render_shot(src, dur, float(s.get("start", 0)), p, k)
-            report.append(f"{s['id']}: {dur:.1f}s <- {os.path.relpath(src, pdir) if src else 'HITAM'}")
+            hold = render_shot(src, dur, float(s.get("start", 0)), p, k) or 0.0
+            note = f"  !! kurang {hold:.1f}s (frame terakhir ditahan) - perlu klip lebih panjang/scene baru" if hold > 0.3 else ""
+            report.append(f"{s['id']}: {dur:.1f}s <- {os.path.relpath(src, pdir) if src else 'HITAM'}{note}")
             parts.append(p); t += dur; k += 1
 
     with open(os.path.join(tmp, "list.txt"), "w") as f:

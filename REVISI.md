@@ -1,0 +1,30 @@
+# Catatan revisi dari Aji (wajib diikuti untuk semua video)
+
+## 8 Des 2026: dari video uji "Desa yang Tidak Punya Bayangan" (360p)
+
+Yang sudah bagus dan harus dipertahankan:
+- Animasi dan gaya: **animasi 3D bersih berbentuk blocky** (bukan tampilan game). Disukai.
+- Karakter **Orna konsisten** di semua klip berkat `reference_images` (refs/orna.jpg) di setiap shot.
+
+Aturan visual (wajib):
+1. Karakter harus **konsisten, tidak boleh beda** antar-klip. Setiap tokoh tetap butuh foto referensi (Orna sudah ada; Nara dan Kakek Sora belum).
+2. **Tidak ada nama di atas kepala**, username, nickname, atau tulisan apa pun di dalam gambar.
+3. **Tidak ada tampilan game/HP**: tombol exit, bar pemain, menu, HUD, joystick, bingkai layar.
+4. Bukan gaya Minecraft, voxel, atau pixel.
+5. Prompt jangan memakai kata "Roblox" (memancing tampilan game). Pakai "clean blocky 3D animated film look".
+
+Revisi yang harus diperbaiki:
+6. **Klip tidak boleh mengulang dari detik awal** bila narasi lebih panjang dari klip. Jangan batasi jumlah scene. Kalau perlu, **tambah scene baru** atau buat klip lebih panjang.
+   - Diperbaiki di `tools/rakit.py`: tidak ada lagi `stream_loop` untuk klip. Durasi dibagi sesuai panjang klip, klip diperlambat maks. ±25%, sisanya ditahan di frame terakhir, dan laporan rakit menandai shot yang kurang.
+   - Alur baru: **narasi dibuat dulu**, lalu durasi tiap klip Flow disesuaikan dengan panjang kalimatnya (Omni 1.2 Flash bisa 3–15 dtk) dan scene ditambah bila perlu.
+7. **Suara narasi harus benar-benar terdengar dan jelas.** Setiap kandidat suara dan setiap narasi dicek otomatis dengan Whisper sebelum dipakai. Kandidat yang ucapannya tidak jelas tidak dimasukkan ke dashboard.
+
+Suara:
+8. Suara harus **konsisten**, satu suara untuk semua kalimat, kecepatan 1,2.
+9. Intonasi **tidak boleh seperti AI**: gaya bercerita ala narator TikTok atau film.
+10. Kandidat yang disukai: `cewek-dewasa-rendah`, `imut-muda-sedang-1`, `imut-muda-sedang-2`. Yang lain dihapus.
+11. Untuk sementara pakai **suara cowok remaja** yang mirip dengan yang disukai, sampai suara final dipilih.
+
+Proses:
+12. Video uji pakai **360p** dulu (hemat kredit), 720p setelah disetujui.
+13. Sebut biaya kredit sebelum generate berbayar.
