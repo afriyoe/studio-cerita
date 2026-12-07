@@ -26,9 +26,11 @@ Urutan: per kalimat, shot berstatus `menunggu` (belum ada gambar), `gambar_siap`
    - Prompt: `style_prefix` + deskripsi karakter yang disebut + `image_prompt`. `aspectRatio` = `aspect` proyek (9:16), 1 gambar.
 2. **Klip**
    - Model: field `model` shot (id model OpenArt). Nilai lama `veo-lite` / `omni` → pakai `default_model` proyek (bawaan `vivix-w1`).
-   - Mode `image2video`, `startFrame` = URL gambar kunci, prompt = `motion_prompt`, `duration` = `seconds` (2–15), 1 video, tanpa audio.
+   - Mode `image2video`, `startFrame` = handle `resource:<id>` gambar kunci (atau URL-nya), prompt = `motion_prompt`, `duration` = `seconds` (2–15), 1 video, tanpa audio.
 3. Tulis hasil: `keyframe` dan `clip` = URL https file hasil, `status` = `klip_siap` (atau `gambar_siap` kalau hanya gambar yang jadi).
 4. **Gagal** (ditolak filter, kredit habis, error): `status` = `gagal`, alasan di `note`. Lanjut ke shot berikutnya.
+
+Hasil disimpan di folder OpenArt **Studio Cerita** (project bawaan). Status generate: `openart_creation_get` sampai `COMPLETED`, URL file di `resources[0].url`. Di paket Free, hasil OpenArt bertanda air (watermark).
 
 Selalu ubah **hanya** `status`, `keyframe`, `clip`, dan `note` milik shot yang dikerjakan. Field lain milik dashboard.
 

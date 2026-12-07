@@ -376,10 +376,10 @@ async function copyClaude() {
 
 Aturan:
 1. Cek saldo dengan openart_account_get. Perkiraan total ${total} kredit untuk ${shots.length} shot. Sebutkan saldo dan biaya, lalu TUNGGU saya bilang "lanjut" sebelum generate apa pun. Jangan generate shot yang tidak terjangkau.
-2. Simpan semua hasil di project OpenArt bawaan (default project), tanpa folder. Jangan tanya lokasi lagi.
+2. Simpan semua hasil di project OpenArt bawaan, folder "Studio Cerita" (cari dengan openart_folder_list, buat dengan openart_folder_create kalau belum ada). Jangan tanya lokasi lagi.
 3. Untuk shot "gambar+klip": buat gambar kunci dulu dengan model ${p.image_model || DEF_IMAGE} mode image2image (kalau ada referensi_karakter, masukkan URL-nya sebagai visualReferences; kalau tidak ada, pakai text2image), aspectRatio ${p.aspect || '9:16'}, 1 gambar, prompt = prompt_gambar apa adanya.
-4. Klip: model_video mode image2video, startFrame = URL gambar kunci (hasil langkah 3 atau gambar_kunci_ada), prompt = prompt_gerak, duration = durasi_detik, aspectRatio ${p.aspect || '9:16'} bila ada, videoCount 1, tanpa audio bila ada pilihan generateAudio.
-5. Tunggu tiap generate selesai (openart_creation_wait / openart_creation_get), lalu ambil URL file hasilnya (openart_creation_find kalau perlu).
+4. Klip: model_video mode image2video, startFrame = handle gambar kunci dari langkah 3 ({"type":"image","id":"resource:<id>","label":"<id shot>"}) atau, kalau gambar_kunci_ada terisi, {"type":"image","id":"<id shot>","label":"<id shot>","url":gambar_kunci_ada}, prompt = prompt_gerak, duration = durasi_detik, aspectRatio ${p.aspect || '9:16'} bila ada, videoCount 1, tanpa audio bila ada pilihan generateAudio.
+5. Tunggu tiap generate selesai: panggil openart_creation_get dengan historyId setiap ±10–20 detik sampai COMPLETED. URL file ada di resources[0].url.
 6. Kalau gagal atau ditolak, lanjut ke shot berikutnya dan catat alasannya.
 7. Di akhir, balas HANYA dengan satu blok JSON seperti ini (URL harus https langsung ke file gambar/video):
 {"saldo_akhir":123,"hasil":[{"id":"s01a","keyframe":"https://…jpg","clip":"https://…mp4","status":"klip_siap","note":""}]}
