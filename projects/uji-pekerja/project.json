@@ -30,14 +30,14 @@
      "id": "u01a",
      "image_prompt": "Orna, a teenage blocky boy with messy dark brown hair, oversized black hoodie with a small white star, light grey cargo pants and white sneakers, walks down a quiet stone village street at golden hour, warm light, wide shot.",
      "motion_prompt": "Orna walks slowly toward the camera, gentle breeze, slow push-in.",
-     "model": "veo-lite",
-     "seconds": 4,
+     "model": "vivix-w1",
+     "seconds": 5,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
+     "keyframe": "https://cdn.openart.ai/watermarked_images/IWItecWKVqE7OuoVzUsx/thumbnail_c1affc0f_1796656676419.webp",
      "clip": "",
-     "status": "gagal",
-     "note": "panel setelan tidak terbuka"
+     "status": "gambar_siap",
+     "note": ""
     }
    ]
   },
@@ -86,5 +86,7 @@
    ]
   }
  ],
- "outputs": []
+ "outputs": [],
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1"
 }
