@@ -91,7 +91,13 @@
       tampil('menunggu tombol kirim dari PakFlow'); await W(2000); tb = null;
     }
     if (!tb) throw new Error('tombol kirim disembunyikan PakFlow > 2 menit (ada generate lain berjalan?)');
-    tb.click(); await W(3000);
+    // klik mouse asli (lewat chrome.debugger) di tengah tombol kirim
+    tb.scrollIntoView({ block: 'center' }); await W(300);
+    const r = tb.getBoundingClientRect();
+    const h = await chrome.runtime.sendMessage({ sc: 'klik', x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) });
+    if (h && !h.ok) throw new Error('klik asli gagal: ' + h.err);
+    await W(3000);
+    if (box.innerText.trim()) { box.focus(); await chrome.runtime.sendMessage({ sc: 'enter' }); await W(3000); }
     if (box.innerText.trim()) throw new Error('prompt tidak terkirim');
   }
   const mediaSrc = () => new Set($$('img[alt^="Tile"], video').map(e => e.currentSrc || e.src).filter(Boolean));
