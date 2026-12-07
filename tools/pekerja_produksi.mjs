@@ -91,7 +91,7 @@ async function flow(method, args = {}) {
 }
 
 // ---------- prompt ----------
-const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture.";
+const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Every person anywhere in the shot, including people shown inside photographs, picture frames, paintings, mirrors and phone screens, is a blocky toy-like character in this same style; never realistic humans.";
 const TANPA_DIALOG = "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.";
 function bersih(t) {
   t = t.replace(/^Vertical 9:16[^.]*\.\s*/i, "").replace(/Roblox-style 3D game render\.?/gi, "")
@@ -185,7 +185,7 @@ async function produksi(slug, req) {
             Object.assign(s, { clip: `media/clips/${j.shot}.mp4`, status: "klip_siap", note: `Flow ${pakflow ? "PakFlow" : pek}` }); if (kf) s.keyframe = kf; }, `Produksi ${slug}: ${j.shot} klip_siap`);
           j.done = true; selesai++;
           await status(slug, "klip", `${selesai}/${jobs.length} klip${ket} selesai`, { total: jobs.length, selesai, gagal });
-        } else if (r.status === "failed") {
+        } else if (["failed", "cancelled", "canceled"].includes(r.status)) {
           j.done = true; gagal.push(j.shot);
           await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot); s.status = "gagal"; s.note = String(r.error || "").slice(0, 200); }, `Produksi ${slug}: ${j.shot} gagal`);
         }

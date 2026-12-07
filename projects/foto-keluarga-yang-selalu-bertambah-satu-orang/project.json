@@ -60,7 +60,7 @@
     },
     {
      "id": "s01b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Extreme close-up of an antique wooden family photo frame resting on a dusty table. Inside the photograph are several blocky family avatars standing together, with one unfamiliar child positioned among them. Orna's blocky hand enters the foreground, pointing toward the unfamiliar face. Warm candlelight, dark vintage interior, detailed dust particles, dramatic shallow depth of field, smooth plastic materials, soft global illumination, cinematic shadows, glowing bloom, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Extreme close-up of an antique wooden family photo frame resting on a dusty table. Inside the photograph are several blocky family avatars standing together, with one unfamiliar child positioned among them. Orna's blocky hand enters the foreground, pointing toward the unfamiliar face. Warm candlelight, dark vintage interior, detailed dust particles, dramatic shallow depth of field, smooth plastic materials, soft global illumination, cinematic shadows, glowing bloom. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "The camera slowly zooms into the unfamiliar child's face while Orna's finger trembles slightly in the foreground. Dust particles float through the light.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -95,7 +95,7 @@
     },
     {
      "id": "s02b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna kneels beside an old wooden storage chest in a dusty attic, discovering a vintage family photograph covered in dust. His messy dark brown hair and black hoodie are clearly visible. Antique trunks, old books, hanging cobwebs, wooden rafters, soft golden sunlight entering through a tiny window. Medium over-the-shoulder shot, cinematic composition, smooth plastic materials, soft global illumination, gentle shadows, floating dust, glowing bloom, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna kneels beside an old wooden storage chest in a dusty attic, discovering a vintage family photograph covered in dust. His messy dark brown hair and black hoodie are clearly visible. Antique trunks, old books, hanging cobwebs, wooden rafters, soft golden sunlight entering through a tiny window. Medium over-the-shoulder shot, cinematic composition, smooth plastic materials, soft global illumination, gentle shadows, floating dust, glowing bloom. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna brushes dust off the wooden frame with his hand and carefully lifts it from the chest. The camera gently moves closer over his shoulder.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -117,7 +117,7 @@
    "shots": [
     {
      "id": "s03a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of an old framed family photograph held by Orna, a blocky teenage boy wearing a black hoodie with a small white star emblem. Inside the photograph stands an elderly woman with silver hair in a bun and round glasses, an elderly man, and several adult blocky family members wearing vintage clothing. Everyone has simple flat cartoon faces and neutral expressions. Warm sepia atmosphere, antique wooden living room in the background, cinematic depth of field, smooth plastic materials, soft lighting, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of an old framed family photograph held by Orna, a blocky teenage boy wearing a black hoodie with a small white star emblem. Inside the photograph stands an elderly woman with silver hair in a bun and round glasses, an elderly man, and several adult blocky family members wearing vintage clothing. Everyone has simple flat cartoon faces and neutral expressions. Warm sepia atmosphere, antique wooden living room in the background, cinematic depth of field, smooth plastic materials, soft lighting. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "The camera slowly pans across the faces in the photograph from left to right, ending on an empty space between the family members.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -130,7 +130,7 @@
     },
     {
      "id": "s03b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna stands in the old attic examining the framed family photograph with a curious expression. His complete signature outfit is visible. Dusty wooden floor, antique boxes, old furniture and cobwebs surround him. Medium side-angle shot with the photograph in the foreground and Orna in focus behind it, warm golden lighting, soft shadows, smooth plastic materials, cinematic depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna stands in the old attic examining the framed family photograph with a curious expression. His complete signature outfit is visible. Dusty wooden floor, antique boxes, old furniture and cobwebs surround him. Medium side-angle shot with the photograph in the foreground and Orna in focus behind it, warm golden lighting, soft shadows, smooth plastic materials, cinematic depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna tilts his head slightly while studying the photograph. The camera slowly slides sideways, revealing more of the empty space inside the frame.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -152,7 +152,7 @@
    "shots": [
     {
      "id": "s04a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits alone in the dark antique living room at midnight, wearing his black hoodie, light grey cargo pants, white sneakers and silver chain. He holds the old family photograph under a small table lamp. An antique wall clock and vintage furniture fill the background. Medium shot from a slightly low angle, deep blue moonlight mixed with warm amber lamp lighting, eerie shadows, smooth plastic materials, cinematic depth of field, glowing bloom, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits alone in the dark antique living room at midnight, wearing his black hoodie, light grey cargo pants, white sneakers and silver chain. He holds the old family photograph under a small table lamp. An antique wall clock and vintage furniture fill the background. Medium shot from a slightly low angle, deep blue moonlight mixed with warm amber lamp lighting, eerie shadows, smooth plastic materials, cinematic depth of field, glowing bloom. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna glances between the photograph and the clock, then suddenly freezes as the clock reaches midnight. The camera slowly pushes toward him.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -165,7 +165,7 @@
     },
     {
      "id": "s04b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of the vintage family photograph on a wooden table. A mysterious Roblox-style young boy avatar with neatly combed dark brown hair, innocent eyes, cream sweater, dark brown shorts, white socks and black shoes is now visible in a previously empty space between family members. The photograph is illuminated by a flickering warm lamp. Orna's surprised face is reflected faintly on the glass. Dramatic macro camera angle, eerie atmosphere, smooth plastic materials, glowing bloom, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of the vintage family photograph on a wooden table. A mysterious Roblox-style young boy avatar with neatly combed dark brown hair, innocent eyes, cream sweater, dark brown shorts, white socks and black shoes is now visible in a previously empty space between family members. The photograph is illuminated by a flickering warm lamp. Orna's surprised face is reflected faintly on the glass. Dramatic macro camera angle, eerie atmosphere, smooth plastic materials, glowing bloom. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "A faint supernatural glow passes over the photograph as the new child gradually becomes visible. The camera rapidly pushes toward the child's face.",
      "model": "minimax-h3-swift",
      "seconds": 5,
@@ -187,7 +187,7 @@
    "shots": [
     {
      "id": "s05a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna, teenage blocky boy with messy dark brown hair, black oversized hoodie with small white four-point star emblem, grey cargo pants and silver chain, stares at the photograph with wide eyes and a shocked expression. He holds the frame close to his face. Dark antique living room, warm lamp light illuminating his square face, close-up camera angle, smooth plastic materials, soft global illumination, dramatic shadows, shallow depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna, teenage blocky boy with messy dark brown hair, black oversized hoodie with small white four-point star emblem, grey cargo pants and silver chain, stares at the photograph with wide eyes and a shocked expression. He holds the frame close to his face. Dark antique living room, warm lamp light illuminating his square face, close-up camera angle, smooth plastic materials, soft global illumination, dramatic shadows, shallow depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly brings the photograph closer to his eyes, blinks twice and leans backward in disbelief. The camera makes a subtle push-in.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -200,7 +200,7 @@
     },
     {
      "id": "s05b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of the mysterious child Aren inside the family photograph. Aren is a Roblox-style blocky young boy with neatly combed dark brown hair, innocent eyes, slightly round cheeks, cream sweater, dark brown shorts, white socks and simple black shoes. His outfit visibly resembles Orna's black hoodie in a supernatural alternate reflection on the photograph glass. The antique photo frame fills most of the composition, dramatic warm lighting, cinematic depth of field, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of the mysterious child Aren inside the family photograph. Aren is a Roblox-style blocky young boy with neatly combed dark brown hair, innocent eyes, slightly round cheeks, cream sweater, dark brown shorts, white socks and simple black shoes. His outfit visibly resembles Orna's black hoodie in a supernatural alternate reflection on the photograph glass. The antique photo frame fills most of the composition, dramatic warm lighting, cinematic depth of field, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "The camera slowly zooms toward Aren's clothing and face. A subtle light reflection moves across the photograph glass.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -222,7 +222,7 @@
    "shots": [
     {
      "id": "s06a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna stands beside an antique wooden table on the following night, examining the family photograph with growing fear. His signature messy dark brown hair, black hoodie with white star emblem, grey cargo pants, white sneakers and silver chain remain consistent. The family photograph shows more figures than before. Medium over-the-shoulder shot, dim blue moonlight through vintage windows, warm table lamp, eerie shadows, cinematic depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna stands beside an antique wooden table on the following night, examining the family photograph with growing fear. His signature messy dark brown hair, black hoodie with white star emblem, grey cargo pants, white sneakers and silver chain remain consistent. The family photograph shows more figures than before. Medium over-the-shoulder shot, dim blue moonlight through vintage windows, warm table lamp, eerie shadows, cinematic depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly counts the figures in the photograph using his finger. The camera moves over his shoulder toward the increasingly crowded image.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -235,7 +235,7 @@
     },
     {
      "id": "s06b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. An antique family photograph fills the frame. The mysterious young boy Aren, with neatly combed dark brown hair, cream sweater, dark brown shorts, white socks and black shoes, now stands noticeably closer to the front of the family photograph. Other blocky family members remain positioned behind him. Eerie warm lighting, dramatic perspective, extreme close-up, cinematic depth of field, smooth plastic materials, glowing bloom, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. An antique family photograph fills the frame. The mysterious young boy Aren, with neatly combed dark brown hair, cream sweater, dark brown shorts, white socks and black shoes, now stands noticeably closer to the front of the family photograph. Other blocky family members remain positioned behind him. Eerie warm lighting, dramatic perspective, extreme close-up, cinematic depth of field, smooth plastic materials, glowing bloom. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "The camera slowly tracks forward across the photograph toward Aren, emphasizing his new position closer to the viewer.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -257,7 +257,7 @@
    "shots": [
     {
      "id": "s07a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna stands in front of the photograph in the dark living room, holding it with both hands. His teenage blocky appearance, messy dark brown hair, black hoodie, grey cargo pants, white sneakers and silver chain are consistent. His expression is tense and confused. Low-angle medium shot, antique furniture behind him, moonlight illuminating one side of his face, dramatic shadows, soft global illumination, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna stands in front of the photograph in the dark living room, holding it with both hands. His teenage blocky appearance, messy dark brown hair, black hoodie, grey cargo pants, white sneakers and silver chain are consistent. His expression is tense and confused. Low-angle medium shot, antique furniture behind him, moonlight illuminating one side of his face, dramatic shadows, soft global illumination. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly steps backward while keeping his eyes fixed on the photograph. The camera subtly tracks backward with him.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -270,7 +270,7 @@
     },
     {
      "id": "s07b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Aren, a mysterious Roblox-style blocky young boy with neat dark brown hair, cream sweater, dark brown shorts, white socks and black shoes, appears much closer to the camera inside the antique family photograph. He looks directly outward with innocent but pleading eyes. The other family members appear blurred behind him. Extreme close-up, eerie cinematic lighting, shallow depth of field, subtle glowing bloom, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Aren, a mysterious Roblox-style blocky young boy with neat dark brown hair, cream sweater, dark brown shorts, white socks and black shoes, appears much closer to the camera inside the antique family photograph. He looks directly outward with innocent but pleading eyes. The other family members appear blurred behind him. Extreme close-up, eerie cinematic lighting, shallow depth of field, subtle glowing bloom, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Aren slowly raises one hand toward the camera while maintaining eye contact. The camera gently pushes closer to his outstretched hand.",
      "model": "minimax-h3-swift",
      "seconds": 5,
@@ -292,7 +292,7 @@
    "shots": [
     {
      "id": "s08a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at the antique dining table in the middle of the night, using his smartphone to photograph the old family portrait. He wears his consistent black hoodie with small white star emblem, grey cargo pants, silver chain and messy dark brown hair. The smartphone screen illuminates his face. Over-the-shoulder camera angle, dark vintage living room, warm candlelight, cinematic depth of field, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at the antique dining table in the middle of the night, using his smartphone to photograph the old family portrait. He wears his consistent black hoodie with small white star emblem, grey cargo pants, silver chain and messy dark brown hair. The smartphone screen illuminates his face. Over-the-shoulder camera angle, dark vintage living room, warm candlelight, cinematic depth of field, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna carefully raises his smartphone, aligns it with the photograph and taps the screen to take a picture. The camera gently moves closer from behind his shoulder.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -305,7 +305,7 @@
     },
     {
      "id": "s08b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna's smartphone dominates the foreground, displaying a detailed digital image of the old family photograph. Orna's blocky face is visible behind the phone, concentrating intensely. On the screen, two mysterious children stand together near the front of the family portrait. His black hoodie and messy dark brown hair remain visible. Close-up shot, dark antique room, screen glow, cinematic lighting, shallow depth of field, no readable text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna's smartphone dominates the foreground, displaying a detailed digital image of the old family photograph. Orna's blocky face is visible behind the phone, concentrating intensely. On the screen, two mysterious children stand together near the front of the family portrait. His black hoodie and messy dark brown hair remain visible. Close-up shot, dark antique room, screen glow, cinematic lighting, shallow depth of field, no readable text, no watermark. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna pinches the smartphone screen to enlarge the photograph. The camera smoothly zooms toward the two children appearing together.",
      "model": "minimax-h3-swift",
      "seconds": 8,
@@ -327,7 +327,7 @@
    "shots": [
     {
      "id": "s09a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of two Roblox-style blocky boys standing together inside an old family photograph. The first is Orna, with messy dark brown hair, black oversized hoodie with white four-point star emblem, light grey cargo pants, white sneakers and thin silver chain. Beside him is Aren, with slightly rounder cheeks, neatly combed dark brown hair, innocent eyes, cream sweater, dark brown shorts, white socks and black shoes, holding a tiny wooden toy airplane. Both have similar facial features. Warm nostalgic lighting, cinematic depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of two Roblox-style blocky boys standing together inside an old family photograph. The first is Orna, with messy dark brown hair, black oversized hoodie with white four-point star emblem, light grey cargo pants, white sneakers and thin silver chain. Beside him is Aren, with slightly rounder cheeks, neatly combed dark brown hair, innocent eyes, cream sweater, dark brown shorts, white socks and black shoes, holding a tiny wooden toy airplane. Both have similar facial features. Warm nostalgic lighting, cinematic depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "The camera slowly pans from Orna's photographed figure toward Aren, revealing their nearly identical facial features.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -340,7 +340,7 @@
     },
     {
      "id": "s09b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Aren stands inside the old photograph holding a tiny wooden toy airplane close to his chest. His round innocent face and neatly combed dark brown hair are clearly visible. He wears a cream sweater, dark brown shorts, white socks and simple black shoes. The blurred family members stand behind him. Extreme close-up at eye level, soft nostalgic golden lighting, gentle shadows, glowing bloom, smooth plastic materials, cinematic depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Aren stands inside the old photograph holding a tiny wooden toy airplane close to his chest. His round innocent face and neatly combed dark brown hair are clearly visible. He wears a cream sweater, dark brown shorts, white socks and simple black shoes. The blurred family members stand behind him. Extreme close-up at eye level, soft nostalgic golden lighting, gentle shadows, glowing bloom, smooth plastic materials, cinematic depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Aren gently looks down at the wooden airplane before slowly raising his eyes toward the viewer. The camera makes a subtle forward movement.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -362,7 +362,7 @@
    "shots": [
     {
      "id": "s10a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna suddenly turns around in surprise inside the dark antique living room. Behind him stands Nenek Rumi, a Roblox-style elderly blocky woman with silver hair in a neat bun, round spectacles, soft sorrowful eyes, floral lavender blouse, long dark skirt and brown slippers. She holds a small framed family photograph. Over-the-shoulder shot from behind Orna, warm light from a nearby lamp, dramatic shadows, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna suddenly turns around in surprise inside the dark antique living room. Behind him stands Nenek Rumi, a Roblox-style elderly blocky woman with silver hair in a neat bun, round spectacles, soft sorrowful eyes, floral lavender blouse, long dark skirt and brown slippers. She holds a small framed family photograph. Over-the-shoulder shot from behind Orna, warm light from a nearby lamp, dramatic shadows, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna quickly turns his head and shoulders toward Nenek Rumi. The camera makes a gentle reveal movement to show her standing silently behind him.",
      "model": "minimax-h3-swift",
      "seconds": 8,
@@ -375,7 +375,7 @@
     },
     {
      "id": "s10b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Nenek Rumi stands facing Orna, holding an old photograph against her chest. Her silver bun, round glasses, lavender floral blouse and sorrowful eyes are clearly visible. Orna appears in the foreground wearing his signature black hoodie. Close-up on Nenek Rumi's emotional face, antique wooden furniture blurred in the background, warm golden lighting, cinematic depth of field, soft shadows, glowing bloom, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Nenek Rumi stands facing Orna, holding an old photograph against her chest. Her silver bun, round glasses, lavender floral blouse and sorrowful eyes are clearly visible. Orna appears in the foreground wearing his signature black hoodie. Close-up on Nenek Rumi's emotional face, antique wooden furniture blurred in the background, warm golden lighting, cinematic depth of field, soft shadows, glowing bloom. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Nenek Rumi slowly lowers her gaze toward the photograph and looks back at Orna with tearful eyes. The camera gently pushes closer to her face.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -397,7 +397,7 @@
    "shots": [
     {
      "id": "s11a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Nenek Rumi sits on an antique wooden sofa beside Orna, telling him a painful family secret. Nenek Rumi has silver hair in a bun, round spectacles, lavender floral blouse and long dark skirt. Orna wears his black hoodie with white star emblem, grey cargo pants and silver chain. Both sit close together, Orna listening silently. Medium two-shot from the side, warm nostalgic lamp lighting, vintage family photographs on the wall, cinematic depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Nenek Rumi sits on an antique wooden sofa beside Orna, telling him a painful family secret. Nenek Rumi has silver hair in a bun, round spectacles, lavender floral blouse and long dark skirt. Orna wears his black hoodie with white star emblem, grey cargo pants and silver chain. Both sit close together, Orna listening silently. Medium two-shot from the side, warm nostalgic lamp lighting, vintage family photographs on the wall, cinematic depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Nenek Rumi gently speaks while holding the photograph in her lap. Orna slowly lowers his head, listening carefully. The camera slowly tracks sideways.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -432,7 +432,7 @@
    "shots": [
     {
      "id": "s12a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits motionless on an antique sofa, staring downward after hearing about his twin brother. His messy dark brown hair, black hoodie with small white star emblem, grey cargo pants and silver chain are clearly visible. His bright eyes now look deeply sad. Close-up frontal portrait, warm soft lighting, vintage living room blurred behind him, cinematic depth of field, gentle shadows, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits motionless on an antique sofa, staring downward after hearing about his twin brother. His messy dark brown hair, black hoodie with small white star emblem, grey cargo pants and silver chain are clearly visible. His bright eyes now look deeply sad. Close-up frontal portrait, warm soft lighting, vintage living room blurred behind him, cinematic depth of field, gentle shadows, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly blinks and lowers his head. His hands gradually tighten together on his knees. The camera slowly pushes toward his emotional expression.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -445,7 +445,7 @@
     },
     {
      "id": "s12b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna stands alone in front of a wall filled with old framed family photographs. One photograph shows two young identical blocky boys together, Orna and Aren, in a nostalgic childhood memory. Orna wears his signature black hoodie and grey cargo pants. Wide shot from behind Orna, warm golden lighting, antique wooden interior, emotional atmosphere, cinematic depth of field, soft global illumination, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna stands alone in front of a wall filled with old framed family photographs. One photograph shows two young identical blocky boys together, Orna and Aren, in a nostalgic childhood memory. Orna wears his signature black hoodie and grey cargo pants. Wide shot from behind Orna, warm golden lighting, antique wooden interior, emotional atmosphere, cinematic depth of field, soft global illumination. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly raises his hand toward the photograph of the two boys. The camera gently tracks forward behind him.",
      "model": "vivix-w1",
      "seconds": 5,
@@ -467,7 +467,7 @@
    "shots": [
     {
      "id": "s13a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Nenek Rumi gently explains the truth to Orna while pointing toward an empty space between family members in an old framed photograph. Nenek Rumi wears her lavender floral blouse, dark skirt, round spectacles and silver hair bun. Orna stands beside her in his consistent black hoodie, grey cargo pants and silver chain. Medium over-the-shoulder shot, warm antique living room, emotional golden lighting, cinematic depth of field, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Nenek Rumi gently explains the truth to Orna while pointing toward an empty space between family members in an old framed photograph. Nenek Rumi wears her lavender floral blouse, dark skirt, round spectacles and silver hair bun. Orna stands beside her in his consistent black hoodie, grey cargo pants and silver chain. Medium over-the-shoulder shot, warm antique living room, emotional golden lighting, cinematic depth of field. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Nenek Rumi slowly points at the empty space in the photograph. Orna follows her finger with his eyes. The camera gently moves toward the frame.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -480,7 +480,7 @@
     },
     {
      "id": "s13b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. A close-up of an old family portrait showing a previously empty space now occupied by Aren, a young blocky boy with neat dark brown hair, cream sweater, dark brown shorts, white socks and black shoes. His tiny wooden airplane rests in his hands. The other family members stand together around him, creating a complete family portrait. Warm golden nostalgic lighting, beautiful soft bloom, cinematic composition, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. A close-up of an old family portrait showing a previously empty space now occupied by Aren, a young blocky boy with neat dark brown hair, cream sweater, dark brown shorts, white socks and black shoes. His tiny wooden airplane rests in his hands. The other family members stand together around him, creating a complete family portrait. Warm golden nostalgic lighting, beautiful soft bloom, cinematic composition, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "The camera slowly pulls back to reveal Aren standing naturally among the family members, emphasizing the completed family composition.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -502,7 +502,7 @@
    "shots": [
     {
      "id": "s14a",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at an antique wooden table holding the old family photograph with trembling hands. His black hoodie, grey cargo pants, messy dark brown hair and silver chain are consistent. His face shows a mixture of fear and sadness. Close-up low-angle shot focusing on his hands turning the wooden photo frame over, warm candlelight, dramatic shadows, cinematic depth of field, smooth plastic materials, no text, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna sits at an antique wooden table holding the old family photograph with trembling hands. His black hoodie, grey cargo pants, messy dark brown hair and silver chain are consistent. His face shows a mixture of fear and sadness. Close-up low-angle shot focusing on his hands turning the wooden photo frame over, warm candlelight, dramatic shadows, cinematic depth of field, smooth plastic materials. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "Orna slowly turns the photograph over, revealing its aged wooden backing. His fingers hesitate before exposing the back completely. The camera tilts downward following his hands.",
      "model": "vivix-w1",
      "seconds": 8,
@@ -515,7 +515,7 @@
     },
     {
      "id": "s14b",
-     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of the back of an antique wooden family photograph frame resting on a dark wooden table. An old handwritten inscription is visible on the aged backing, but no readable letters are rendered. Orna's blocky fingertips gently touch the writing. A warm golden supernatural glow illuminates the frame, dark vintage room blurred in the background, cinematic macro photography, shallow depth of field, soft shadows, no watermark.",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of the back of an antique wooden family photograph frame resting on a dark wooden table. An old handwritten inscription is visible on the aged backing, but no readable letters are rendered. Orna's blocky fingertips gently touch the writing. A warm golden supernatural glow illuminates the frame, dark vintage room blurred in the background, cinematic macro photography, shallow depth of field, soft shadows, no watermark. Inside the photograph everyone is a blocky toy-like character in the same 3D style, never real humans: grandma, grandpa, father, mother and Orna himself (same hoodie and hair as the reference) stand together. No text, no watermark.",
      "motion_prompt": "A soft golden glow gradually spreads across the handwritten inscription as Orna's fingers gently trace it. The camera slowly zooms in.",
      "model": "minimax-h3-swift",
      "seconds": 8,
