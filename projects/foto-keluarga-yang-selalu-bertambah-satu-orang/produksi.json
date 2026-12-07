@@ -1,8 +1,5 @@
 {
- "tahap": "klip",
- "pesan": "1/1 klip tambahan selesai",
- "updated": "2026-12-07T23:19:12.619Z",
- "total": 1,
- "selesai": 1,
- "gagal": []
+ "tahap": "rakit",
+ "pesan": "merakit video (GitHub Action)",
+ "updated": "2026-12-07T23:19:16.632Z"
 }
