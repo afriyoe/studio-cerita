@@ -1,0 +1,603 @@
+{
+ "slug": "sahabatku-adalah-suara-di-kepalaku",
+ "title": "SAHABATKU ADALAH SUARA DI KEPALAKU",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": "refs/orna.jpg"
+  },
+  {
+   "id": "elvan",
+   "name": "Elvan",
+   "desc": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, curly dark blue hair, glowing purple eyes, oversized grey jacket, black cargo pants, black sneakers, and subtle purple energy waves surrounding his head, with a calm secretive expression.",
+   "ref": ""
+  },
+  {
+   "id": "penduduk",
+   "name": "Penduduk Kota",
+   "desc": "Roblox-style blocky human avatars with classic square heads and rectangular block bodies, wearing futuristic underground city outfits in various muted colors, with different hairstyles and simple flat cartoon faces.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-20261207215107.json",
+  "idea_index": 2,
+  "judul": "SAHABATKU ADALAH SUARA DI KEPALAKU"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Di kota ini, aku bisa mendengar semua pikiran orang, tapi ada satu orang yang pikirannya nggak pernah bisa kudengar: sahabatku sendiri.",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna, a blocky teenage boy avatar with messy dark brown hair and one strand sticking up, bright confident eyes, oversized black hoodie with a small white four-point star on the chest, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace, stands in the middle of a futuristic underground city crowded with blocky citizens. Several translucent glowing thought waves in different colors float around people's heads. Orna looks directly toward the camera with a mysterious expression. Wide cinematic shot, dramatic blue and purple lighting, smooth plastic materials, soft global illumination, vivid saturated colors, cinematic depth of field, no text.",
+     "motion_prompt": "Orna slowly turns his head toward different citizens while colorful thought waves pulse around him. The camera slowly pushes toward Orna.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Close-up of Orna, a blocky teenage boy with messy dark brown hair and one strand sticking up, wearing his oversized black hoodie with a small white four-point star, light grey cargo pants, and silver chain necklace. Behind him stands Elvan, a blocky teenage boy with curly dark blue hair, glowing purple eyes, oversized grey jacket, black cargo pants, and a calm secretive expression. Elvan is surrounded by a subtle purple aura while Orna looks confused. Over-the-shoulder composition, cinematic underground city background, dramatic soft lighting, glowing bloom, smooth plastic materials, no text.",
+     "motion_prompt": "Orna looks toward Elvan, then tilts his head in confusion. Elvan remains completely still as his purple aura gently flickers. The camera slowly moves sideways.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Namaku Orna, dan sejak kecil aku tinggal di kota bawah tanah tempat hampir semua manusia terlahir dengan kekuatan super.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna, wearing his signature black hoodie with a small white four-point star, light grey cargo pants, white sneakers with black soles, and silver chain necklace, walks through a massive futuristic underground city with towering metallic buildings, glowing blue pipes, suspended walkways, and neon signs without readable text. Many blocky citizens move around him. Wide establishing shot from a slightly elevated angle, vibrant cyan and blue lighting, cinematic atmosphere.",
+     "motion_prompt": "Orna walks calmly through the busy underground street while citizens pass in different directions. The camera cranes downward and follows him.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands in the middle of a crowded underground plaza, wearing his signature black hoodie, light grey cargo pants, chunky white sneakers, and silver necklace. Around him, different blocky citizens demonstrate superpowers: one creates floating fire, another levitates metallic objects, and another produces glowing blue energy. Medium-wide low-angle shot, vivid colorful energy effects, smooth plastic surfaces, soft shadows, cinematic depth of field.",
+     "motion_prompt": "The citizens demonstrate their powers around Orna as he calmly watches. Floating objects rotate, flames flicker, and energy particles drift through the air. The camera slowly pans across the plaza.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.5,
+   "text": "Aku punya kemampuan membaca pikiran, bahkan tanpa melihat wajah seseorang, aku bisa tahu apa yang sedang mereka sembunyikan.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands face-to-face with a nervous blocky male citizen wearing a dark green futuristic jacket. Orna wears his signature black hoodie with white four-point star, light grey cargo pants, white sneakers, and silver chain necklace. The citizen has worried eyes and a tense expression, surrounded by faint glowing blue thought particles. Medium close-up side angle, underground city street blurred behind them, cinematic lighting.",
+     "motion_prompt": "The citizen nervously looks away while Orna focuses on him. Tiny blue particles appear around the citizen's head. The camera slowly pushes closer.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Extreme close-up of Orna's bright eyes and simple flat cartoon face, his messy dark brown hair and one distinctive upward strand visible. He wears his black hoodie and silver chain necklace. Abstract translucent blue and white thought waves float around his head, reflecting in his eyes. Dramatic frontal lighting, shallow depth of field, futuristic underground background, cinematic mysterious atmosphere.",
+     "motion_prompt": "Orna's eyes move slightly from side to side as glowing thought waves expand around his head. The camera slowly zooms toward his eyes.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Tapi Elvan, sahabat yang selalu bersamaku, justru menjadi satu-satunya orang yang pikirannya terasa benar-benar kosong.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna and Elvan stand together in a quiet underground pedestrian corridor. Orna wears his signature black hoodie, light grey cargo pants, chunky white sneakers, and silver necklace. Elvan has curly dark blue hair, glowing purple eyes, oversized grey jacket, black cargo pants, and a calm secretive expression. Orna looks at Elvan curiously while faint thought waves surround other distant citizens but none appear around Elvan. Medium two-shot, cinematic composition.",
+     "motion_prompt": "Orna slowly turns toward Elvan and studies his face. Elvan casually looks ahead without reacting. The camera gently slides from left to right.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Over-the-shoulder shot from behind Orna, showing Elvan standing alone at the end of a futuristic corridor. Orna's messy dark brown hair and black hoodie are visible in the foreground. Elvan's curly dark blue hair and glowing purple eyes stand out against the dim metallic walls. A subtle purple aura surrounds his head, while the air around him appears unusually empty. Cinematic depth of field, mysterious blue-purple lighting.",
+     "motion_prompt": "Elvan slowly turns his head toward Orna while the purple aura briefly flickers. The camera gently pushes forward from behind Orna.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.6,
+   "text": "Awalnya aku menganggap itu aneh, tapi lama-lama aku merasa nyaman karena setidaknya ada satu orang yang nggak bisa kubaca.",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna and Elvan sit together on a metallic bench overlooking a beautiful underground city skyline. Orna wears his signature black hoodie, light grey cargo pants, white sneakers, and silver chain necklace. Elvan wears his oversized grey jacket and black cargo pants, with curly dark blue hair. Both look relaxed and comfortable. Wide side-profile shot, warm golden artificial sunset lighting, soft shadows, cinematic emotional atmosphere.",
+     "motion_prompt": "Orna casually swings one leg while Elvan looks toward the distant city. The camera slowly pulls back, revealing the peaceful skyline.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Close-up of Orna smiling slightly while sitting beside Elvan, wearing his signature black hoodie and silver chain necklace. Elvan is visible beside him with a calm expression, curly dark blue hair, and glowing purple eyes. Warm reflections illuminate their simple flat cartoon faces. Intimate two-person composition, soft cinematic lighting, shallow depth of field.",
+     "motion_prompt": "Orna smiles and briefly glances at Elvan. Elvan gives a subtle nod. The camera slowly moves closer to both characters.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Sampai suatu malam, seluruh kota mendadak kehilangan kekuatan mereka, dan lampu-lampu kota mati satu per satu.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands in a crowded underground city plaza wearing his signature black hoodie, light grey cargo pants, white sneakers, and silver chain necklace. Around him, citizens suddenly lose control of their superpowers. A floating fireball disappears, levitating objects crash onto the ground, and glowing energy vanishes. Wide dramatic low-angle shot, futuristic buildings, intense lighting, cinematic atmosphere.",
+     "motion_prompt": "Colorful superpower effects suddenly extinguish across the plaza. Floating objects drop and citizens react with confusion. The camera rapidly pulls back to reveal the chaos.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna looks upward in shock as massive underground city lights switch off one by one behind him. His messy dark brown hair, black hoodie with white star, light grey cargo pants, and silver necklace remain clearly visible. The futuristic skyline becomes dark with only emergency red lights illuminating the metallic structures. Dramatic low-angle medium shot, strong contrast, cinematic shadows.",
+     "motion_prompt": "Orna slowly turns his head as the lights disappear sequentially behind him. The camera tilts upward toward the darkening skyline.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.4,
+   "text": "Orang-orang berteriak panik, sementara aku mulai mendengar sesuatu yang belum pernah kudengar sebelumnya: sebuah suara misterius memanggil namaku.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands frozen in a chaotic underground plaza, wearing his signature black hoodie, light grey cargo pants, white sneakers, and silver chain necklace. Around him, frightened blocky citizens panic, raise their arms, and look at their powerless hands. Emergency red lights flash across metallic walls. Wide handheld-style cinematic composition, dramatic atmosphere, vivid red and blue lighting.",
+     "motion_prompt": "Citizens move frantically around Orna while he remains still, looking around in confusion. The camera makes a subtle shaky movement to emphasize panic.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Extreme close-up of Orna's face, with messy dark brown hair, bright eyes widened in surprise, and his black hoodie collar visible. A mysterious thin glowing purple sound wave appears near his ear, while the dark underground corridor blurs behind him. Cinematic close-up, dramatic side lighting, glowing bloom, shallow depth of field.",
+     "motion_prompt": "Orna suddenly turns his head toward the mysterious sound. A faint purple wave pulses near his ear. The camera quickly pushes toward his face.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Suara itu terdengar dari balik tembok lorong rahasia, seolah ada seseorang yang terjebak dan sedang berusaha menghubungiku.",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands in front of an enormous metallic underground wall, wearing his signature black hoodie with white star, light grey cargo pants, white sneakers, and silver necklace. A narrow purple glowing line shines through a crack in the wall. The corridor is empty and dark, with distant red emergency lights. Wide symmetrical shot, mysterious cinematic atmosphere, soft volumetric lighting.",
+     "motion_prompt": "Orna slowly approaches the wall while the purple light pulses through the crack. The camera tracks forward behind him.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Close-up over-the-shoulder view of Orna pressing one hand against a metallic underground wall. His black hoodie sleeve and messy dark brown hair are visible. Behind the wall, an indistinct purple silhouette appears through a narrow glowing opening. Dramatic blue-purple lighting, suspenseful atmosphere, shallow depth of field.",
+     "motion_prompt": "Orna slowly moves his hand along the wall as the purple silhouette shifts behind it. The camera subtly slides along the wall toward the glowing opening.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Aku mengikuti suara itu sampai ke stasiun bawah tanah yang sudah lama ditinggalkan, tanpa memberitahu Elvan.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna walks alone through a long abandoned underground railway tunnel, wearing his signature black hoodie, light grey cargo pants, chunky white sneakers with black soles, and thin silver necklace. Rusted train tracks stretch into darkness, old metallic pillars line the tunnel, and faint purple lights glow in the distance. Wide shot from behind, atmospheric cinematic lighting, deep shadows.",
+     "motion_prompt": "Orna carefully walks along the railway tracks while looking around. The camera follows behind him at walking speed.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands inside an abandoned underground train station, looking toward a dark platform. His signature black hoodie, light grey cargo pants, white sneakers, silver necklace, and messy dark brown hair are clearly visible. An old stationary futuristic train sits in the background, with a faint purple glow coming from a distant corridor. Medium-wide shot from a low angle, cinematic depth of field.",
+     "motion_prompt": "Orna slowly walks toward the empty platform and stops as he notices the purple glow. The camera pans toward the dark corridor.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Di sana, aku menemukan pintu laboratorium tersembunyi dengan namaku terpampang di layar utama, lengkap dengan rekaman kejadian bertahun-tahun lalu.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands before a massive hidden laboratory entrance inside an abandoned underground station. He wears his signature black hoodie with white star, light grey cargo pants, white sneakers, and silver necklace. The metallic door has mysterious blue glowing circuits and a central circular scanner, with no readable writing. Dramatic wide low-angle shot, cinematic sci-fi lighting, glowing bloom effects.",
+     "motion_prompt": "Orna approaches the laboratory entrance as the circular scanner slowly illuminates. The camera rises slightly to emphasize the enormous door.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Inside a secret underground laboratory, Orna stands in front of a giant holographic control display showing a glowing silhouette of himself surrounded by energy diagrams and abstract scientific symbols without readable text. Orna wears his signature black hoodie, light grey cargo pants, white sneakers, and silver necklace. Over-the-shoulder composition, cold blue lighting, futuristic machinery, cinematic depth of field.",
+     "motion_prompt": "The holographic display activates and projects a glowing silhouette resembling Orna. Orna slowly raises his head in disbelief. The camera pushes toward the display.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.7,
+   "text": "Saat rekaman itu diputar, aku melihat diriku sendiri melepaskan gelombang energi yang menghancurkan pengendali superpower dan membuat seluruh kota kehilangan kendali.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands in a dark laboratory watching a giant holographic recording. Inside the hologram, a younger-looking version of Orna with the same messy dark brown hair, black hoodie, light grey cargo pants, and silver necklace releases a massive blue-white psychic energy wave from his body. Futuristic machines and shattered energy containers surround the holographic figure. Dramatic wide shot, cinematic sci-fi atmosphere.",
+     "motion_prompt": "The holographic recording shows Orna releasing an expanding energy wave that spreads through the laboratory. The real Orna steps backward. The camera moves toward the hologram.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. A massive blue-white energy explosion fills a futuristic underground laboratory, with holographic screens shattering, metallic machines flying backward, and glowing circuits collapsing. A small silhouette of Orna in his signature black hoodie stands in the foreground facing the destruction. Dramatic wide low-angle composition, intense glowing bloom, vivid blue energy, cinematic volumetric lighting.",
+     "motion_prompt": "The energy wave expands violently across the laboratory, sending sparks and debris outward. The camera shakes briefly and pulls backward as the light fills the frame.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "[sigh] Aku mundur ketakutan, karena ternyata kekacauan yang selama ini kucari pelakunya justru berasal dari kekuatanku sendiri.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands alone in the dim laboratory, wearing his signature black hoodie, light grey cargo pants, white sneakers, and silver necklace. His shoulders are lowered and his bright eyes show fear and sadness as he stares at the holographic recording. Blue light reflects on his simple flat cartoon face. Medium close-up, dramatic soft lighting, cinematic depth of field.",
+     "motion_prompt": "Orna slowly lowers his head and takes a hesitant step backward. The camera gently pushes toward his face.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Top-down shot of Orna kneeling on the metallic laboratory floor, wearing his black hoodie with white star, light grey cargo pants, chunky white sneakers, and silver necklace. Around him lie broken holographic components and scattered glowing blue fragments. His hands rest on the floor as he looks devastated. Moody blue lighting, cinematic shadows, emotional atmosphere.",
+     "motion_prompt": "Orna slowly places both hands on the floor and lowers his head. Small holographic fragments flicker around him. The camera slowly rises into a top-down view.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Tiba-tiba suara itu terdengar lagi, kali ini tepat di belakangku, dan seseorang berkata bahwa sudah waktunya aku mengingat semuanya.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands in the dark laboratory and suddenly turns toward the entrance. He wears his signature black hoodie, light grey cargo pants, white sneakers, and silver necklace. A mysterious purple light shines from the open doorway behind him, casting a long shadow across the metallic floor. Medium shot from behind, cinematic suspense lighting.",
+     "motion_prompt": "Orna suddenly turns his head and shoulders toward the doorway. The purple light pulses once as the camera quickly pans toward the entrance.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. A mysterious figure stands in the glowing laboratory doorway behind Orna. Orna is in the foreground, wearing his signature black hoodie and light grey cargo pants, looking over his shoulder. The mysterious figure is revealed as Elvan, a blocky teenage boy with curly dark blue hair, glowing purple eyes, oversized grey jacket, black cargo pants, and subtle purple energy waves around his head. Dramatic backlighting, cinematic over-the-shoulder composition.",
+     "motion_prompt": "Elvan slowly steps into the laboratory as purple energy flickers around his head. Orna remains frozen. The camera slowly zooms toward Elvan.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.6,
+   "text": "Aku berbalik dan melihat Elvan, dengan mata ungunya menyala, sementara gelombang energi ungu muncul di sekitar kepalanya.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna and Elvan face each other inside the abandoned underground laboratory. Orna wears his signature black hoodie, light grey cargo pants, white sneakers, and silver necklace. Elvan has curly dark blue hair, glowing purple eyes, oversized grey jacket, and black cargo pants. Purple energy waves gently surround Elvan's head. Medium two-shot, dramatic blue-purple lighting, cinematic depth of field.",
+     "motion_prompt": "Orna slowly turns his entire body toward Elvan while Elvan remains calm. Purple energy waves gradually become brighter. The camera circles slightly around them.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Dramatic close-up of Elvan's blocky face with curly dark blue hair and intensely glowing purple eyes. He wears an oversized grey jacket. Subtle purple energy waves swirl around his head. Orna's black hoodie and shoulder are blurred in the foreground. Low-angle close-up, vivid purple bloom, cinematic shadows, mysterious atmosphere.",
+     "motion_prompt": "Elvan slowly raises his eyes toward Orna as his purple eyes glow brighter. The camera gradually pushes toward his face while the purple energy swirls.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.5,
+   "text": "Dia akhirnya mengaku punya kekuatan mengendalikan pikiran, dan selama ini sengaja menghapus suaranya dari pikiranku agar aku nggak mengetahui rahasia tersebut.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Elvan stands in the laboratory with one hand raised, surrounded by powerful glowing purple psychic energy. His curly dark blue hair, glowing purple eyes, oversized grey jacket, and black cargo pants are clearly visible. In front of him, Orna in his signature black hoodie and light grey cargo pants looks shocked. Purple translucent energy rings extend toward Orna's head. Dramatic low-angle shot, cinematic glowing effects.",
+     "motion_prompt": "Elvan raises his hand and purple energy rings expand toward Orna. Orna instinctively steps backward as the energy intensifies. The camera moves closer with a slight shake.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Close-up side profile of Orna and Elvan facing each other. Orna wears his signature black hoodie with white star, messy dark brown hair, and silver chain necklace. Elvan has curly dark blue hair, glowing purple eyes, oversized grey jacket, and a secretive expression. A thin translucent purple energy thread connects Elvan's head to Orna's temple, symbolizing mind control. Dramatic cinematic lighting, shallow depth of field.",
+     "motion_prompt": "The purple energy thread pulses between Elvan and Orna. Elvan slowly lowers his hand while Orna's expression changes from confusion to realization. The camera slides across their faces.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 1.5,
+   "text": "[surprise-oh] Tapi yang paling menyakitkan bukan karena sahabatku telah membohongiku, melainkan karena selama ini dia mengendalikan pikiranku agar aku lupa bahwa akulah yang pernah menghancurkan kota ini.",
+   "shots": [
+    {
+     "id": "s16a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna stands frozen in the laboratory, staring at Elvan with an expression of heartbreak and disbelief. Orna has messy dark brown hair with one strand sticking up, bright eyes now filled with sadness, oversized black hoodie with small white four-point star, light grey cargo pants, white sneakers, and silver necklace. Elvan stands behind him with glowing purple eyes and a calm secretive expression. Dramatic medium close-up, dark blue and purple lighting, cinematic depth of field.",
+     "motion_prompt": "Orna slowly looks down as his expression changes from shock to sadness. Elvan remains motionless behind him. The camera slowly pushes toward Orna's face.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s16b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Final cinematic shot of Orna standing alone in the center of a dark underground laboratory, wearing his signature black hoodie with white four-point star, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace. Behind him, a gigantic holographic image shows his own silhouette releasing a massive blue psychic explosion that destroys the underground city. Elvan's shadow with glowing purple eyes is visible far behind Orna. Wide dramatic low-angle composition, powerful blue and purple glow, emotional thriller atmosphere, deep cinematic depth of field.",
+     "motion_prompt": "The holographic explosion slowly expands behind Orna, illuminating his motionless silhouette. Elvan's purple eyes glow briefly in the darkness. The camera slowly pulls far backward, leaving Orna surrounded by darkness as the scene fades to black.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
