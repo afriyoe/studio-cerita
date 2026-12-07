@@ -92,17 +92,25 @@
   }
   const mediaSrc = () => new Set($$('img[alt^="Tile"], video').map(e => e.currentSrc || e.src).filter(Boolean));
   const persen = () => /(^|\s)\d{1,3}%(\s|$)/.test(document.querySelector('main')?.innerText || document.body.innerText);
-  async function tungguHasil(sebelum, jenis, batasMs) {
-    const t0 = Date.now(); let stabil = 0;
+  // hasil baru hanya diterima bila panel detailnya memuat potongan prompt kita (proyek bisa dipakai orang lain)
+  async function tungguHasil(sebelum, jenis, batasMs, potongan) {
+    const t0 = Date.now(), dicek = new Set(sebelum);
+    const cari = () => $$(jenis === 'video' ? 'video' : 'img[alt^="Tile"]').filter(e => { const s = e.currentSrc || e.src; return s && !dicek.has(s); });
     while (Date.now() - t0 < batasMs) {
-      await W(4000);
-      const baru = $$(jenis === 'video' ? 'video' : 'img[alt^="Tile"]').filter(e => { const s = e.currentSrc || e.src; return s && !sebelum.has(s); });
-      if (baru.length && !persen()) { if (++stabil >= 2) return baru[0]; } else stabil = 0;
+      await W(5000);
+      if (persen()) continue;
+      for (const el of cari()) {
+        const src = el.currentSrc || el.src; dicek.add(src);
+        el.scrollIntoView({ block: 'center' }); el.click(); await W(1500);
+        if (document.body.innerText.toLowerCase().includes(potongan)) return el;
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await W(500);
+      }
       const teks = document.body.innerText;
-      if (/couldn.t generate|generation failed|violat|something went wrong|not enough credits/i.test(teks.slice(-4000)) && !baru.length && Date.now() - t0 > 20000) throw new Error('Flow menolak/gagal: ' + (teks.match(/[^\n]*(couldn.t generate|failed|violat|went wrong|credits)[^\n]*/i) || [''])[0].slice(0, 120));
+      if (Date.now() - t0 > 20000 && /couldn.t generate|generation failed|violat|not enough credits/i.test(teks.slice(-4000))) throw new Error('Flow menolak/gagal: ' + (teks.match(/[^\n]*(couldn.t generate|failed|violat|credits)[^\n]*/i) || [''])[0].slice(0, 120));
     }
     throw new Error('waktu habis menunggu hasil');
   }
+  const potong = t => t.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
   function tungguUnduhan(batasMs = 90000) {
     return new Promise((ok, gagal) => {
       const to = setTimeout(() => { window.removeEventListener('message', h); gagal(new Error('unduhan tidak tertangkap')); }, batasMs);
@@ -111,7 +119,6 @@
     });
   }
   async function unduh(el) {
-    el.scrollIntoView({ block: 'center' }); el.click(); await W(1500);
     const tunggu = tungguUnduhan();
     window.postMessage({ sc: 'cap' }, '*');
     const tb = $$('button[aria-label="Download"]').filter(vis).pop();
@@ -146,31 +153,37 @@
     await klik('x1'); await tutupMenu();
     const sebelum = mediaSrc();
     await kirim(await isiPrompt(prompt));
-    const el = await tungguHasil(sebelum, 'gambar', 4 * 60000);
+    const el = await tungguHasil(sebelum, 'gambar', 4 * 60000, potong(prompt));
     const buf = await unduh(el);
     const path = `media/keyframes/${shot.id}.jpg`;
     await ghPut(`projects/${proj.slug}/${path}`, bufToB64(buf), undefined, `Gambar kunci ${shot.id}`);
-    return path;
+    return { path, blob: new Blob([buf], { type: 'image/jpeg' }) };
   }
-  async function buatKlip(proj, shot, dariRepo) {
+  async function buatKlip(proj, shot, blob) {
     await bukaSetelan(); await klik('Video'); await klik('Frames'); await klik(proj.aspect === '16:9' ? '16:9' : '9:16');
     await pilihMenu($$('button[aria-label="Select model family"]').filter(vis).pop(), MODEL[shot.model] || MODEL['veo-lite']);
     const det = [4, 6, 8].find(d => d >= (shot.seconds || 4)) || 8;
     await klik(det + 's'); await klik('x1'); await tutupMenu();
-    // frame awal
-    $$('button').find(b => b.innerText.trim() === 'Start')?.click(); await W(1500);
-    if (dariRepo) { const blob = await ghRaw(`projects/${proj.slug}/${shot.keyframe}`); await unggahKeFlow(blob, `${shot.id}.jpg`); }
-    const dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText));
+    // frame awal: selalu unggah gambar kunci sendiri dengan nama unik, lalu cari namanya
+    const namaFile = `sc_${proj.slug.slice(0, 12)}_${shot.id}_${Date.now() % 100000}`;
+    if (!blob) blob = await ghRaw(`projects/${proj.slug}/${shot.keyframe}`);
+    $$('button').filter(vis).find(b => b.innerText.trim() === 'Start')?.click(); await W(1500);
+    let dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText));
     if (!dlg) throw new Error('pemilih frame tidak terbuka');
-    if (dariRepo) $$('button,[role=tab],[role=button]', dlg).find(b => /^uploads$/i.test(b.innerText.trim()))?.click(); await W(1200);
-    const item = $$('button,[role=option],[role=button]', dlg).filter(vis).find(b => b.querySelector('img'));
-    if (!item) throw new Error('gambar kunci tidak ada di pemilih');
+    await unggahKeFlow(blob, namaFile + '.jpg');
+    dlg = $$('[role=dialog]').find(d => /frame image/i.test(d.innerText)) || dlg;
+    $$('button,[role=tab],[role=button]', dlg).find(b => /^uploads$/i.test(b.innerText.trim()))?.click(); await W(1000);
+    const cariBox = $$('input', dlg).find(i => /search/i.test(i.placeholder || i.getAttribute('aria-label') || ''));
+    if (cariBox) { cariBox.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, namaFile); cariBox.dispatchEvent(new Event('input', { bubbles: true })); await W(2500); }
+    const item = $$('button,[role=option],[role=button],[role=listitem]', dlg).filter(vis).find(b => b.querySelector('img') && (!cariBox || b.innerText.includes(namaFile.slice(0, 20))))
+      || (cariBox ? null : $$('button,[role=option],[role=button]', dlg).filter(vis).find(b => b.querySelector('img')));
+    if (!item) throw new Error('gambar kunci yang diunggah tidak ditemukan di pemilih');
     item.click(); await W(800);
     const tambah = $$('button', dlg).find(b => /add to prompt/i.test(b.innerText)); if (!tambah) throw new Error('tombol Add to prompt tidak ada');
     tambah.click(); await W(1200);
     const sebelum = mediaSrc();
     await kirim(await isiPrompt(shot.motion_prompt));
-    const el = await tungguHasil(sebelum, 'video', 10 * 60000);
+    const el = await tungguHasil(sebelum, 'video', 10 * 60000, potong(shot.motion_prompt));
     const buf = await unduh(el);
     const path = `media/clips/${shot.id}.mp4`;
     await ghPut(`projects/${proj.slug}/${path}`, bufToB64(buf), undefined, `Klip ${shot.id}`);
@@ -191,15 +204,15 @@
     if (!klaim) return true;
     const { data: proj, shot } = klaim; saatIni = `${t.slug}/${t.id}`;
     try {
-      let dariRepo = awal === 'gambar_siap' && !!shot.keyframe;
+      let blob = null;
       if (!shot.keyframe || awal === 'menunggu') {
         pesan = 'membuat gambar kunci'; tampil(); await detak();
         const kf = await buatGambar(proj, shot);
-        await ubahShot(t.slug, t.id, s => { s.keyframe = kf; }); shot.keyframe = kf; dariRepo = false;
+        await ubahShot(t.slug, t.id, s => { s.keyframe = kf.path; }); shot.keyframe = kf.path; blob = kf.blob;
         await W(JEDA);
       }
       pesan = 'membuat klip'; tampil(); await detak();
-      const clip = await buatKlip(proj, shot, dariRepo);
+      const clip = await buatKlip(proj, shot, blob);
       await ubahShot(t.slug, t.id, s => { s.clip = clip; s.status = 'klip_siap'; s.note = ''; });
       pesan = `selesai ${t.id}`;
     } catch (e) {
