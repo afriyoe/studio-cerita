@@ -323,7 +323,7 @@ async function copyClaude() {
       id: s.id,
       kerjakan: s.keyframe ? 'klip' : 'gambar+klip',
       narasi: sc ? sc.text : '',
-      prompt_gambar: [p.style_prefix, ...named.map(c => `${c.name}: ${c.desc}`), s.image_prompt].filter(Boolean).join(' '),
+      prompt_gambar: [p.style_prefix, ...named.map(c => `${c.name}: ${String(c.desc || '').trim().replace(/[.\s]*$/, '.')}`), s.image_prompt].filter(Boolean).join(' '),
       referensi_karakter: named.filter(c => c.ref).map(c => ({ nama: c.name, url: c.ref })),
       gambar_kunci_ada: s.keyframe ? (isUrl(s.keyframe) ? s.keyframe : rawURL(`projects/${state.slug}/${s.keyframe}`)) : '',
       prompt_gerak: s.motion_prompt,
