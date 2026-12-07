@@ -1,0 +1,46 @@
+{
+ "ref_text": "Dulu, di sebuah kota kecil, ada seorang anak yang selalu menatap langit setiap malam. Semua orang bilang dia aneh. Tapi suatu malam... langit itu menjawab.",
+ "kecepatan": 1.2,
+ "kandidat": [
+  {
+   "id": "cewek-muda-sedang",
+   "file": "voice/kandidat/cewek-muda-sedang.wav",
+   "instruct": "female, young adult, moderate pitch"
+  },
+  {
+   "id": "cewek-muda-rendah",
+   "file": "voice/kandidat/cewek-muda-rendah.wav",
+   "instruct": "female, young adult, low pitch"
+  },
+  {
+   "id": "cewek-muda-tinggi",
+   "file": "voice/kandidat/cewek-muda-tinggi.wav",
+   "instruct": "female, young adult, high pitch"
+  },
+  {
+   "id": "cewek-remaja-sedang",
+   "file": "voice/kandidat/cewek-remaja-sedang.wav",
+   "instruct": "female, teenager, moderate pitch"
+  },
+  {
+   "id": "cewek-remaja-tinggi",
+   "file": "voice/kandidat/cewek-remaja-tinggi.wav",
+   "instruct": "female, teenager, high pitch"
+  },
+  {
+   "id": "cewek-dewasa-rendah",
+   "file": "voice/kandidat/cewek-dewasa-rendah.wav",
+   "instruct": "female, middle-aged, low pitch"
+  },
+  {
+   "id": "cowok-muda-rendah",
+   "file": "voice/kandidat/cowok-muda-rendah.wav",
+   "instruct": "male, young adult, low pitch"
+  },
+  {
+   "id": "cowok-remaja-sedang",
+   "file": "voice/kandidat/cowok-remaja-sedang.wav",
+   "instruct": "male, teenager, moderate pitch"
+  }
+ ]
+}
