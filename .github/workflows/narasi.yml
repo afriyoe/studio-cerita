@@ -7,7 +7,7 @@ on:
         description: "Slug proyek (folder di projects/)"
         required: true
       voice:
-        description: "Suara (id-ID-ArdiNeural pria / id-ID-GadisNeural wanita); kosong = config.json"
+        description: "omnivoice (suara narator di dashboard → Suara) / id-ID-GadisNeural / id-ID-ArdiNeural; kosong = config.json"
         required: false
         default: ""
   push:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   narasi:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,20 +42,46 @@ jobs:
             echo "voice=" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Pasang ffmpeg dan edge-tts
+      - name: Tentukan mesin suara
+        id: m
         if: steps.p.outputs.list != ''
+        run: |
+          v="${{ steps.p.outputs.voice }}"
+          for s in ${{ steps.p.outputs.list }}; do req="projects/$s/audio/narasi.request.json"; if [ -z "$v" ] && [ -f "$req" ]; then v=$(python3 -c "import json;print(json.load(open('$req')).get('voice',''))"); fi; done
+          if [ -z "$v" ]; then v=$(python3 -c "import json;print(json.load(open('config.json')).get('suara',{}).get('engine',''))"); fi
+          if [ "$v" = "omnivoice" ] && [ -f voice/narator.wav ]; then echo "engine=omnivoice" >> "$GITHUB_OUTPUT"; else echo "engine=edge" >> "$GITHUB_OUTPUT"; fi
+          echo "voice=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Pasang ffmpeg dan edge-tts
+        if: steps.p.outputs.list != '' && steps.m.outputs.engine == 'edge'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q edge-tts
+
+      - name: Simpan model OmniVoice di cache
+        if: steps.p.outputs.list != '' && steps.m.outputs.engine == 'omnivoice'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-omnivoice-v1
+
+      - name: Pasang OmniVoice (CPU)
+        if: steps.p.outputs.list != '' && steps.m.outputs.engine == 'omnivoice'
+        run: |
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install -q omnivoice soundfile
 
       - name: Buat narasi
         if: steps.p.outputs.list != ''
         run: |
           for s in ${{ steps.p.outputs.list }}; do
-            v="${{ steps.p.outputs.voice }}"
             req="projects/$s/audio/narasi.request.json"
-            if [ -z "$v" ] && [ -f "$req" ]; then v=$(python3 -c "import json;print(json.load(open('$req')).get('voice',''))"); fi
-            python3 tools/narasi_edge.py "projects/$s" $v
+            if [ "${{ steps.m.outputs.engine }}" = "omnivoice" ]; then
+              python3 tools/narasi_omni.py "projects/$s"
+            else
+              v="${{ steps.m.outputs.voice }}"; case "$v" in id-ID-*) ;; *) v="";; esac
+              python3 tools/narasi_edge.py "projects/$s" $v
+            fi
             rm -f "$req"
           done
 

@@ -1,0 +1,85 @@
+"""Narasi OmniVoice tanpa Colab (jalan di CPU, dipakai Action narasi.yml).
+
+Semua kalimat dikloning dari SATU suara narator (voice/narator.wav + config.json suara.ref_text, dipilih di
+dashboard → Suara), dengan kecepatan yang sama (suara.kecepatan, bawaan 1.2), supaya suara dan gaya bercerita
+konsisten dari awal sampai akhir. Waktu per kata dibagi rata menurut panjang kata di tiap kalimat.
+
+    python tools/narasi_omni.py projects/<slug>
+"""
+import json, os, re, sys, wave
+
+import numpy as np
+import torch
+from omnivoice import OmniVoice
+
+SR = 24000
+
+
+def clean(t):
+    return " ".join(re.sub(r"\[[^\]]*\]", " ", t or "").split())
+
+
+def trim(a, thr=0.01):
+    idx = np.where(np.abs(a) > thr)[0]
+    if not len(idx):
+        return a
+    return a[max(0, idx[0] - int(0.03 * SR)): idx[-1] + int(0.08 * SR)]
+
+
+def main(pdir):
+    proj = json.load(open(os.path.join(pdir, "project.json"), encoding="utf-8"))
+    conf = json.load(open("config.json", encoding="utf-8")) if os.path.exists("config.json") else {}
+    su = conf.get("suara", {})
+    vcfg = proj.setdefault("voice", {})
+    ref_audio = vcfg.get("narator") or su.get("ref") or "voice/narator.wav"
+    ref_text = vcfg.get("ref_text") or su.get("ref_text")
+    if not os.path.exists(ref_audio) or not ref_text:
+        sys.exit("Belum ada suara narator. Pilih dulu di dashboard → Suara.")
+    speed = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.2)
+    out_wav = os.path.join(pdir, vcfg.get("audio", "audio/vo.wav"))
+    out_tim = os.path.join(pdir, vcfg.get("timing", "audio/timing.json"))
+    os.makedirs(os.path.dirname(out_wav), exist_ok=True)
+
+    torch.set_num_threads(os.cpu_count() or 2)
+    global SR
+    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
+    SR = int(getattr(model, "sampling_rate", None) or SR)
+    prompt = model.create_voice_clone_prompt(ref_audio=ref_audio, ref_text=ref_text)
+
+    parts, spans, words, T = [], [], [], 0.0
+    for sc in proj["scenes"]:
+        text = clean(sc.get("text", ""))
+        if not text:
+            sys.exit(f"Kalimat {sc['id']} kosong. Isi naskah dulu.")
+        a = model.generate(text=text, language="id", voice_clone_prompt=prompt, speed=speed)[0]
+        a = trim(np.asarray(a, dtype=np.float32))
+        dur = len(a) / SR
+        st, se = T, T + dur
+        parts.append(a)
+        pause = float(sc.get("pause", 0.5))
+        parts.append(np.zeros(int(pause * SR), dtype=np.float32))
+        T = se + pause
+        spans.append((round(st, 3), round(se, 3), round(T, 3)))
+        ws = text.split()
+        bobot = [len(re.sub(r"\W", "", w)) + 1 for w in ws]
+        tot, t = sum(bobot), st
+        for w, b in zip(ws, bobot):
+            d = dur * b / tot
+            words.append((w, round(t, 3), round(t + d, 3)))
+            t += d
+        print(f"{sc['id']}: {dur:.2f} dtk, {len(ws)} kata", flush=True)
+
+    audio = np.concatenate(parts)
+    audio = audio / max(1e-6, float(np.max(np.abs(audio)))) * 0.9
+    pcm = (audio * 32767).astype("<i2").tobytes()
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm)
+    json.dump({"spans": spans, "words": words, "engine": "omnivoice", "voice": su.get("label", "narator")},
+              open(out_tim, "w", encoding="utf-8"), ensure_ascii=False)
+    vcfg["engine_last"] = f"omnivoice:{su.get('label', 'narator')}"
+    json.dump(proj, open(os.path.join(pdir, "project.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"SELESAI: narasi {T:.1f} detik, {len(words)} kata -> {out_wav}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -512,7 +512,7 @@ function viewNarasi(p) {
     <div class="card" style="margin-bottom:14px"><b>Narasi otomatis (tanpa Colab)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">GitHub Action membacakan semua kalimat dengan suara neural bahasa Indonesia (Microsoft Edge), lengkap dengan waktu per kata untuk teks di video. Selesai ±1–2 menit. Kecepatan mengikuti halaman Suara.</p>
       <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <select id="edgeVoice">${[['id-ID-ArdiNeural', 'Ardi (pria)'], ['id-ID-GadisNeural', 'Gadis (wanita)']].map(([k, v]) => `<option value="${k}" ${k === ((p.voice || {}).edge_voice || su.edge_voice || 'id-ID-GadisNeural') ? 'selected' : ''}>${v}</option>`).join('')}</select>
+        <select id="edgeVoice">${[...(su.ref ? [['omnivoice', 'OmniVoice: ' + (su.label || 'suara narator')]] : []), ['id-ID-GadisNeural', 'Edge: Gadis (wanita)'], ['id-ID-ArdiNeural', 'Edge: Ardi (pria)']].map(([k, v]) => `<option value="${k}" ${k === (su.ref && su.engine === 'omnivoice' ? 'omnivoice' : ((p.voice || {}).edge_voice || su.edge_voice || 'id-ID-GadisNeural')) ? 'selected' : ''}>${v}</option>`).join('')}</select>
         <button class="pri sm" onclick="narasiAuto()">Buat narasi otomatis</button>
         <span id="narMsg" class="mut" style="font-size:13px"></span></div></div>
     <div class="card"><b>Atau: suara kloning OmniVoice di Google Colab (GPU T4)</b>
@@ -672,10 +672,10 @@ async function voicePage() {
       <p class="mut" style="font-size:12px">Kalimat referensi: "${esc(su.ref_text || '')}"</p>` : '<p style="color:var(--warn)">Belum ada suara narator. Buat kandidat di Colab atau unggah rekaman sendiri, lalu pilih salah satu.</p>'}
     <p class="mut" style="font-size:13px">Rekaman ini dipakai sebagai referensi OmniVoice (voice cloning) untuk <b>setiap</b> kalimat di <b>setiap</b> video, jadi warna suara dan gaya berceritanya tetap sama. Tokoh utama ${esc((conf.tokoh_utama || {}).nama || 'Orna')} di pengaturan adalah cowok; kalau suaranya cewek, cerita tetap jalan, hanya suaranya tidak sesuai tokoh.</p></div>
     <div class="card" style="margin-bottom:16px"><b>Kecepatan bicara</b>
-      <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><input type="range" id="vSpeed" min="1" max="1.25" step="0.01" value="${su.kecepatan || 1.12}" oninput="$('#vSpeedV').textContent=Number(this.value).toFixed(2)+'×'" style="flex:1;max-width:360px">
-        <b id="vSpeedV">${Number(su.kecepatan || 1.12).toFixed(2)}×</b><button class="sm" onclick="saveSpeed()">Simpan</button></div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><input type="range" id="vSpeed" min="1" max="1.25" step="0.01" value="${su.kecepatan || 1.2}" oninput="$('#vSpeedV').textContent=Number(this.value).toFixed(2)+'×'" style="flex:1;max-width:360px">
+        <b id="vSpeedV">${Number(su.kecepatan || 1.2).toFixed(2)}×</b><button class="sm" onclick="saveSpeed()">Simpan</button></div>
       <p class="mut" style="font-size:12px;margin:6px 0 0">1,00× = normal · 1,12× = sedikit lebih cepat (disarankan, tidak membosankan) · di atas 1,20× mulai terdengar terburu-buru. Berlaku untuk narasi yang dibuat berikutnya.</p></div>
-    <div class="card" style="margin-bottom:16px"><b>1. Buat kandidat suara cewek (Colab, GPU T4)</b>
+    <div class="card" style="margin-bottom:16px"><b>1. Buat kandidat suara lain (opsional, Colab GPU T4)</b>
       <p class="mut" style="font-size:13px;margin:6px 0">Membuat 10 suara: remaja/anak/muda dengan nada tinggi, semuanya membaca kalimat cerita yang sama. Tempel di satu sel Colab:</p>
       <pre style="background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:12.5px">${esc(snippet)}</pre>
       <button class="sm" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);toast('Disalin')">Salin</button>
@@ -697,7 +697,7 @@ async function saveSpeed() {
 async function setNarrator(b64, ref_text, label) {
   let sha = null; try { sha = (await gh(`/repos/${cfg.repo}/contents/voice/narator.wav?ref=${cfg.branch}`)).sha; } catch { }
   await gh(`/repos/${cfg.repo}/contents/voice/narator.wav`, { method: 'PUT', body: JSON.stringify({ message: `Suara narator: ${label}`, content: b64, branch: cfg.branch, ...(sha ? { sha } : {}) }) });
-  await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), ref: 'voice/narator.wav', ref_text, label }; return d; }, `Pakai suara narator ${label}`);
+  await updateJSON('config.json', d => { d = d || {}; d.suara = { ...(d.suara || {}), ref: 'voice/narator.wav', ref_text, label, engine: 'omnivoice' }; return d; }, `Pakai suara narator ${label}`);
 }
 async function pickVoice(i) {
   if (!cfg.token) { toast('Isi token di Pengaturan.'); return; }
