@@ -80,7 +80,8 @@
     return box;
   }
   async function kirim(box) {
-    const tb = $$('button[aria-label="Start generation"]').filter(vis).pop();
+    const tb = $$('button[aria-label="Start generation"]').pop();
+    if (tb && tb.getAttribute('data-hide-submit') === 'true') throw new Error('tombol generate disembunyikan PakFlow');
     if (tb && !tb.disabled) tb.click();
     await W(3000);
     if (box.innerText.trim()) {
