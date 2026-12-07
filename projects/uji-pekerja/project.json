@@ -56,7 +56,7 @@
      "seconds": 4,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
+     "keyframe": "media/keyframes/u02a.jpg",
      "clip": "media/clips/u02a.mp4",
      "status": "klip_siap",
      "note": "Google Flow, Omni 1.2 Flash 360p, 4 kredit"
@@ -74,19 +74,21 @@
      "id": "u03a",
      "image_prompt": "Close-up of Orna looking at his own hands glowing soft blue at night, tiny light particles floating, wonder on his face.",
      "motion_prompt": "The blue glow in his hands grows brighter, particles rise, slow push-in on his face.",
-     "model": "veo-lite",
+     "model": "flow:omni-1.2-flash",
      "seconds": 4,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "keyframe": "media/keyframes/u03a.jpg",
+     "clip": "media/clips/u03a.mp4",
+     "status": "klip_siap",
+     "note": "Flow Omni 1.2 Flash 360p, 4 kredit"
     }
    ]
   }
  ],
  "outputs": [],
  "image_model": "byte-plus-seedream-5-5",
- "default_model": "vivix-w1"
+ "default_model": "vivix-w1",
+ "worker": "flow",
+ "flow_res": "360p"
 }
