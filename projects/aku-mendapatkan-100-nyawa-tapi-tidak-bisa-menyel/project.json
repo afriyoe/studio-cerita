@@ -85,10 +85,10 @@
      "seconds": 8,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "keyframe": "media/keyframes/s01c.jpg",
+     "clip": "media/clips/s01c.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     }
    ]
   },
