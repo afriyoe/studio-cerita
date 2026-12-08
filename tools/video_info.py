@@ -38,6 +38,28 @@ def kata_vo(vo):
     return [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
 
 
+def selaraskan(kalimat, kata):
+    """Pakai kata dari naskah (ejaan benar: ORNA STORE, Robux) dengan waktu dari Whisper."""
+    import difflib, re
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    naskah = [w for k in kalimat for w in k.split()]
+    a = [norm(w) for w in naskah]
+    b = [norm(w[2]) for w in kata]
+    out = [None] * len(naskah)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                out[i1 + k] = (kata[j1 + k][0], kata[j1 + k][1], naskah[i1 + k])
+        elif i2 > i1:
+            t0 = kata[j1][0] if j1 < len(kata) else (kata[-1][1] if kata else 0)
+            t1 = kata[j2 - 1][1] if j2 > j1 else t0 + 0.3 * (i2 - i1)
+            step = (t1 - t0) / (i2 - i1)
+            for k in range(i2 - i1):
+                out[i1 + k] = (t0 + k * step, t0 + (k + 1) * step, naskah[i1 + k])
+    return out
+
+
 def ass_waktu(t):
     h, r = divmod(t, 3600)
     m, s = divmod(r, 60)
@@ -52,7 +74,7 @@ PlayResY: {H}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: K,Anton,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,11,5,2,40,40,520,1
+Style: K,Anton,170,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,11,5,2,40,40,520,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -79,7 +101,7 @@ def main():
     random.seed(cfg.get("seed", 7))
 
     # 1) timing kata & kalimat
-    kata = kata_vo(vo)
+    kata = selaraskan(cfg["kalimat"], kata_vo(vo))
     json.dump(kata, open(f"{tmp}/kata.json", "w"), ensure_ascii=False)
     ass = f"{tmp}/caption.ass"
     buat_ass(kata, [s.upper() for s in cfg.get("sorot", [])], ass)
@@ -142,8 +164,9 @@ def main():
         return batas[int(a1)][0], batas[int(b1 or a1)][1]
     for si, png in cfg.get("kartu", {}).items():
         a, b = rentang(si)
+        b = min(b, a + cfg.get("kartu_maks", 3.2))
         ins += ["-loop", "1", "-t", f"{T:.2f}", "-i", png]
-        fc.append(f"[{j}:v]scale=860:-1,format=rgba,fade=t=in:st={a:.2f}:d=0.18:alpha=1,fade=t=out:st={b - 0.15:.2f}:d=0.15:alpha=1[c{j}]")
+        fc.append(f"[{j}:v]scale=760:-1,format=rgba,fade=t=in:st={a:.2f}:d=0.18:alpha=1,fade=t=out:st={b - 0.15:.2f}:d=0.15:alpha=1[c{j}]")
         fc.append(f"{last}[c{j}]overlay=(W-w)/2:140:enable='between(t,{a:.2f},{b:.2f})'[v{j}]")
         last = f"[v{j}]"
         j += 1
