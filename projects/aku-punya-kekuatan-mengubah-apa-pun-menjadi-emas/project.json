@@ -1,0 +1,757 @@
+{
+ "slug": "aku-punya-kekuatan-mengubah-apa-pun-menjadi-emas",
+ "title": "AKU PUNYA KEKUATAN MENGUBAH APA PUN MENJADI EMAS",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1",
+ "characters": [
+  {
+   "id": "c01",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": "refs/orna.jpg"
+  },
+  {
+   "id": "c02",
+   "name": "Jeno",
+   "desc": "Roblox-style blocky teenage boy avatar, classic square head, rectangular torso, blocky arms and legs, spiky sandy blonde hair with several sharp upward-pointing strands, expressive green cartoon eyes, simple flat cartoon face, playful but slightly worried expression, oversized forest green hoodie, dark grey straight-leg pants, black fingerless gloves, small dark utility backpack with visible shoulder straps, youthful proportions, smooth plastic Roblox 3D appearance.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-20261207215107.json",
+  "idea_index": 4,
+  "judul": "AKU PUNYA KEKUATAN MENGUBAH APA PUN MENJADI EMAS"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Aku pernah mengubah satu kota menjadi emas, sampai semua orang menganggapku sebagai penjahat paling berbahaya!",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna, a Roblox-style blocky teenage boy with messy dark brown hair and one strand sticking up, bright cartoon eyes, oversized black hoodie with a small white four-point star on the chest, light grey cargo pants, chunky white sneakers with black soles and silver chain necklace, standing alone in the middle of a massive golden metropolitan street. Golden skyscrapers surround him, golden cars and golden pavement, dramatic sunset, low-angle wide shot, ominous atmosphere, smooth plastic materials, vivid saturated colors, soft global illumination.",
+     "motion_prompt": "Orna slowly looks around at the golden city while the camera cranes upward, revealing endless golden skyscrapers.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render, extreme close-up of Orna's shocked cartoon face, messy dark brown hair with one strand sticking up, bright eyes reflecting golden skyscrapers, black hoodie collar and silver necklace partially visible, dramatic golden reflections, shallow depth of field.",
+     "motion_prompt": "Orna's eyes widen as the camera quickly pushes toward his face, followed by a subtle cinematic shake.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna kneeling on a golden road, surrounded by enormous golden buildings and scattered gold objects, his hands covering his face, dramatic overhead composition, long shadows, moody golden lighting.",
+     "motion_prompt": "Orna slowly lowers his head while the camera rotates from overhead into a slightly tilted angle.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Semuanya bermula ketika aku menemukan kekuatan aneh, yaitu mengubah benda apa pun menjadi emas hanya dengan menyentuhnya.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing inside a modest bedroom, holding an ordinary grey stone in his right hand, curious expression, messy dark brown hair, black hoodie with white star, light grey cargo pants, soft morning sunlight entering through the window, medium shot.",
+     "motion_prompt": "Orna turns the stone in his fingers while the camera slowly moves closer to his hand.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Vertical 9:16 extreme macro cinematic Roblox-style 3D render. Orna's blocky hand touching a small grey stone on a wooden desk, tiny golden particles appearing around the contact point, dark blurred bedroom background, dramatic focused lighting.",
+     "motion_prompt": "Golden particles spiral around Orna's fingertips as the stone begins transforming into shiny gold, with a quick camera push-in.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna holding a completely golden stone at eye level, amazed smile, golden reflections illuminating his square face, bedroom background softly blurred, cinematic close-up.",
+     "motion_prompt": "Orna slowly rotates the golden stone and smiles while the camera arcs around his face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "speed": 1,
+   "pause": 0.5,
+   "text": "Di kota ini, orang dengan superpower dianggap sangat kaya, jadi aku langsung menjadi pusat perhatian.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna standing in the center of a futuristic metropolitan plaza, surrounded by luxurious skyscrapers, holographic-looking colorful power displays without readable text, enormous glass buildings and golden decorations, bright afternoon sunlight, extreme wide establishing shot.",
+     "motion_prompt": "The camera flies between skyscrapers before descending toward Orna standing in the plaza.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna looking upward at an enormous futuristic marketplace filled with floating glowing crystals, magical merchandise displays and colorful energy effects, medium low-angle shot, vivid saturated lighting.",
+     "motion_prompt": "Orna turns his head from one magical display to another while the camera pans across the marketplace.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna proudly standing on a luxurious golden staircase overlooking the futuristic city, hands slightly spread, confident expression, dramatic low-angle composition, glowing skyscraper windows, golden sunlight.",
+     "motion_prompt": "Orna spreads his arms confidently as the camera slowly pulls backward to reveal the luxurious city.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Aku mengubah batu menjadi emas, sepeda menjadi emas, bahkan sebuah mobil mewah hanya dalam hitungan detik.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna crouching on a metropolitan sidewalk, touching an ordinary grey rock with one finger, detailed close-up of his black hoodie sleeve and blocky hand, busy modern buildings blurred in the background.",
+     "motion_prompt": "Orna taps the rock with his index finger while the camera tracks downward toward the contact point.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. A bicycle completely transformed into polished reflective gold beside Orna, who stands proudly next to it, black hoodie, grey cargo pants, white sneakers, dramatic medium-wide shot, bright golden reflections.",
+     "motion_prompt": "Golden light travels across the bicycle frame while Orna steps backward admiring his creation, camera orbiting around the bicycle.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna placing his palm against the hood of a luxurious black sports car, golden energy spreading over the entire vehicle, futuristic metropolitan street, dramatic low-angle perspective, glowing golden reflections.",
+     "motion_prompt": "A wave of gold rapidly spreads from Orna's hand across the car, transforming it completely while the camera sweeps along the vehicle.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.6,
+   "text": "Awalnya aku bahagia banget karena akhirnya aku bisa membeli apa pun dan membantu orang-orang di sekitarku.",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna inside a luxurious modern apartment, sitting on an enormous comfortable sofa, surrounded by golden decorations and floor-to-ceiling windows overlooking the city, relaxed smiling expression, wide interior shot, warm lighting.",
+     "motion_prompt": "Orna leans back comfortably while the camera slowly pans across the luxurious apartment.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna holding a handful of shiny golden coins in both blocky hands, cheerful cartoon smile, golden reflections on his face, close-up portrait, luxurious apartment background with shallow depth of field.",
+     "motion_prompt": "Orna tosses a few coins upward and catches them as the camera follows their movement.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing beside a golden gift box and several colorful ordinary toys arranged neatly on a table, looking happy and generous, cozy apartment interior, over-the-shoulder composition, warm sunlight.",
+     "motion_prompt": "Orna gently places a golden gift beside the toys while the camera slides sideways across the table.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Tapi sahabat masa kecilku, Jeno, justru terlihat semakin khawatir setiap kali melihatku menggunakan kekuatan itu.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Jeno, a Roblox-style teenage boy avatar with spiky sandy blonde hair, expressive green eyes, oversized forest green hoodie, dark grey pants, black fingerless gloves and small utility backpack, standing across from Orna in a city plaza. Jeno looks worried while Orna smiles confidently. Medium two-character shot.",
+     "motion_prompt": "Jeno glances nervously at Orna's hands while Orna gestures excitedly, camera slowly pushes toward both characters.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Close-up of Jeno's expressive green eyes and worried face, spiky sandy blonde hair, forest green hoodie visible, golden light reflected in his eyes, blurred golden street behind him.",
+     "motion_prompt": "Jeno's eyebrows slowly tighten as he looks toward Orna off-camera, camera makes a subtle dramatic push-in.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna showing Jeno a shiny golden object with a proud smile while Jeno stands with his arms lowered and a troubled expression, both visible from a side profile, metropolitan plaza at sunset.",
+     "motion_prompt": "Orna lifts the golden object toward Jeno while Jeno takes a small step backward, camera slowly tracks sideways.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Sampai suatu malam, aku menemukan semua emas yang pernah kubuat tiba-tiba menghilang dari rumah para pemiliknya.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna standing in a dimly lit luxurious living room at night, staring at an empty glass display cabinet where golden objects used to be, confused expression, blue moonlight through enormous windows, wide shot.",
+     "motion_prompt": "Orna slowly walks toward the empty cabinet as the camera follows behind him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of Orna's blocky hand reaching toward an empty velvet display cushion, his black hoodie sleeve visible, faint golden dust floating in the air, mysterious dark interior, cinematic macro composition.",
+     "motion_prompt": "Orna brushes the empty cushion with his fingertips while the camera slowly tilts toward the floating golden dust.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing beside a completely empty display cabinet, looking alarmed, messy dark brown hair, black hoodie and silver chain, dramatic shadow across his face, nighttime city lights visible behind him, tight medium shot.",
+     "motion_prompt": "Orna quickly turns his head toward the open apartment door as the camera makes a fast whip-pan.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.4,
+   "text": "Besoknya, rekaman kamera keamanan memperlihatkan Jeno sedang mencuri emas dari pasar, museum, bahkan rumah warga.",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Jeno wearing his forest green hoodie, dark grey pants, fingerless gloves and utility backpack, sneaking through a luxurious marketplace at night, holding a golden statue close to his chest, dramatic side-angle shot, deep blue shadows and warm golden spotlights.",
+     "motion_prompt": "Jeno carefully walks between display stands while the camera tracks parallel to him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Jeno inside a mysterious magical museum, reaching toward a large golden artifact inside a glass display case, spiky sandy blonde hair and worried green eyes, over-the-shoulder angle, dramatic museum spotlights.",
+     "motion_prompt": "Jeno carefully lifts the golden artifact from the display as the camera moves closer over his shoulder.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Jeno running through a dark metropolitan alley carrying a large golden object, small utility backpack bouncing, forest green hoodie, dramatic low-angle tracking shot, wet reflective pavement, blurred city lights.",
+     "motion_prompt": "Jeno sprints toward the camera and turns into a narrow alley as the camera rapidly tracks backward.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "sedih",
+   "speed": 0.98,
+   "pause": 0.7,
+   "text": "Aku merasa dikhianati, apalagi semua orang mulai menuduhku sebagai dalang kekacauan yang terjadi di kota.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna standing alone in a metropolitan plaza, looking at a large glowing public display showing a recognizable image of Orna holding golden objects, no readable text, his expression shocked, dramatic over-the-shoulder composition.",
+     "motion_prompt": "Orna slowly looks up at the display as the camera moves from behind his shoulder to his side profile.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of Orna's sad cartoon face, bright eyes losing their confidence, messy dark brown hair, subtle golden reflections and cool blue shadows, emotional shallow depth of field.",
+     "motion_prompt": "Orna lowers his eyes and tightens his lips while the camera slowly pushes closer.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna walking alone along a long metropolitan street at night, towering skyscrapers and golden advertisements surrounding him, his shoulders lowered, wide rear tracking composition, cinematic blue and gold lighting.",
+     "motion_prompt": "Orna slowly walks away from the camera while the camera follows him from behind, gradually pulling higher.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Aku mengejar Jeno sampai ke museum benda ajaib, tempat dia akhirnya tertangkap basah sedang menyembunyikan sebuah kotak besar.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna running through a futuristic metropolitan street toward a monumental magical museum with enormous glass doors, black hoodie and light grey cargo pants, determined expression, dynamic wide-angle shot, dramatic nighttime lighting.",
+     "motion_prompt": "Orna runs toward the museum entrance as the camera tracks beside him with energetic handheld movement.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Jeno inside a magical museum, crouching beside a large dark storage box filled with original ordinary objects, golden artifacts scattered nearby, his green eyes looking anxiously toward the entrance, high-angle shot.",
+     "motion_prompt": "Jeno quickly opens the storage box and looks over his shoulder as the camera descends toward him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing in the museum entrance facing Jeno, who is crouching beside the open storage box, both characters clearly visible, dramatic symmetrical composition, glowing magical exhibits, strong contrasting blue and golden light.",
+     "motion_prompt": "Orna steps forward and points toward Jeno while Jeno freezes in surprise, camera rapidly dollies toward the confrontation.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.6,
+   "text": "Saat kubuka kotak itu, aku terkejut karena isinya bukan emas, melainkan benda-benda asli yang selama ini kuubah.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Close-up of Orna's blocky hands gripping the edges of a large dark wooden storage box, Jeno's black fingerless gloves visible on the opposite side, mysterious museum background, dramatic overhead lighting.",
+     "motion_prompt": "Orna slowly pulls the lid open while Jeno releases his grip, camera tilting downward into the box.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Top-down view inside a large storage box filled with ordinary restored objects, a worn toy, a small bicycle bell, a wooden music box, ordinary personal belongings and no gold, soft magical lighting, detailed object textures.",
+     "motion_prompt": "The camera slowly glides over the original objects inside the box, revealing each item.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna staring into the box with wide shocked eyes and slightly open mouth, Jeno standing quietly behind him with a sad expression, magical museum exhibits blurred in the background, emotional close-up.",
+     "motion_prompt": "Orna slowly raises his face toward Jeno while the camera shifts focus from the box to their expressions.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "sedih",
+   "speed": 0.95,
+   "pause": 0.8,
+   "text": "Jeno akhirnya menjelaskan bahwa setiap benda yang kuubah menjadi emas ternyata perlahan menghilangkan kebahagiaan pemiliknya.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Jeno standing face-to-face with Orna inside the magical museum, forest green hoodie, spiky sandy blonde hair, expressive green eyes, serious emotional expression, Orna listening in disbelief, medium two-shot, dramatic warm lighting.",
+     "motion_prompt": "Jeno slowly gestures toward the restored objects while Orna remains still, camera makes a gentle lateral movement.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. A small golden toy sitting on a museum pedestal, faint dark magical particles escaping from its reflective surface, blurred silhouette of Orna in the background, extreme close-up, eerie golden lighting.",
+     "motion_prompt": "Dark particles slowly rise from the golden toy while the camera rotates around its surface.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna looking down at his own glowing fingertips, his expression changing from confusion to fear, Jeno visible behind him watching sadly, museum interior with golden reflections and cinematic shallow depth of field.",
+     "motion_prompt": "Orna slowly turns his palm toward himself as the camera pushes toward his trembling fingers.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.9,
+   "text": "Dia selama ini mencuri emas itu untuk mengembalikan benda aslinya, karena dia tahu ada anak-anak yang kehilangan kenangan, keluarga yang kehilangan kebahagiaan, dan orang-orang yang mulai lupa rasanya bersyukur.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Jeno carefully placing an ordinary restored wooden toy on a small table inside the museum, his green eyes looking down sadly, forest green hoodie and black fingerless gloves clearly visible, close-up side angle, warm soft lighting.",
+     "motion_prompt": "Jeno gently sets down the toy and withdraws his hands as the camera follows the movement.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing beside Jeno in the museum, looking at a collection of ordinary restored objects arranged on a table, his bright cartoon eyes visibly saddened, medium over-the-shoulder composition, soft golden light.",
+     "motion_prompt": "Orna slowly reaches toward the objects but stops before touching them, camera gently pushes in.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Jeno sitting alone on a museum bench, holding a small restored wooden music box, Orna standing several steps away looking remorseful, dramatic wide composition, warm light illuminating the two characters against a dark museum background.",
+     "motion_prompt": "Jeno looks down at the music box while Orna slowly lowers his head, camera gradually pulls backward.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 1,
+   "text": "[sigh] Aku baru sadar Jeno sengaja membuatku terlihat seperti penjahat agar aku berhenti mengejar kekayaan sebelum kekuatanku menghancurkan diriku sendiri.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Extreme close-up of Orna's face with tears forming in his bright cartoon eyes, messy dark brown hair with one strand sticking up, black hoodie and silver chain necklace, Jeno softly blurred behind him, emotional dramatic lighting.",
+     "motion_prompt": "Orna closes his eyes briefly and exhales as the camera slowly pushes closer to his face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Jeno standing directly in front of Orna inside the magical museum, one hand placed gently on Orna's shoulder, worried green eyes and compassionate expression, Orna looking downward, intimate medium close-up, soft cinematic lighting.",
+     "motion_prompt": "Jeno gently squeezes Orna's shoulder while Orna slowly looks up, camera makes a subtle circular movement around them.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Orna and Jeno standing side by side in the dark museum, surrounded by ordinary restored objects, a single golden reflection between them, both looking at the objects with emotional expressions, dramatic rear three-quarter composition.",
+     "motion_prompt": "Orna takes a slow step toward Jeno as the camera rises behind both characters, revealing the museum.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 1.5,
+   "text": "Hari itu aku mengembalikan semua emas menjadi benda biasa, dan akhirnya mengerti bahwa aku memang bisa mengubah apa pun menjadi emas, tapi hanya sahabat sejati yang bisa mengingatkanku tentang sesuatu yang jauh lebih berharga daripada emas.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing in the middle of the golden metropolitan street, raising both hands as brilliant golden light surrounds him, golden cars and golden buildings visible everywhere, Jeno standing in the background watching with hope, epic wide low-angle composition.",
+     "motion_prompt": "Orna spreads his arms as a massive golden wave of magical energy expands across the street, camera rapidly pulls upward to follow the wave.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. A golden sports car transforming back into its original glossy black color, ordinary grey pavement reappearing beneath it, Orna standing nearby with glowing fingertips, dramatic side view, sparkling magical particles and vivid lighting.",
+     "motion_prompt": "Golden surfaces rapidly dissolve into their original materials while the camera sweeps across the restoring street.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna and Jeno standing together on an ordinary city sidewalk at sunset, Orna wearing his black star hoodie and Jeno wearing his forest green hoodie, both smiling gently, ordinary buildings and restored vehicles behind them, warm cinematic wide shot, peaceful atmosphere.",
+     "motion_prompt": "Orna turns toward Jeno and gives him a grateful smile, Jeno smiles back, camera slowly circles around them.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
