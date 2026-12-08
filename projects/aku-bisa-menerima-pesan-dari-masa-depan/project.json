@@ -340,7 +340,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Flow refused this generation: \"We noticed some unusual activity\" (nothing was charged). The rest of the queue was stopped. Let Flow rest for a while, make one generation by hand in the Flow window, an"
+     "note": "Signed in, but no project is open. Call flow_open_project with one of: Dec 08 - 15:52  edit  delete | Dec 08 - 15:43  edit  delete | Dec 08 - 14:33  edit  delete | Dec 08 - 17:52  edit  delete | Dec 0"
     }
    ]
   },
