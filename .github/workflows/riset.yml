@@ -1,0 +1,37 @@
+name: Riset gaya TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      jumlah:
+        description: "Video terpopuler per akun"
+        required: false
+        default: "6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-jobs
+  cancel-in-progress: false
+
+jobs:
+  riset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang ffmpeg, yt-dlp, faster-whisper
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U yt-dlp faster-whisper
+      - name: Riset
+        run: python3 tools/riset_tiktok.py "${{ github.event.inputs.jumlah || 6 }}" 30
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add riset
+          git diff --cached --quiet && exit 0
+          git commit -m "Riset gaya TikTok"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
