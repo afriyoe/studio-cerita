@@ -100,6 +100,16 @@ async function flow(method, args = {}) {
 // ---------- prompt ----------
 const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Every person anywhere in the shot, including people shown inside photographs, picture frames, paintings, mirrors and phone screens, is a blocky toy-like character in this same style; never realistic humans.";
 let masalahAkun = "";
+// Flow wajib punya proyek terbuka; kalau tidak (mis. habis login ulang), buat proyek baru dulu
+async function siapProyek(slug) {
+  try {
+    const st = await flow("status", { detailed: false });
+    if (st.flow && st.flow.signedIn && !st.flow.inProject) {
+      log("Flow belum membuka proyek, membuat proyek baru");
+      await flow("new_project", { name: `studio-cerita ${slug}`.slice(0, 60) });
+    }
+  } catch (e) { log("cek proyek Flow:", e.message); }
+}
 const SUDUT = ["atmospheric establishing shot of the place with no characters in it", "point-of-view shot of what the main character is looking at, main character not visible", "extreme close-up on the face reaction", "wide establishing shot of the whole place", "over-the-shoulder shot", "low angle shot looking up", "detail insert shot of the hands and the object", "high angle shot from above", "side profile tracking shot", "slow dolly-in medium shot"];
 const TANPA_DIALOG = "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.";
 function bersih(t) {
@@ -170,6 +180,7 @@ async function produksi(slug, req) {
   if (butuh.length) {
     await status(slug, "tokoh", `membuat gambar referensi ${butuh.length} karakter (gratis)`);
     const gaya = Object.values(refFiles)[0];
+    await siapProyek(slug);
     const g = await flow("generate", { project: `${slug}-tokoh`, parallel_images: true, ...(req.akun ? { account: req.akun } : {}),
       scenes: butuh.map((c) => ({ type: "image", aspect_ratio: "3:4", max_credits: 0,
         prompt: `Character reference sheet of ${c.name}: ${bersih(c.desc || "")}. Full body, front view, neutral standing pose, arms relaxed, plain light grey studio background, nothing else in the picture. ${GAYA}` +
@@ -212,6 +223,7 @@ async function produksi(slug, req) {
       }
     } catch (e) { log("cek antrean flow:", e.message); }
     if (scenes.length) {
+      await siapProyek(slug);
       const g = await flow("generate", { project: slug, scenes, ...(req.akun ? { account: req.akun } : {}) });
       g.jobs.forEach((j, i) => jobs.push({ id: j.id, shot: todo[i].id, done: false }));
     }
@@ -235,7 +247,7 @@ async function produksi(slug, req) {
           await status(slug, "klip", `${selesai}/${jobs.length} klip${ket} selesai`, { total: jobs.length, selesai, gagal });
         } else if (["failed", "cancelled", "canceled"].includes(r.status)) {
           j.done = true; gagal.push(j.shot);
-          if (/unusual activity|sign in|signed out|log ?in|captcha|verify/i.test(String(r.error || ""))) masalahAkun = String(r.error).slice(0, 160);
+          if (/unusual activity|no project is open|sign in|signed out|log ?in|captcha|verify/i.test(String(r.error || ""))) masalahAkun = String(r.error).slice(0, 160);
           await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot); s.status = "gagal"; s.note = String(r.error || "").slice(0, 200); }, `Produksi ${slug}: ${j.shot} gagal`);
         }
       }
