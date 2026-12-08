@@ -1108,6 +1108,28 @@
      "note": ""
     }
    ]
+  },
+  {
+   "id": "s22",
+   "mood": "tenang",
+   "speed": 1,
+   "pause": 0.5,
+   "text": "jika kamu suka bermain roblox, beli bobux di orna store di biyoo",
+   "shots": [
+    {
+     "id": "s22a",
+     "image_prompt": "",
+     "motion_prompt": "",
+     "model": "flow:omni-1.2-flash",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
   }
  ],
  "outputs": []
