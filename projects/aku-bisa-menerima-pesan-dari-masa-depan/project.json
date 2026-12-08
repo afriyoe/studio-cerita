@@ -339,8 +339,8 @@
      "weight": 1,
      "keyframe": "",
      "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "status": "gagal",
+     "note": "Stopped because Flow reported \"unusual activity\" on the job before this. Resolve it in the Flow window, then use flow_retry."
     }
    ]
   },
