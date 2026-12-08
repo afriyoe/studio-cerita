@@ -734,7 +734,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Could not open Flow's generation settings popover."
+     "note": "Flow did not finish processing the upload \"fm-6aaa6689-ref1.jpg\" within 90s."
     },
     {
      "id": "s14c",
