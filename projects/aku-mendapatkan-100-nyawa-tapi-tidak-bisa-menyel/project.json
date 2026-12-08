@@ -1,0 +1,817 @@
+{
+ "slug": "aku-mendapatkan-100-nyawa-tapi-tidak-bisa-menyel",
+ "title": "AKU MENDAPATKAN 100 NYAWA, TAPI TIDAK BISA MENYELAMATKAN SATU ORANG",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": "refs/orna.jpg"
+  },
+  {
+   "id": "kiko",
+   "name": "Kiko",
+   "desc": "Roblox-style small blocky boy child avatar, approximately 7 years old, small square head, short rectangular body, fluffy dark brown hair with soft messy bangs, oversized round expressive dark eyes, innocent flat cartoon face, red oversized hoodie, short grey trousers, tiny white sneakers, small glowing golden star-shaped pendant around his neck.",
+   "ref": ""
+  },
+  {
+   "id": "mira",
+   "name": "Mira",
+   "desc": "Roblox-style elegant blocky woman avatar, approximately 25 years old, square feminine face, long flowing white hair reaching her waist, glowing golden eyes, calm expression, pale blue flowing robe decorated with delicate glowing star patterns, translucent crystalline wings extending from her back, floating golden halo ring above her head.",
+   "ref": ""
+  },
+  {
+   "id": "ibu-orna",
+   "name": "Ibu Orna",
+   "desc": "Roblox-style blocky middle-aged woman avatar, approximately 38 years old, gentle square face, warm brown eyes, shoulder-length dark brown wavy hair, soft motherly smile, cream-colored long-sleeved blouse, dusty pink long skirt, simple white flats, thin golden bracelet on her left wrist, small silver star necklace.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-tt-tikanblok-7714705180134100242.json",
+  "idea_index": 4,
+  "judul": "AKU MENDAPATKAN 100 NYAWA, TAPI TIDAK BISA MENYELAMATKAN SATU ORANG"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Aku punya seratus nyawa, tapi ternyata setiap kali aku mati, seseorang di dunia nyata justru melupakan keberadaanku!",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna, a teenage blocky boy with messy dark brown hair and one sticking-up strand, bright cartoon eyes, oversized black hoodie with small white four-point star emblem, light grey cargo pants, chunky white sneakers with black soles and silver chain necklace, stands alone in a dark futuristic city street. A glowing counter-like cluster of 100 golden lights floats above his head, mysterious blue and red neon lighting, dramatic low-angle wide shot, cinematic depth of field.",
+     "motion_prompt": "Orna slowly looks up at the glowing lights as the camera pushes forward from a low angle, neon reflections flickering across the street.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Vertical 9:16 extreme close-up of Orna's shocked blocky cartoon face, messy dark brown hair, wide bright eyes reflecting a mysterious golden glow. Dark futuristic city blurred behind him, dramatic blue rim lighting and golden particles, cinematic Roblox 3D render.",
+     "motion_prompt": "Orna's eyes widen and his head slightly pulls backward while the camera rapidly zooms toward his face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox 3D render. Orna kneels on a futuristic city rooftop, looking at a glowing golden silhouette dissolving into hundreds of floating particles in the distance. Massive futuristic skyscrapers, deep blue night sky, dramatic wide shot from behind, emotional atmosphere.",
+     "motion_prompt": "Golden particles drift upward as Orna slowly reaches one hand toward them, camera pulls backward revealing the enormous city.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Awalnya, aku terbangun di sebuah kota futuristik yang mirip permainan Roblox, dengan angka seratus melayang tepat di atas kepalaku.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna lies unconscious on a glossy futuristic city plaza, wearing his consistent black hoodie, grey cargo pants, white sneakers and silver chain. Towering neon skyscrapers surround him, bright morning light, high-angle wide composition.",
+     "motion_prompt": "Orna slowly opens his eyes and raises his head while the camera descends toward him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Vertical 9:16 medium shot of Orna standing in the middle of an enormous futuristic Roblox city, looking confused at floating holographic structures and glowing elevated roads. Vibrant cyan and orange architecture, soft sunlight, cinematic perspective.",
+     "motion_prompt": "Orna slowly turns his head from left to right while the camera circles around him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02c",
+     "image_prompt": "Vertical 9:16 top-down cinematic shot of Orna examining his hands while one hundred tiny golden lights form a glowing circular pattern around his body on the futuristic pavement. Neon reflections, magical atmosphere, detailed smooth plastic materials.",
+     "motion_prompt": "The golden lights orbit around Orna as he raises both hands in disbelief, camera slowly rotates overhead.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.4,
+   "text": "Semua orang di sana cuma punya satu nyawa, tapi anehnya aku bisa jatuh, meledak, bahkan tertimpa bangunan tanpa benar-benar menghilang.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Vertical 9:16 wide Roblox-style 3D render of a futuristic survival arena. Several blocky citizens run through an obstacle course with dangerous mechanical traps. Orna stands in the foreground observing the arena, dramatic colorful lighting and cinematic depth.",
+     "motion_prompt": "Citizens run through the arena while Orna turns toward a sudden mechanical disturbance, camera pans rapidly across the environment.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Vertical 9:16 dramatic low-angle action frame. Orna is thrown backward by a powerful explosion inside a futuristic obstacle arena, orange fireball and glowing debris behind him, his black hoodie and grey cargo pants clearly visible, dynamic cinematic lighting.",
+     "motion_prompt": "Orna flies backward through the air as the explosion expands, camera shakes slightly and tracks his movement.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03c",
+     "image_prompt": "Vertical 9:16 close-up of Orna standing unharmed among scattered mechanical debris, staring at his own hands in disbelief. A faint golden protective aura surrounds his blocky body, futuristic arena blurred behind him.",
+     "motion_prompt": "Orna checks his arms and chest, then looks up as golden particles fade away, camera slowly pushes in.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Karena kekuatanku, aku mulai menyelamatkan penduduk dari berbagai arena berbahaya sampai seluruh kota menganggapku sebagai pahlawan.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Vertical 9:16 wide cinematic Roblox-style render. Orna stands heroically on a futuristic elevated bridge while a huge mechanical obstacle threatens a group of escaping citizens in the background. Bright neon city skyline, dramatic sunset, low-angle composition.",
+     "motion_prompt": "Orna runs toward the endangered citizens as the camera tracks him from behind.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Vertical 9:16 dynamic action shot of Orna jumping between collapsing platforms to reach a trapped blocky citizen. Futuristic arena suspended above a glowing abyss, bright energy trails, dramatic side-angle composition.",
+     "motion_prompt": "Orna leaps across the collapsing platforms and stretches his arm toward the trapped citizen, camera follows with a fast tracking movement.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04c",
+     "image_prompt": "Vertical 9:16 cinematic medium-wide shot of Orna standing among cheering blocky citizens in a futuristic city plaza. Orna smiles modestly, wearing his recognizable black hoodie and silver necklace, colorful confetti and glowing city lights.",
+     "motion_prompt": "Citizens raise their hands in celebration while Orna looks around shyly, camera slowly cranes upward.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.6,
+   "text": "Namun, setiap kali aku kehilangan satu nyawa, aku mendengar suara aneh seperti seseorang sedang menghapus namaku dari sebuah buku.",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Vertical 9:16 extreme close-up of Orna's head and shoulders as he looks upward at a fading golden light above him. His expression changes from confident to confused, dark futuristic background and subtle blue lighting.",
+     "motion_prompt": "The golden light flickers and disappears while Orna slowly raises his eyebrows, camera zooms into his eyes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Vertical 9:16 detailed cinematic close-up of Orna's hand reaching toward a floating open ancient book made of glowing blue crystal. Golden symbols dissolve from its pages into tiny particles, dark magical atmosphere, shallow depth of field.",
+     "motion_prompt": "Golden particles disappear from the pages as Orna's hand moves closer, camera tracks slowly across the book.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05c",
+     "image_prompt": "Vertical 9:16 over-the-shoulder shot of Orna standing alone in a deserted futuristic plaza at night. A distant golden silhouette vanishes into the darkness, long shadows and cold blue neon lighting.",
+     "motion_prompt": "Orna slowly turns toward the fading silhouette while the camera pulls away, making him appear increasingly isolated.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.7,
+   "text": "Suatu hari, seorang anak kecil bernama Kiko menghampiriku dan berkata bahwa angka di atas kepalaku bukan jumlah nyawa, melainkan jumlah kenangan yang tersisa.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Vertical 9:16 Roblox-style cinematic render. Kiko, a small blocky child with fluffy dark brown hair, oversized round eyes, red oversized hoodie, short grey trousers, tiny white sneakers and glowing star pendant, stands in front of Orna in a quiet futuristic alley. Medium two-character composition, warm golden lighting.",
+     "motion_prompt": "Kiko approaches Orna with small careful steps while Orna looks down at him, camera gently dollies closer.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Vertical 9:16 close-up of Kiko's oversized expressive eyes reflecting one hundred tiny golden lights. His fluffy dark brown hair frames his small square face, red hoodie visible, mysterious blue and gold lighting.",
+     "motion_prompt": "Kiko slowly raises his eyes toward Orna and points upward, camera pushes into his eyes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06c",
+     "image_prompt": "Vertical 9:16 medium close-up of Orna looking down at Kiko with a confused expression. Kiko stands beside him with his glowing star pendant illuminating both faces, futuristic city lights blurred behind them.",
+     "motion_prompt": "Kiko gestures toward the golden lights while Orna tilts his head in confusion, camera shifts focus between their faces.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.4,
+   "text": "Dia bilang setiap kali aku menggunakan satu nyawa, seseorang di dunia nyata akan melupakan satu kenangan tentang diriku.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Vertical 9:16 dramatic over-the-shoulder shot from behind Kiko as he points toward the glowing golden lights above Orna's head. Orna looks upward in disbelief, futuristic alley, cinematic golden bloom.",
+     "motion_prompt": "Kiko slowly raises his pointing finger while Orna follows the direction with his eyes, camera tilts upward.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Vertical 9:16 extreme close-up of one golden light above Orna's head breaking into glowing fragments, with Orna's worried face softly visible in the background. Magical particles, dark blue cinematic lighting.",
+     "motion_prompt": "The golden light cracks and dissolves into floating fragments, camera zooms tightly toward the breaking light.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07c",
+     "image_prompt": "Vertical 9:16 emotional cinematic composition. Orna stands in the foreground while a distant human-shaped golden memory silhouette fades behind him. Kiko watches silently beside Orna, futuristic alley illuminated by soft blue light.",
+     "motion_prompt": "The golden silhouette gradually disappears as Orna slowly reaches toward it, camera tracks backward.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Aku langsung teringat ibuku, lalu panik saat sadar mungkin sekarang beliau bahkan sudah tidak ingat siapa aku.",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Vertical 9:16 close-up of Orna's face, bright cartoon eyes suddenly filled with fear and sadness. His messy dark brown hair and silver chain are clearly visible, cold blue lighting and dark blurred background.",
+     "motion_prompt": "Orna's expression changes from confusion to panic, camera slowly zooms toward his trembling eyes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Vertical 9:16 cinematic memory scene showing Ibu Orna, a blocky 38-year-old woman with shoulder-length dark brown wavy hair, warm brown eyes, cream blouse, dusty pink long skirt, white flats and thin golden bracelet, smiling while standing in a cozy childhood home. Orna is visible as a younger-looking blocky boy wearing his recognizable black hoodie.",
+     "motion_prompt": "Ibu Orna gently turns toward young Orna with a warm smile, camera slowly moves closer to the pair.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08c",
+     "image_prompt": "Vertical 9:16 medium shot of Orna standing alone in the futuristic alley, holding his chest with one hand and staring at the ground. A faint warm golden memory glow reflects on his face, contrasting with the cold blue surroundings.",
+     "motion_prompt": "Orna lowers his head and takes a hesitant step backward, camera slowly circles around him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Aku mengikuti Kiko melewati hutan ajaib sampai kami menemukan sebuah pintu raksasa menuju ruang penyimpanan kenangan.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Vertical 9:16 wide cinematic Roblox-style render. Orna and Kiko stand at the entrance of an enormous enchanted forest with giant glowing trees, floating crystals and luminous blue flowers. Orna's black hoodie and Kiko's red hoodie create a strong visual contrast, magical twilight atmosphere.",
+     "motion_prompt": "Kiko points toward a distant glowing pathway as Orna begins following him, camera slowly pans toward the forest entrance.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Vertical 9:16 side-view medium shot of Orna and Kiko walking along a narrow magical forest path. Giant twisted trees with glowing roots surround them, tiny floating golden particles, rich saturated colors, cinematic depth of field.",
+     "motion_prompt": "Orna and Kiko walk forward between the trees while the camera tracks sideways, branches gently sway.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09c",
+     "image_prompt": "Vertical 9:16 dramatic low-angle wide shot of Orna and Kiko standing before an enormous ancient stone doorway hidden between glowing trees. The doorway has intricate star-shaped carvings and a bright golden center, magical forest atmosphere.",
+     "motion_prompt": "The giant doorway slowly illuminates as Kiko approaches it, camera cranes upward to reveal its immense height.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.6,
+   "text": "Di dalamnya, penjaga bernama Mira menunjukkan seratus cahaya kecil yang ternyata menyimpan kenangan orang-orang yang pernah kuselamatkan.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Vertical 9:16 Roblox-style fantasy 3D render. Orna and Kiko enter a vast mystical memory chamber filled with floating golden crystal spheres. Mira, an elegant blocky woman with long flowing white hair, glowing golden eyes, pale blue star-patterned robe, translucent crystal wings and floating golden halo, stands at the center. Grand wide establishing shot.",
+     "motion_prompt": "The camera glides forward through the floating crystal spheres as Mira turns toward Orna and Kiko.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Vertical 9:16 medium close-up of Mira raising one elegant hand toward a floating golden crystal sphere. Her white hair flows gently, golden eyes glow, translucent crystal wings shimmer, pale blue star-patterned robe illuminated by magical light.",
+     "motion_prompt": "Mira gently lifts her hand and a golden crystal sphere moves toward her palm, camera slowly pushes closer.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10c",
+     "image_prompt": "Vertical 9:16 over-the-shoulder view behind Orna and Kiko as Mira reveals a huge formation of one hundred glowing golden memory spheres suspended in the chamber. Each sphere contains a faint warm miniature scene, beautiful golden volumetric lighting.",
+     "motion_prompt": "The memory spheres slowly rotate and illuminate one by one while the camera rises to reveal their enormous number.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Aku melihat kenangan masa kecilku bersama ibu, saat beliau memelukku dan berjanji tidak akan pernah melupakanku.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Vertical 9:16 cinematic close-up of a floating golden crystal sphere showing a childhood memory of Ibu Orna, wearing a cream blouse and dusty pink skirt, gently holding young Orna's hands inside a cozy home. Warm sunlight streams through the window.",
+     "motion_prompt": "The memory sphere slowly rotates as Ibu Orna gently moves her hands around young Orna's hands, camera pushes closer.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Vertical 9:16 emotional medium shot of Ibu Orna kneeling and embracing young Orna inside a cozy childhood bedroom. Ibu Orna has shoulder-length dark brown wavy hair, cream blouse, dusty pink skirt and golden bracelet. Young Orna wears a black hoodie and grey cargo pants. Warm golden sunlight, cinematic depth.",
+     "motion_prompt": "Ibu Orna wraps her arms around young Orna while young Orna leans into her shoulder, camera gently circles the embrace.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11c",
+     "image_prompt": "Vertical 9:16 close-up of present-day Orna watching the memory sphere with tears forming in his bright cartoon eyes. Golden reflections illuminate his black hoodie and silver chain, dark magical chamber in the background.",
+     "motion_prompt": "Orna slowly raises his hand toward the sphere as a tear rolls down his cheek, camera gently zooms in.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Mira kemudian mengungkapkan bahwa seratus nyawa itu bukan hadiah, melainkan seratus kenangan yang dikorbankan orang-orang demi memberiku kesempatan hidup.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Vertical 9:16 dramatic medium-wide shot of Mira standing opposite Orna inside the enormous memory chamber. Mira's translucent crystal wings spread slightly while Orna looks devastated, hundreds of golden spheres floating between them.",
+     "motion_prompt": "Mira slowly lowers her hand as Orna looks from the spheres toward her, camera moves laterally between the characters.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Vertical 9:16 detailed close-up of several golden memory spheres, each containing tiny glowing silhouettes of different saved citizens and fragments of magical scenes. Their light connects through delicate golden energy threads, dark chamber background.",
+     "motion_prompt": "The spheres rotate slowly as thin golden energy threads pulse between them, camera tracks across the formation.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12c",
+     "image_prompt": "Vertical 9:16 dramatic low-angle shot of Orna standing beneath a gigantic column of golden light connecting all the memory spheres. His face shows shock and heartbreak, Mira stands in the distant background, cinematic magical bloom.",
+     "motion_prompt": "The golden energy column flashes brightly while Orna steps backward, camera rapidly pulls upward.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Tapi rahasia paling menyakitkan adalah Kiko sebenarnya diriku sendiri saat kecil, yang tersimpan dalam kenangan terakhir ibuku.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Vertical 9:16 emotional close-up of Kiko standing beside Orna inside the memory chamber. Kiko's fluffy dark brown hair, oversized round eyes, red hoodie and glowing star pendant are clearly visible. Orna looks at him with growing disbelief, warm golden light.",
+     "motion_prompt": "Kiko slowly looks up at Orna while his pendant begins glowing brighter, camera gently moves toward their faces.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Vertical 9:16 cinematic split-depth composition showing Kiko in the foreground and a floating childhood memory behind him where Ibu Orna lovingly embraces young Orna. Their matching dark brown hair and familiar facial features create a visual connection, magical golden atmosphere.",
+     "motion_prompt": "Kiko slowly turns toward the memory as the camera racks focus from his face to Ibu Orna embracing young Orna.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13c",
+     "image_prompt": "Vertical 9:16 intimate extreme close-up of Orna staring into Kiko's oversized eyes, both faces reflecting identical warm golden light. Kiko's glowing star pendant is visible between them, mystical background softly blurred.",
+     "motion_prompt": "Orna slowly reaches toward Kiko's face while Kiko remains still, camera moves closer until their eyes fill the frame.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Untuk mengembalikan semua kenangan itu, aku harus menghabiskan nyawa terakhirku, meskipun seluruh dunia akan melupakan bahwa aku pernah ada.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Vertical 9:16 wide cinematic shot of a gigantic golden energy core suspended in the center of the memory chamber. Orna stands before it with one hundred golden memory lights gradually converging around him, Mira and Kiko watching from behind.",
+     "motion_prompt": "The golden lights begin spiraling toward the core as Orna takes one determined step forward, camera pushes in.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Vertical 9:16 detailed close-up of Orna's right hand reaching toward a brilliant golden crystal button-like energy core. His black sleeve and silver chain partially visible, glowing magical particles surrounding his fingertips.",
+     "motion_prompt": "Orna's fingers slowly approach the glowing core while the energy pulses faster, camera tracks toward his hand.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14c",
+     "image_prompt": "Vertical 9:16 emotional low-angle medium shot of Orna standing before the golden core with a brave but tearful expression. Kiko stands behind him with frightened eyes, Mira watches silently, countless golden lights illuminate the chamber.",
+     "motion_prompt": "Orna closes his eyes and raises his hand toward the core, camera slowly circles to reveal Kiko behind him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "sedih",
+   "speed": 0.85,
+   "pause": 1.2,
+   "text": "[sigh] Aku tersenyum kepada Kiko, lalu membiarkan cahaya terakhir menelanku sambil berharap ibuku bisa mengingat kebahagiaannya kembali.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Vertical 9:16 cinematic close-up of Orna smiling sadly with his eyes closed, golden light illuminating his face and messy dark brown hair. His silver chain catches the light, dark magical chamber fading into a warm glowing background.",
+     "motion_prompt": "Orna takes a slow breath and forms a gentle smile, camera gradually pushes toward his face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Vertical 9:16 dramatic wide shot of Orna standing inside an enormous explosion of warm golden light as one hundred memory spheres release glowing particles around him. His black hoodie and grey cargo pants are silhouetted against the magical brilliance, cinematic volumetric rays.",
+     "motion_prompt": "Golden particles burst outward and spiral around Orna as the camera rapidly circles him, then slows as the light expands.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15c",
+     "image_prompt": "Vertical 9:16 emotional over-the-shoulder shot of Orna slowly dissolving into tiny golden particles inside the memory chamber. Kiko reaches toward him from the foreground, glowing star pendant shining brightly, golden light filling the frame.",
+     "motion_prompt": "Orna's body gradually dissolves from his feet upward while Kiko stretches both arms toward him, camera slowly moves closer.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "mood": "sedih",
+   "speed": 0.88,
+   "pause": 1.5,
+   "text": "Tepat sebelum tubuhku menghilang, Kiko memelukku erat dan berbisik, 'Semua orang mungkin akan melupakanmu, tapi aku tidak akan pernah melupakanmu, karena aku adalah bagian dari dirimu yang paling dicintai ibu.'",
+   "shots": [
+    {
+     "id": "s16a",
+     "image_prompt": "Vertical 9:16 intimate cinematic medium shot of Kiko tightly embracing Orna as Orna's body becomes translucent golden particles. Kiko wears his red hoodie and glowing star pendant, Orna wears his recognizable black hoodie, grey cargo pants and silver chain, magical golden chamber.",
+     "motion_prompt": "Kiko wraps both arms around Orna and presses his face against Orna's chest while golden particles float around them, camera gently moves closer.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s16b",
+     "image_prompt": "Vertical 9:16 extreme close-up of Kiko's emotional face resting against Orna's black hoodie. Kiko's oversized round eyes contain tears, his small glowing star pendant shines brightly, golden particles illuminate his fluffy dark brown hair.",
+     "motion_prompt": "Kiko closes his eyes and holds Orna tighter as a tear falls, camera slowly pushes into his expression.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s16c",
+     "image_prompt": "Vertical 9:16 final emotional wide shot. Kiko stands alone in a vast peaceful golden memory chamber, holding his glowing star pendant close to his chest. A faint golden silhouette resembling Orna appears behind him and dissolves into tiny stars, beautiful soft golden bloom, cinematic depth of field, bittersweet ending.",
+     "motion_prompt": "The golden silhouette slowly disappears into the air while Kiko looks upward and gently holds his pendant, camera pulls far backward into the glowing chamber before fading to white.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
