@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.7.0
+// @version      1.7.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -59,7 +59,7 @@
     return `Tulis naskah lengkap untuk ide cerita ini:\n${JSON.stringify(idea, null, 1)}\n\n` +
       `Aturan:\n- ${tokohText(tokoh)}\n- 14–16 kalimat narasi orang pertama dalam bahasa Indonesia lisan yang emosional, total ±220 kata (±90 detik dibacakan).\n` +
       `- Kalimat pertama adalah hook. Akhiri dengan twist/kalimat penutup yang membekas.\n` +
-      (PANDUAN ? `- Ikuti PANDUAN GAYA hasil riset video TikTok populer ini (hook, tempo, struktur, penutup):\n${PANDUAN}\n` : '') +
+      (PANDUAN ? `- Jadikan REFERENSI (bukan cetakan, jangan meniru kalimat/struktur) gaya video TikTok populer ini; pertahankan keunikan ide cerita ini:\n${PANDUAN}\n` : '') +
       `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.3–1.5 detik (jeda sesudah kalimat).\n` +
       `- Boleh memakai tag suara di awal kalimat seperlunya (maksimal 3): [sigh], [laughter], [surprise-oh], [surprise-ah].\n` +
       `- "characters": SEMUA orang yang tampil walau sebentar atau hanya di dalam foto/lukisan/layar (mis. ayah, ibu, kakek, adik), masing-masing dengan "name" unik yang pendek (contoh: "Ayah", "Ibu", "Kakek Darma") dan "desc" berupa deskripsi visual avatar blok dalam bahasa Inggris yang sangat spesifik (umur, bentuk wajah, rambut, warna & model pakaian, aksesori). Deskripsi ini dipakai untuk membuat gambar referensi supaya tokoh selalu identik.\n\n` +
@@ -80,7 +80,7 @@
       `Tiap shot dalam satu kalimat harus beda jelas: sudut kamera (wide, medium, close-up wajah, detail tangan/benda, low angle, over-the-shoulder, top-down), subjek, atau aksi — seperti potongan film.\n` +
       `JANGAN semua shot tentang tokoh utama. Campur jenis shot seperti film: (1) suasana/establishing (tempat, langit, cuaca, kota, ruangan kosong, tanpa tokoh), (2) tokoh pendukung dan reaksi mereka, (3) POV: apa yang dilihat tokoh utama (benda, pintu, layar, orang di kejauhan; tokoh utama tidak tampil), (4) detail benda penting (insert), (5) tokoh utama. Kira-kira hanya 40–50% shot yang menampilkan tokoh utama. Untuk shot tanpa tokoh, jangan sebut nama tokoh di prompt.\n` +
       `Tambahkan "jenis" pada tiap shot: "suasana" | "pendukung" | "pov" | "detail" | "utama".\n` +
-      (PANDUAN ? `\nPANDUAN GAYA dari riset video TikTok populer (ikuti):\n${PANDUAN}\n` : '') + `\n` +
+      (PANDUAN ? `\nREFERENSI GAYA VISUAL dari riset video TikTok populer (ikuti tempo & variasi shot-nya):\n${PANDUAN}\n` : '') + `\n` +
       'Balas HANYA satu blok ```json tanpa teks lain:\n' +
       `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","aksi":false,"seconds":4,"jenis":"suasana"}]}]}`;
   }

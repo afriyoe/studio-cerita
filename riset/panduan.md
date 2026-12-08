@@ -1,7 +1,9 @@
 # Panduan gaya cerita (hasil riset @tikanblok, 6 video terpopuler 1,2–4 juta tayangan)
 
+**Ini REFERENSI, bukan cetakan.** Ambil prinsipnya (hook kuat, dunia/tokoh yang hidup, humor, potongan cepat, shot bervariasi), tapi ide, premis, kalimat pembuka, dan struktur cerita harus orisinal dan beragam. Jangan meniru cerita, kalimat, atau pola "Di dunia ini…" di setiap video; variasikan jenis hook (pertanyaan, pengakuan, kejadian mendadak, fakta aneh, dialog, aturan dunia). Bagian **visual (tempo & variasi shot)** boleh diikuti lebih ketat.
+
 ## Pola cerita yang terbukti viral
-- **Hook = aturan dunia yang absurd** di kalimat pertama: "Di dunia ini, …" (kota di dalam kolam bola raksasa; semua orang wajib melompat tiap 9 detik; air terjun mengalir ke atas; matahari padam 7 hari tiap 100 tahun; kekuatan orang yang meninggal pindah ke anak terdekat).
+- Hook yang sering dipakai mereka: **aturan dunia yang absurd** di kalimat pertama (salah satu pilihan saja, bukan wajib): "Di dunia ini, …" (kota di dalam kolam bola raksasa; semua orang wajib melompat tiap 9 detik; air terjun mengalir ke atas; matahari padam 7 hari tiap 100 tahun; kekuatan orang yang meninggal pindah ke anak terdekat).
 - **5–8 kalimat pertama = pamer dunia**, belum ada konflik. Tiap kalimat satu contoh lucu/konkret bagaimana orang hidup dengan aturan itu (ayah berenang ke kantor sambil mengangkat tas, tukang pos melempar surat antar atap, pengantin harus melompat, bayi pakai pelampung, ramalan cuaca "hujan bola api").
 - **Tokoh pendukung lucu yang berulang**: paman/kakek dengan kebiasaan konyol ("topi pamanku terbang tahun 1999, sampai sekarang dia masih kesal", "pamanku punya 60 sweater"). Muncul lagi di akhir sebagai callback.
 - **Tokoh utama baru memperkenalkan diri setelah dunia jelas** ("Namaku …"), lalu ada **pemicu**: kejadian mendadak yang mengubah hidupnya (gadis jatuh dari langit, namaku terpilih undian, aku menjatuhkan barang ke kolam).
