@@ -1,14 +1,5 @@
 {
- "tahap": "klip",
- "pesan": "12/64 klip tambahan selesai",
- "updated": "2026-12-08T07:37:27.782Z",
- "total": 64,
- "selesai": 12,
- "gagal": [
-  "s02c",
-  "s03c",
-  "s04a",
-  "s05c",
-  "s06a"
- ]
+ "tahap": "rakit",
+ "pesan": "merakit video (GitHub Action)",
+ "updated": "2026-12-08T07:40:17.695Z"
 }
