@@ -54,10 +54,10 @@
      "jenis": "detail",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Refusing to rename \"aku-mendapatkan-100-nyawa-tapi-tidak-bisa-menyel-scene-49\" to \"aku-bisa-menerima-pesan-dari-masa-depan-scene-01\": that title was given by this tool to an earlier asset, so this is "
+     "keyframe": "media/keyframes/s01a.jpg",
+     "clip": "media/clips/s01a.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     },
     {
      "id": "s01b",
