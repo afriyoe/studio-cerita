@@ -22,14 +22,15 @@ P(D, "Rumput", V(1200,1,1200), CF(0,-0.5,0), C(96,170,82), Enum.Material.Grass)
 local L = game:GetService("Lighting")
 L.ClockTime = 9.5 L.Brightness = 3 L.GlobalShadows = true L.OutdoorAmbient = C(150,150,160)
 L.EnvironmentDiffuseScale = 1 L.EnvironmentSpecularScale = 1
+local FX = {}
 for _,n in ipairs({"Atmosphere","BloomEffect","ColorCorrectionEffect","SunRaysEffect","DepthOfFieldEffect"}) do
-	local e = L:FindFirstChildOfClass(n) or Instance.new(n) e.Parent = L
+	local e = L:FindFirstChildOfClass(n) or Instance.new(n) e.Parent = L FX[n] = e
 end
-L.Atmosphere.Density = 0.3 L.Atmosphere.Haze = 1.2 L.Atmosphere.Color = C(199,220,255)
-L.BloomEffect.Intensity = 0.6 L.BloomEffect.Size = 30 L.BloomEffect.Threshold = 1.6
-L.ColorCorrectionEffect.Saturation = 0.25 L.ColorCorrectionEffect.Contrast = 0.12
-L.SunRaysEffect.Intensity = 0.05
-L.DepthOfFieldEffect.Enabled = false
+FX.Atmosphere.Density = 0.3 FX.Atmosphere.Haze = 1.2 FX.Atmosphere.Color = C(199,220,255)
+FX.BloomEffect.Intensity = 0.6 FX.BloomEffect.Size = 30 FX.BloomEffect.Threshold = 1.6
+FX.ColorCorrectionEffect.Saturation = 0.25 FX.ColorCorrectionEffect.Contrast = 0.12
+FX.SunRaysEffect.Intensity = 0.05
+FX.DepthOfFieldEffect.Enabled = false
 
 -- ===== A. SEKOLAH (luar + halaman) =====
 local A = F("A_Sekolah")
