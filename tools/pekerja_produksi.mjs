@@ -99,6 +99,7 @@ async function flow(method, args = {}) {
 
 // ---------- prompt ----------
 const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Every person anywhere in the shot, including people shown inside photographs, picture frames, paintings, mirrors and phone screens, is a blocky toy-like character in this same style; never realistic humans.";
+let masalahAkun = "";
 const SUDUT = ["atmospheric establishing shot of the place with no characters in it", "point-of-view shot of what the main character is looking at, main character not visible", "extreme close-up on the face reaction", "wide establishing shot of the whole place", "over-the-shoulder shot", "low angle shot looking up", "detail insert shot of the hands and the object", "high angle shot from above", "side profile tracking shot", "slow dolly-in medium shot"];
 const TANPA_DIALOG = "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.";
 function bersih(t) {
@@ -234,6 +235,7 @@ async function produksi(slug, req) {
           await status(slug, "klip", `${selesai}/${jobs.length} klip${ket} selesai`, { total: jobs.length, selesai, gagal });
         } else if (["failed", "cancelled", "canceled"].includes(r.status)) {
           j.done = true; gagal.push(j.shot);
+          if (/unusual activity|sign in|signed out|log ?in|captcha|verify/i.test(String(r.error || ""))) masalahAkun = String(r.error).slice(0, 160);
           await ubahProyek(slug, (d) => { const s = d.scenes.flatMap((x) => x.shots).find((x) => x.id === j.shot); s.status = "gagal"; s.note = String(r.error || "").slice(0, 200); }, `Produksi ${slug}: ${j.shot} gagal`);
         }
       }
@@ -263,7 +265,16 @@ async function produksi(slug, req) {
     await buatKlip(p, " tambahan");
   }
 
-  // 4. rakit
+  // 4. rakit — jangan rakit kalau banyak klip gagal (mis. Flow minta login/verifikasi ulang)
+  {
+    const d = (await ghJson(`projects/${slug}/project.json`)).data;
+    const sh = d.scenes.flatMap((x) => x.shots).filter((x) => x.status !== "dilewati");
+    const kosong = sh.filter((x) => !x.clip).length;
+    if (masalahAkun || kosong > sh.length * 0.15) {
+      const akun = masalahAkun; masalahAkun = "";
+      throw new Error(`${kosong}/${sh.length} klip belum jadi${akun ? ` (Flow: ${akun})` : ""}. Kemungkinan Flow minta login/verifikasi ulang: selesaikan di jendela Chrome Flow, lalu klik "Mulai produksi" lagi (klip yang sudah jadi tidak dibuat ulang).`);
+    }
+  }
   await status(slug, "rakit", "merakit video (GitHub Action)");
   const sebelum = JSON.stringify((await ghJson(`projects/${slug}/project.json`)).data.outputs || []);
   await ghPut(`projects/${slug}/rakit.request.json`, JSON.stringify({ requested: now() }), `Minta rakit ${slug} (produksi)`);
