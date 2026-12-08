@@ -251,10 +251,10 @@
      "seconds": 8,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": ""
+     "keyframe": "media/keyframes/s05a.jpg",
+     "clip": "media/clips/s05a.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     },
     {
      "id": "s05b",
