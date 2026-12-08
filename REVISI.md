@@ -39,3 +39,9 @@ Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna 
 - Storyboard **tidak lagi selalu 2 shot per kalimat**. Jumlahnya mengikuti narasi (±8 dtk per shot).
 
 - 8 Des: klip Flow dibuat **bersamaan** dengan narasi. Durasi awal diperkirakan dari teks (±0,056 dtk/huruf @1.2); setelah narasi jadi, kalimat yang kurang cukup **ditambah shot di akhir**. Action narasi tidak lagi menyimpan project.json (hindari bentrok).
+
+## Revisi 8 Des (setelah video "Foto keluarga")
+15. **Karakter identik:** semua orang yang tampil (termasuk di dalam foto/bingkai/layar) wajib jadi karakter bernama di `characters`. Sebelum klip, pekerja membuat **gambar referensi tiap karakter** (gambar Flow, gratis) → `media/refs/<id>.jpg`, lalu dipakai sebagai reference_images di setiap shot yang menyebut namanya (maks 3, Orna duluan).
+16. **Shot maksimal 4 detik**, sebanyak mungkin potongan/transisi (storyboard 3–4 shot per kalimat, 45–60 shot). Semua shot storyboard dipakai; kalimat panjang ditambah shot dengan sudut kamera berbeda. Klip PakFlow 8 dtk dipotong 4 dtk.
+17. **Kecepatan narasi 1.3×.**
+18. Kredit tidak masalah (PakFlow ±60/klip, ±2.700–3.600 per video).

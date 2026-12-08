@@ -70,7 +70,7 @@ def main(pdir, voice=None):
     vcfg = proj.setdefault("voice", {})
     # urutan: argumen > setelan proyek (voice.edge_voice / voice.kecepatan) > config.json suara > bawaan
     voice = voice or vcfg.get("edge_voice") or su.get("edge_voice") or "id-ID-GadisNeural"
-    base = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.2)
+    base = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.3)
     tetap = vcfg.get("kecepatan_tetap", su.get("kecepatan_tetap", True))  # True: semua kalimat sama cepat
     out_wav = os.path.join(pdir, vcfg.get("audio", "audio/vo.wav"))
     out_tim = os.path.join(pdir, vcfg.get("timing", "audio/timing.json"))

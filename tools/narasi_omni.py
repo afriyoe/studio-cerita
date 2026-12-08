@@ -37,7 +37,7 @@ def main(pdir):
         sys.exit("Belum ada suara narator. Pilih dulu di dashboard → Suara.")
     # suara contoh sudah direkam dengan kecepatan tertentu (kandidat: 1.2); kloning meniru tempo itu,
     # jadi kecepatan tambahan = target / kecepatan rekaman contoh
-    target = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.2)
+    target = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.3)
     ref_kec = float(vcfg.get("ref_kecepatan") or su.get("ref_kecepatan") or 1.0)
     speed = target / ref_kec
     out_wav = os.path.join(pdir, vcfg.get("audio", "audio/vo.wav"))

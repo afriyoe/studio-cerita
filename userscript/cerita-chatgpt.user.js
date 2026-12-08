@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.4.0
+// @version      1.5.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -50,23 +50,24 @@
       `- Kalimat pertama adalah hook. Akhiri dengan twist/kalimat penutup yang membekas.\n` +
       `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.3–1.5 detik (jeda sesudah kalimat).\n` +
       `- Boleh memakai tag suara di awal kalimat seperlunya (maksimal 3): [sigh], [laughter], [surprise-oh], [surprise-ah].\n` +
-      `- "characters": semua tokoh yang tampil, dengan "desc" berupa deskripsi visual avatar blok dalam bahasa Inggris (rambut, pakaian, warna) yang konsisten.\n\n` +
+      `- "characters": SEMUA orang yang tampil walau sebentar atau hanya di dalam foto/lukisan/layar (mis. ayah, ibu, kakek, adik), masing-masing dengan "name" unik yang pendek (contoh: "Ayah", "Ibu", "Kakek Darma") dan "desc" berupa deskripsi visual avatar blok dalam bahasa Inggris yang sangat spesifik (umur, bentuk wajah, rambut, warna & model pakaian, aksesori). Deskripsi ini dipakai untuk membuat gambar referensi supaya tokoh selalu identik.\n\n` +
       'Balas HANYA satu blok ```json tanpa teks lain:\n' +
       `{"title":"","slug":"huruf-kecil-pakai-tanda-minus","characters":[{"id":"","name":"","desc":""}],"scenes":[{"id":"s01","mood":"tenang","speed":0.95,"pause":0.5,"text":""}]}`;
   }
 
   function promptStoryboard(style, tokoh) {
     const t = tokoh || { nama: 'Orna' };
-    return `Sekarang buat storyboard untuk naskah tadi. Untuk SETIAP kalimat buat 2–3 shot (total 30–36 shot; tiap shot tampil ±2,5–3 detik).\n` +
+    return `Sekarang buat storyboard untuk naskah tadi. Untuk SETIAP kalimat buat 3–4 shot berbeda (total 45–60 shot; tiap shot tampil ±2–4 detik, MAKSIMAL 4 detik). Makin banyak potongan dan transisi makin bagus, jangan monoton.\n` +
       `Gaya visual seluruh video: ${style}\n` +
       `Tokoh utama bernama ${t.nama}` + (t.visual_en ? `, penampilannya selalu: ${t.visual_en}` : '') + `. Tulis namanya ("${t.nama}") di image_prompt setiap shot tempat ia tampil.\n` +
       `Tiap shot berisi:\n- "image_prompt": bahasa Inggris, deskripsi SATU frame vertikal 9:16 (subjek, latar, cahaya, sudut kamera). Sebut nama tokoh persis seperti di "characters" bila tampil.\n` +
       `- "motion_prompt": bahasa Inggris, gerakan subjek + gerakan kamera selama klip.\n` +
       `- "aksi": true hanya untuk shot dengan aksi atau efek besar (maksimal 8 shot), selain itu false.\n` +
-      `- "seconds": 5 (boleh 6–8 hanya bila gerakannya memang panjang; klip dibuat di OpenArt, makin panjang makin mahal).\n` +
-      `Variasikan sudut kamera (wide, medium, close-up, low angle, over-the-shoulder, top-down) agar tidak monoton.\n\n` +
+      `- "seconds": 4.\n` +
+      `- Setiap orang yang tampil (termasuk di dalam foto, bingkai, lukisan, layar HP) WAJIB disebut dengan "name" persis seperti di "characters", jangan pakai sebutan umum seperti "family members" atau "a man".\n` +
+      `Tiap shot dalam satu kalimat harus beda jelas: sudut kamera (wide, medium, close-up wajah, detail tangan/benda, low angle, over-the-shoulder, top-down), subjek, atau aksi — seperti potongan film.\n\n` +
       'Balas HANYA satu blok ```json tanpa teks lain:\n' +
-      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","aksi":false,"seconds":5}]}]}`;
+      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","aksi":false,"seconds":4}]}]}`;
   }
 
   function extractJSON(text) {
@@ -93,11 +94,11 @@
       const id = 's' + String(i + 1).padStart(2, '0');
       const raw = byScene[sc.id] || byScene[id] || [];
       const shots = (raw.length ? raw : [{ image_prompt: sc.text, motion_prompt: 'slow camera push-in', seconds: 5 }])
-        .slice(0, 4).map((s, k) => {
+        .slice(0, 8).map((s, k) => {
           // model OpenArt: shot aksi pakai MiniMax H3 Swift, lainnya Vivix W1 (bisa diganti di dashboard)
           const model = (s.aksi === true || s.model === 'omni') ? 'minimax-h3-swift' : 'vivix-w1';
-          const sec = Math.min(8, Math.max(5, Math.round(Number(s.seconds) || 5)));
-          return { id: id + 'abcd'[k], image_prompt: String(s.image_prompt || ''), motion_prompt: String(s.motion_prompt || ''), model, seconds: sec, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' };
+          const sec = Math.min(8, Math.max(3, Math.round(Number(s.seconds) || 4)));
+          return { id: id + 'abcdefgh'[k], image_prompt: String(s.image_prompt || ''), motion_prompt: String(s.motion_prompt || ''), model, seconds: sec, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' };
         });
       return { id, mood: MOODS.includes(sc.mood) ? sc.mood : 'tenang', speed: Math.min(1.2, Math.max(0.8, Number(sc.speed) || 1)),
         pause: Math.min(2, Math.max(0.2, Number(sc.pause) || 0.5)), text: String(sc.text || ''), shots };

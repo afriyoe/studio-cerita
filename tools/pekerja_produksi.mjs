@@ -92,14 +92,16 @@ async function flow(method, args = {}) {
 
 // ---------- prompt ----------
 const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Every person anywhere in the shot, including people shown inside photographs, picture frames, paintings, mirrors and phone screens, is a blocky toy-like character in this same style; never realistic humans.";
+const SUDUT = ["extreme close-up on the face reaction", "wide establishing shot of the whole place", "over-the-shoulder shot", "low angle shot looking up", "detail insert shot of the hands and the object", "high angle shot from above", "side profile tracking shot", "slow dolly-in medium shot"];
 const TANPA_DIALOG = "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.";
 function bersih(t) {
   t = t.replace(/^Vertical 9:16[^.]*\.\s*/i, "").replace(/Roblox-style 3D game render\.?/gi, "")
     .replace(/Roblox[- ]style/gi, "blocky").replace(/\bRoblox\b/gi, "blocky").replace(/\bavatar\b/gi, "character");
   return t.replace(/\s+/g, " ").trim();
 }
-async function refLokal(repoPath) {
-  const f = join(HOME, "refs", repoPath.split("/").pop());
+async function refLokal(repoPath, sub = "") {
+  mkdirSync(join(HOME, "refs", sub), { recursive: true });
+  const f = join(HOME, "refs", sub, repoPath.split("/").pop());
   if (!existsSync(f)) writeFileSync(f, await ghRaw(repoPath));
   return f;
 }
@@ -109,7 +111,7 @@ async function produksi(slug, req) {
   const conf = (await ghJson("config.json")).data || {};
   const pek = req.pekerja || "flow-360";            // flow-360 | flow-720 | pakflow
   const pakflow = pek === "pakflow";
-  const maxLen = pakflow ? 8 : 8;                    // detik per shot (Veo PakFlow tetap 8)
+  const maxLen = 4;                                  // tiap shot tampil maks 4 detik (banyak potongan = tidak monoton); klip PakFlow 8 dtk dipotong
   let { data: p } = await ghJson(`projects/${slug}/project.json`);
 
   // 1. narasi (jalan di GitHub Action) — klip TIDAK menunggu narasi, dibuat bersamaan
@@ -123,25 +125,27 @@ async function produksi(slug, req) {
       await ghPut(`projects/${slug}/audio/narasi.request.json`, JSON.stringify({ voice: req.suara || "omnivoice", requested: now() }), `Minta narasi ${slug} (produksi)`);
   }
   // perkiraan durasi dari panjang teks (±0,056 dtk/huruf di kecepatan 1.2) bila narasi belum ada
-  const kira = () => p.scenes.map((sc) => { const d = sc.text.length * 0.056 + (sc.pause ?? 0.4); return [0, d, d]; });
+  const kira = () => p.scenes.map((sc) => { const d = sc.text.length * 0.056 * 1.2 / (Number(p.voice?.kecepatan) || Number(conf.suara?.kecepatan) || 1.3) + (sc.pause ?? 0.4); return [0, d, d]; });
 
   // 2. atur shot: jumlah & durasi mengikuti panjang kalimat (klip tidak boleh diulang)
   //    tambahSaja=true: hanya menambah shot di akhir kalimat yang kurang, shot lain tidak diubah
   const aturShot = (spans, tambahSaja, pesan) => ubahProyek(slug, (d) => {
     d.scenes.forEach((sc, i) => {
       const [a, , c] = spans[i]; const span = c - a;
-      const n = Math.max(1, Math.ceil(span / (maxLen * 1.15)));   // klip boleh diperlambat sedikit (≤15%) supaya tidak perlu klip baru hanya untuk sisa 1 detik
+      const aktif0 = sc.shots.filter((s) => s.status !== "dilewati").length;
+      const n = Math.max(1, Math.ceil(span / maxLen), aktif0);   // semua shot storyboard dipakai; tambah bila ada shot > 4 dtk
       const aktif = sc.shots.filter((s) => s.status !== "dilewati");
       while (aktif.length < n) {           // tambah scene baru di akhir dengan sudut kamera lain
         const last = aktif[aktif.length - 1] || sc.shots[0];
+        const sudut = SUDUT[(sc.shots.length + i) % SUDUT.length];
         const ns = { ...last, id: `${sc.id}${String.fromCharCode(97 + sc.shots.length)}`, clip: "", keyframe: "", status: "menunggu", note: "scene tambahan",
-          seconds: pakflow ? 8 : (last.seconds || 8),
-          motion_prompt: last.motion_prompt.replace(/ Continue the moment from a different camera angle\./g, "") + " Continue the moment from a different camera angle." };
+          seconds: pakflow ? 8 : (last.seconds || 4),
+          motion_prompt: last.motion_prompt.replace(/ (Continue the moment|Same moment)[^.]*\./g, "") + ` Same moment, new shot: ${sudut}.` };
         sc.shots.push(ns); aktif.push(ns);
       }
       if (tambahSaja) return;
       aktif.slice(n).forEach((s) => { if (!s.clip) { s.status = "dilewati"; s.note = "tidak perlu (kalimat pendek)"; } });
-      const dur = Math.min(15, Math.max(3, Math.ceil(span / n + 0.5)));
+      const dur = Math.min(15, Math.max(3, Math.ceil(span / n + 1)));
       aktif.slice(0, n).forEach((s) => { s.seconds = pakflow ? 8 : dur; if (req.ulang_klip) { s.clip = ""; s.status = "menunggu"; } });
     });
   }, pesan);
@@ -150,6 +154,30 @@ async function produksi(slug, req) {
   const ref = conf.flow?.referensi_tokoh || { Orna: "refs/orna.jpg" };
   const refFiles = {};
   for (const [nama, path] of Object.entries(ref)) refFiles[nama] = await refLokal(String(path).split(" ")[0]);
+  // 0. gambar referensi tiap karakter dibuat dulu (gratis di Flow) supaya wajah/baju selalu sama di semua shot
+  const butuh = (p.characters || []).filter((c) => c.name && !refFiles[c.name] && !c.ref);
+  for (const c of p.characters || []) if (c.ref && !refFiles[c.name]) {
+    try { refFiles[c.name] = await refLokal(c.ref.startsWith("refs/") ? c.ref : `projects/${slug}/${c.ref}`, slug); } catch (e) { log(`ref ${c.name}:`, e.message); }
+  }
+  if (butuh.length) {
+    await status(slug, "tokoh", `membuat gambar referensi ${butuh.length} karakter (gratis)`);
+    const gaya = Object.values(refFiles)[0];
+    const g = await flow("generate", { project: `${slug}-tokoh`, parallel_images: true, ...(req.akun ? { account: req.akun } : {}),
+      scenes: butuh.map((c) => ({ type: "image", aspect_ratio: "3:4", max_credits: 0,
+        prompt: `Character reference sheet of ${c.name}: ${bersih(c.desc || "")}. Full body, front view, neutral standing pose, arms relaxed, plain light grey studio background, nothing else in the picture. ${GAYA}` +
+          (gaya ? " Same blocky 3D art style, proportions and render quality as the reference image, but this is a different character with their own face, hair and clothes." : ""),
+        ...(gaya ? { reference_images: [gaya] } : {}) })) });
+    const w = await flow("wait", { job_ids: g.jobs.map((j) => j.id), timeout_seconds: 900 });
+    for (const [i, j] of g.jobs.entries()) {
+      const r = w.jobs.find((x) => x.id === j.id); const c = butuh[i];
+      const file = r?.status === "done" && (r.files || []).find((x) => /\.(jpe?g|png|webp)$/i.test(x));
+      if (!file) { log(`gambar referensi ${c.name} gagal: ${r?.error || r?.status}`); continue; }
+      const ext = file.split(".").pop().toLowerCase(), rel = `media/refs/${c.id || c.name.toLowerCase().replace(/\W+/g, "-")}.${ext}`;
+      await ghPut(`projects/${slug}/${rel}`, readFileSync(file), `Referensi karakter ${c.name}`);
+      refFiles[c.name] = file;
+      p = await ubahProyek(slug, (d) => { const x = d.characters.find((y) => y.name === c.name); if (x) x.ref = rel; }, `Produksi ${slug}: referensi ${c.name}`);
+    }
+  }
   const buatKlip = async (p, ket) => {
   const todo = p.scenes.flatMap((sc) => sc.shots).filter((s) => s.status !== "dilewati" && !s.clip);
   if (todo.length) {
@@ -158,7 +186,7 @@ async function produksi(slug, req) {
     await status(slug, "klip", `${todo.length} klip${ket} di Google Flow (±${kredit} kredit)`, { total: todo.length, selesai: 0 });
     const scenes = todo.map((s) => {
       const teks = `${s.motion_prompt} ${bersih(s.image_prompt)}`;
-      const tokoh = Object.keys(refFiles).filter((n) => new RegExp(`\\b${n}\\b`, "i").test(teks));
+      const tokoh = Object.keys(refFiles).filter((n) => new RegExp(`\\b(${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${n.includes(" ") ? "|" + n.split(" ").pop() : ""})\\b`, "i").test(teks));
       const sc = { prompt: `${teks} ${GAYA} ${TANPA_DIALOG}` + (tokoh.length ? ` ${tokoh.join(" and ")} match the reference image exactly.` : ""),
         aspect_ratio: p.aspect === "16:9" ? "16:9" : "9:16", max_credits: pakflow ? 60 : 20 };
       if (!pakflow) Object.assign(sc, { model: "Omni 1.2 Flash", resolution: pek === "flow-720" ? "720p" : "360p", duration: s.seconds || 4 });
