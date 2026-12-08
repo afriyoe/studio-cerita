@@ -136,7 +136,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Stopped because Flow reported \"unusual activity\" on the job before this. Resolve it in the Flow window, then use flow_retry."
+     "note": "Flow failed this generation 2 time(s) (\"Flow is experiencing high demand. Please try again later.\"). Nothing was charged. Try again later or reword the prompt."
     }
    ]
   },
