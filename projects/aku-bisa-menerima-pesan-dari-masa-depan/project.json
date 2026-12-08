@@ -391,7 +391,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Stopped because Flow reported \"unusual activity\" on the job before this. Resolve it in the Flow window, then use flow_retry."
+     "note": "Signed in, but no project is open. Call flow_open_project with one of: Dec 08 - 15:52  edit  delete | Dec 08 - 15:43  edit  delete | Dec 08 - 14:33  edit  delete | Dec 08 - 17:52  edit  delete | Dec 0"
     }
    ]
   },
