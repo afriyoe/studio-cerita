@@ -818,10 +818,10 @@
      "seconds": 8,
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "menunggu",
-     "note": "scene tambahan"
+     "keyframe": "media/keyframes/s16d.jpg",
+     "clip": "media/clips/s16d.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     }
    ]
   }
