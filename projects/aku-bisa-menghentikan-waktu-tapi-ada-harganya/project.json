@@ -1,0 +1,568 @@
+{
+ "slug": "aku-bisa-menghentikan-waktu-tapi-ada-harganya",
+ "title": "AKU BISA MENGHENTIKAN WAKTU, TAPI ADA HARGANYA",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": "refs/orna.jpg"
+  },
+  {
+   "id": "raviel",
+   "name": "Raviel",
+   "desc": "Roblox-style blocky young man avatar with a slightly taller classic blocky body, square head, rectangular torso, block arms and legs, neat black hair, tired gentle eyes, beige long coat, dark trousers, dark shoes, and a silver wristwatch glowing with golden particles.",
+   "ref": ""
+  },
+  {
+   "id": "penduduk",
+   "name": "Penduduk Kota",
+   "desc": "Roblox-style blocky civilian avatars with classic blocky bodies, diverse hairstyles, colorful modern streetwear, casual jackets, trousers, sneakers, and simple cartoon faces, appearing frozen in different everyday activities.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-20261207215107.json",
+  "idea_index": 1,
+  "judul": "AKU BISA MENGHENTIKAN WAKTU, TAPI ADA HARGANYA"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.7,
+   "text": "Aku bisa menghentikan waktu selama sepuluh detik, tapi setiap kali melakukannya, satu kenangan paling berharga dalam hidupku akan menghilang selamanya.",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna, a Roblox-style blocky teenage boy avatar with a classic blocky body, square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace. Orna stands in the middle of a busy futuristic city intersection while everything around him is frozen, cars suspended midair, pedestrians frozen mid-step, giant illuminated clocks on skyscrapers. Dramatic low-angle wide shot, golden light surrounding Orna, cinematic depth of field, smooth plastic materials, soft global illumination, gentle shadows, glowing bloom, vivid saturated colors, no text, no logos.",
+     "motion_prompt": "Orna slowly raises his right hand while the camera pushes forward from a wide shot toward his face. Frozen cars and pedestrians remain completely motionless. Golden particles gently float around him.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic close-up of Orna's face and raised hand. Orna has messy dark brown hair with one strand sticking up, bright cartoon eyes, black hoodie with a small white four-point star chest logo, thin silver chain necklace. A glowing golden clock-shaped energy ring surrounds his fingertips, while a blurred futuristic city remains frozen behind him. Extreme close-up, dramatic golden rim lighting, shallow depth of field, smooth plastic materials, glowing bloom, no text, no logos.",
+     "motion_prompt": "The camera slowly circles Orna's fingertips as golden clock particles rotate around his hand. Orna's eyes narrow slightly and the glowing energy pulses once.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.5,
+   "text": "Di kotaku, semua orang punya kekuatan super, mulai dari membaca pikiran sampai terbang, bahkan waktu bisa diperjualbelikan seperti barang biasa.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Vertical 9:16 wide establishing shot of a modern futuristic Roblox-style city filled with skyscrapers, enormous glowing clocks attached to buildings, elevated railways, flying vehicles and colorful holographic-looking energy effects. Multiple blocky civilian avatars demonstrate different superpowers in the streets, one flying above traffic, another surrounded by blue psychic energy. Bright daytime atmosphere, vivid saturated colors, smooth plastic materials, soft global illumination, cinematic depth of field, no text, no logos.",
+     "motion_prompt": "The camera slowly cranes upward from the crowded street toward the enormous clocks. Flying civilians glide across the frame while colorful energy effects shimmer.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Vertical 9:16 medium shot of Orna standing beside a futuristic street market where glowing golden hourglass-shaped containers are displayed behind glass counters. Orna wears his consistent black hoodie, grey cargo pants, white sneakers and silver chain. Blocky citizens exchange glowing golden time particles with vendors. Large clock towers dominate the distant skyline, warm afternoon lighting, cinematic Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Orna looks around curiously as a glowing hourglass passes between two citizens. The camera tracks sideways past the market counter and settles on Orna.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.5,
+   "text": "Awalnya aku merasa kekuatanku luar biasa, karena dengan sekali menjentikkan jari, kereta yang melaju kencang dan peluru yang terbang bisa berhenti seketika.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic wide shot. Orna stands on an elevated city railway platform, raising one hand as an approaching futuristic train suddenly hangs motionless in the air. Passengers inside are frozen, birds are suspended above the tracks, and glowing golden particles surround Orna. Dramatic perspective, bright blue sky, skyscrapers and giant clocks in the background, smooth plastic materials, glowing bloom, no text, no logos.",
+     "motion_prompt": "The train abruptly stops in midair as golden particles burst outward. The camera rapidly pushes toward Orna, then steadies as everything becomes motionless.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Vertical 9:16 medium low-angle shot of Orna confidently walking between frozen vehicles and suspended objects in a city intersection. His black hoodie and silver necklace are clearly visible. A frozen bird hangs beside his shoulder and a car is suspended above the street. Golden particles trail behind his sneakers, bright cinematic lighting, Roblox-style 3D game render, no text, no logos.",
+     "motion_prompt": "Orna casually walks between the frozen vehicles while the camera tracks backward in front of him. His hoodie moves subtly as golden particles drift through the air.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.8,
+   "text": "Tapi suatu hari, setelah menyelamatkan seorang anak dari kecelakaan, aku tiba-tiba lupa seperti apa suara ibuku saat memanggil namaku.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Vertical 9:16 emotional Roblox-style 3D cinematic scene. Orna kneels beside a small blocky child avatar wearing a yellow jacket at a city crosswalk after saving the child from an approaching vehicle. Orna's expression changes from relief to confusion. The child looks up at him gratefully, soft afternoon sunlight, medium side-angle shot, gentle shadows, vivid colors, cinematic depth of field, no text, no logos.",
+     "motion_prompt": "The child slowly stands up and looks at Orna. Orna lowers his hand and suddenly freezes, his confident expression fading. The camera gently moves closer.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Vertical 9:16 extreme close-up of Orna looking confused and emotionally shaken, one hand touching his forehead. His messy dark brown hair and bright cartoon eyes are clearly visible. The background shows a softly blurred family photograph inside a small transparent memory-like golden orb, with one portion fading into tiny particles. Cool blue and pale golden lighting, cinematic Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "The golden memory orb slowly dissolves into particles while Orna blinks and looks downward. The camera slowly pushes into his eyes, emphasizing his confusion.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Sejak saat itu, aku berhenti menggunakan kekuatanku, sampai seluruh jam raksasa di kota mendadak berhenti berdetak.",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Vertical 9:16 medium shot inside Orna's modest modern bedroom. Orna sits on the edge of his bed, staring at his right hand with a worried expression. His black hoodie, grey cargo pants, white sneakers and silver necklace remain consistent. A framed family photograph rests on a wooden bedside table, soft morning light enters through the window, cinematic Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Orna slowly closes his fingers and lowers his head. The camera gently slides from the family photograph toward his face.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Vertical 9:16 dramatic wide shot of a futuristic city skyline at dusk. Enormous illuminated clock faces on multiple skyscrapers suddenly display frozen hands. Buildings glow with unusual golden energy, distant railway tracks contain a suspended train, and pedestrians stand motionless on elevated bridges. Cinematic high-angle view, vivid orange and deep blue lighting, Roblox-style 3D game render, no text, no logos.",
+     "motion_prompt": "The camera slowly pans across the skyline as every giant clock stops simultaneously. Golden light pulses across the buildings, then fades into an eerie stillness.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Orang-orang mulai membeku di tempat, kereta menggantung di udara, dan setiap detik yang hilang membuat kota semakin kacau.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Vertical 9:16 spectacular wide shot of a futuristic Roblox-style city intersection during a mysterious time freeze. A long elevated train hangs above the streets, cars remain suspended in midair, pedestrians are frozen in running and walking poses, and giant clock towers glow ominously. Cool blue atmosphere with scattered golden particles, cinematic depth of field, no text, no logos.",
+     "motion_prompt": "The camera slowly cranes upward beneath the suspended train. Tiny golden particles drift downward while every vehicle and pedestrian remains frozen.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Vertical 9:16 dramatic medium shot of Orna standing alone in the middle of a deserted city street, looking at frozen pedestrians around him. Orna wears his signature oversized black hoodie, light grey cargo pants, white sneakers, silver chain and messy dark brown hair. His expression is tense and confused. Blue emergency lighting reflects on the wet pavement, giant stopped clock in the background, no text, no logos.",
+     "motion_prompt": "Orna slowly turns his head from left to right, observing the frozen citizens. The camera makes a subtle semicircular orbit around him.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.6,
+   "text": "Polisi menemukan jejak energi emas di setiap lokasi kejadian, dan anehnya, pola energi itu terlihat sangat mirip dengan kekuatanku.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Vertical 9:16 cinematic close-up of a futuristic police investigation scene. A blocky police officer in a dark navy uniform examines a floating golden energy residue above cracked pavement using a small glowing scanner. Frozen pedestrians and a stopped clock tower are blurred in the background. Cool blue police lighting contrasts with golden energy, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "The police officer moves the scanner around the golden particles. The particles react and form a small rotating energy pattern while the camera slowly pushes closer.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Vertical 9:16 over-the-shoulder close-up of Orna examining a glowing golden energy symbol hovering above a futuristic police investigation screen. The symbol resembles the energy that surrounds his own hand. Orna's messy dark brown hair, black hoodie and silver chain are visible. The reflection of golden light appears in his eyes, dark blue surroundings, cinematic depth of field, no text, no logos.",
+     "motion_prompt": "Orna raises his hand toward the floating symbol. The symbol pulses in response, matching the glow around his fingertips. The camera slowly zooms toward the reflection in his eyes.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.5,
+   "text": "Aku mengikuti jejak tersebut sampai ke stasiun bawah tanah yang sudah lama ditinggalkan, lalu menemukan seseorang berdiri di tengah ruangan.",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Vertical 9:16 cinematic wide shot of Orna entering an abandoned underground railway station. He wears his consistent black hoodie, grey cargo pants, chunky white sneakers and silver chain. Broken railway signs, dusty platforms, abandoned train carriages and dim golden light create a mysterious atmosphere. A faint trail of golden particles leads deeper into a dark tunnel. Low-angle composition, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Orna cautiously walks down the abandoned platform following the golden particles. The camera follows behind him at waist height, moving slowly into the darkness.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Vertical 9:16 over-the-shoulder shot from behind Orna as he discovers a mysterious young man standing alone at the far end of an underground station. The young man is Raviel, a slightly taller Roblox-style blocky avatar with neat black hair, tired gentle eyes, beige long coat, dark trousers and a glowing silver wristwatch releasing golden particles. Dramatic silhouette lighting, dark tunnel, golden backlight, cinematic depth of field, no text, no logos.",
+     "motion_prompt": "Orna stops walking as Raviel slowly turns his head toward him. The camera gently pushes forward over Orna's shoulder, revealing the glowing wristwatch.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tenang",
+   "speed": 1.05,
+   "pause": 0.8,
+   "text": "Saat dia berbalik, jantungku langsung berhenti, karena orang yang selama ini mencuri waktu seluruh kota ternyata adalah kakakku sendiri, Raviel.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Vertical 9:16 dramatic close-up of Raviel turning around inside the abandoned underground station. Raviel is a slightly taller Roblox-style blocky young man avatar with neat black hair, tired gentle eyes, beige long coat, dark trousers and a silver wristwatch glowing with golden particles. His expression is sad and exhausted. Strong golden rim light outlines his silhouette, dark cinematic background, no text, no logos.",
+     "motion_prompt": "Raviel slowly turns his upper body toward the camera. Golden particles float from his wristwatch while the camera pushes toward his tired eyes.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Vertical 9:16 emotional medium two-shot of Orna and Raviel facing each other across an abandoned railway platform. Orna wears his signature black hoodie, grey cargo pants and silver necklace, visibly shocked with wide cartoon eyes. Raviel wears his beige long coat and glowing silver wristwatch, looking down sadly. Symmetrical composition, dramatic golden and blue lighting, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Orna takes one small step backward in disbelief while Raviel remains still. The camera slowly pulls back to reveal the distance between the brothers.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Aku langsung menuduhnya ingin menguasai kota, tetapi dia hanya menatapku dengan mata lelah sambil menggenggam jam tangannya.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Vertical 9:16 low-angle medium shot of Orna confronting Raviel inside the abandoned station. Orna points accusingly toward Raviel, his posture tense and angry. Raviel stands calmly with both hands lowered, wearing a beige long coat and glowing silver wristwatch. Golden particles float between them, dramatic overhead lighting, cinematic Roblox-style 3D game render, no text, no logos.",
+     "motion_prompt": "Orna sharply raises his hand and points at Raviel. The camera slowly tracks toward Orna's angry expression while golden particles move between the brothers.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Vertical 9:16 close-up of Raviel looking at Orna with exhausted, gentle eyes. Raviel has neat black hair, a beige long coat and a silver wristwatch emitting faint golden particles. His hand gently holds the watch against his chest. Dark abandoned railway background with warm golden side lighting, shallow depth of field, no text, no logos.",
+     "motion_prompt": "Raviel lowers his gaze and gently closes his hand around the wristwatch. The camera slowly tilts from the glowing watch to his sorrowful eyes.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.9,
+   "text": "Dia berkata bahwa setiap kali aku menghentikan waktu, bukan cuma kenangan tentang ibu yang hilang, tetapi juga kenangan tentang ayah, masa kecil, dan keluarga kami.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Vertical 9:16 close-up of Raviel holding a floating transparent golden memory orb between his hands. Inside the orb are faint miniature scenes of a happy family: two blocky parents and two young blocky brothers standing together in a sunny garden. Raviel's tired gentle eyes and neat black hair are visible behind the orb. Soft warm lighting, emotional cinematic Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "The memory orb slowly rotates while tiny images of the family appear and disappear inside it. Raviel's fingers tremble slightly as the camera moves closer.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Vertical 9:16 emotional over-the-shoulder shot from behind Raviel toward Orna. Orna stands frozen in disbelief, staring at several floating memory orbs showing a childhood home, a family dinner and two young brothers playing together. His bright eyes appear tearful. His black hoodie and silver necklace are visible, warm golden light mixing with cool blue shadows, no text, no logos.",
+     "motion_prompt": "The memory orbs float slowly around Orna. He reaches toward one image of his childhood family, but it begins dissolving before he can touch it. The camera slowly moves toward his face.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "sedih",
+   "speed": 0.88,
+   "pause": 1,
+   "text": "Ternyata selama ini Raviel mencuri waktu penduduk kota untuk mengumpulkan cukup energi agar semua kenangan yang hilang dari pikiranku bisa dikembalikan.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Vertical 9:16 cinematic wide shot of Raviel standing inside a hidden underground chamber filled with dozens of floating golden hourglasses and luminous energy containers. Each container holds swirling golden particles representing stolen time. Raviel wears his beige long coat, dark trousers and glowing silver wristwatch. Orna stands at the entrance watching in shock. Mysterious golden illumination, deep shadows, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "The camera slowly cranes upward to reveal hundreds of floating hourglasses surrounding Raviel. Golden energy streams move between the containers and his wristwatch.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Vertical 9:16 medium close-up of Raviel holding a glowing golden memory orb containing a happy image of young Orna and Raviel with their parents. Raviel's expression is deeply emotional, with tired gentle eyes and neat black hair. His silver wristwatch glows intensely as golden energy flows into the orb. Warm cinematic lighting, shallow depth of field, no text, no logos.",
+     "motion_prompt": "Raviel gently lifts the memory orb toward his face. Golden particles stream from his wristwatch into the orb, causing the family image to become clearer. The camera slowly circles around him.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Dia tahu tindakannya menyakiti ribuan orang, tapi dia tidak sanggup melihat adiknya sendiri perlahan melupakan satu-satunya keluarga yang mereka miliki.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Vertical 9:16 cinematic medium shot of Raviel standing beside a giant transparent window overlooking the frozen city. His beige coat hangs loosely, his shoulders are lowered, and his tired eyes reflect the stopped clock towers outside. Golden particles slowly escape from his wristwatch. Dark underground chamber, emotional blue and gold lighting, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Raviel slowly turns toward the frozen city outside and lowers his head. The camera tracks sideways, revealing the motionless skyline behind him.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Vertical 9:16 emotional close-up of Orna facing Raviel, his expression changing from anger to heartbreak. Orna's messy dark brown hair, bright cartoon eyes, black hoodie and thin silver necklace are clearly visible. Raviel stands softly blurred in the background. A warm golden memory orb floats between them, dramatic soft lighting, cinematic depth of field, no text, no logos.",
+     "motion_prompt": "Orna slowly lowers his accusing hand and looks at Raviel with trembling eyes. The camera gently pushes closer as the golden orb floats between their faces.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.6,
+   "text": "Aku melihat jam tangannya mulai bersinar, dan dia berkata bahwa hanya ada satu kesempatan untuk mengembalikan semuanya, tetapi dia harus mengorbankan seluruh waktu yang tersisa di kota.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Vertical 9:16 dramatic extreme close-up of Raviel's silver wristwatch glowing with powerful golden energy. Intricate mechanical gears and luminous particles rotate around the watch while dozens of golden streams connect it to floating hourglasses in the underground chamber. Raviel's beige sleeve is visible, intense golden bloom, cinematic Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "The wristwatch begins spinning rapidly as golden energy surges outward. The camera rotates around the watch while the light grows brighter.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Vertical 9:16 dramatic wide shot of Orna and Raviel facing each other inside the underground chamber. Hundreds of golden hourglasses float around them, their particles flowing toward Raviel's wristwatch. Beyond the chamber window, enormous city clocks begin glowing intensely. Orna looks terrified while Raviel stands with a determined but sorrowful expression. Dynamic cinematic lighting, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Golden energy streams rapidly converge toward Raviel's watch while the surrounding hourglasses vibrate. The camera pulls backward to reveal the entire chamber as the light intensifies.",
+     "model": "minimax-h3-swift",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "sedih",
+   "speed": 0.85,
+   "pause": 1.5,
+   "text": "Aku menggenggam tangannya dan menolak, karena aku lebih rela kehilangan semua kenanganku daripada kehilangan kakak yang masih berdiri di hadapanku, lalu untuk pertama kalinya, Raviel menangis sambil memelukku.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Vertical 9:16 emotional medium close-up of Orna grabbing Raviel's hand and refusing to let him activate the glowing silver wristwatch. Orna wears his consistent black hoodie, grey cargo pants, white sneakers and silver chain. Raviel wears his beige long coat and looks surprised. Their hands are surrounded by fading golden particles, warm cinematic lighting, shallow depth of field, Roblox-style 3D render, no text, no logos.",
+     "motion_prompt": "Orna suddenly grabs Raviel's wrist and pulls his hand away from the watch. Golden particles scatter gently as the camera quickly pushes toward their joined hands.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Vertical 9:16 deeply emotional cinematic close-up of Orna and Raviel embracing inside the underground station. Orna presses his face against Raviel's beige coat while holding him tightly. Raviel gently wraps both arms around his younger brother, tears visible in his simple cartoon eyes. Orna's messy dark brown hair, black hoodie and silver chain are clearly visible. Their glowing wristwatch releases soft golden particles that drift around them like fireflies. Warm golden backlight, gentle shadows, cinematic depth of field, Roblox-style 3D game render, no text, no logos.",
+     "motion_prompt": "Raviel slowly wraps his arms around Orna and closes his eyes. Orna holds him tighter as golden particles gently rise around them. The camera slowly pulls backward, leaving the two brothers embracing in the center of the dim station.",
+     "model": "vivix-w1",
+     "seconds": 5,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
