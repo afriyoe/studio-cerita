@@ -340,7 +340,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Stopped because Flow reported \"unusual activity\" on the job before this. Resolve it in the Flow window, then use flow_retry."
+     "note": "Flow refused this generation: \"We noticed some unusual activity\" (nothing was charged). The rest of the queue was stopped. Let Flow rest for a while, make one generation by hand in the Flow window, an"
     }
    ]
   },
