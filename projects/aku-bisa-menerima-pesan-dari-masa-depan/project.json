@@ -516,7 +516,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Signed in, but no project is open. Call flow_open_project with one of: Dec 08 - 03:29  edit  delete | Dec 08 - 06:18  edit  delete | Dec 08 - 16:27  edit  delete | Dec 08 - 16:28  edit  delete | Dec 0"
+     "note": "Could not open Flow's generation settings popover."
     },
     {
      "id": "s10b",
