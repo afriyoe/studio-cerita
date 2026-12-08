@@ -48,6 +48,7 @@
         (ref.transcript ? `- Transkrip narasi: """${ref.transcript.slice(0, 3500)}"""\n` : '') +
         `Pelajari gaya bercerita, hook pembuka, struktur emosi, tempo, dan jenis twist-nya. JANGAN menyalin alur, nama, kalimat, atau dunia ceritanya; buat cerita yang benar-benar baru.\n\n`;
     }
+    if (PANDUAN) p += `PANDUAN GAYA hasil riset video TikTok populer (pakai polanya, terutama hook aturan dunia absurd "Di dunia ini…", tapi isi cerita harus baru):\n${PANDUAN}\n\n`;
     p += `Syarat: narasi orang pertama, durasi ±90 detik, kalimat pertama berupa hook kuat, konflik jelas, twist emosional di akhir, cocok untuk semua umur, tanpa karakter/merek berhak cipta, tanpa kekerasan grafis. Kelima ide harus berbeda jauh satu sama lain (genre, setting, emosi).\n\n` +
       `Balas HANYA satu blok \`\`\`json tanpa teks lain, dengan format:\n` +
       `{"ideas":[{"judul":"","logline":"2 kalimat","twist":"","nada":"mis. haru / misteri / lucu","setting":"","karakter":[{"nama":"","peran":"","visual_en":"English visual description of the blocky avatar"}]}]}`;

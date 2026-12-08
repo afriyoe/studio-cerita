@@ -45,3 +45,7 @@ Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna 
 16. **Shot maksimal 4 detik**, sebanyak mungkin potongan/transisi (storyboard 3–4 shot per kalimat, 45–60 shot). Semua shot storyboard dipakai; kalimat panjang ditambah shot dengan sudut kamera berbeda. Klip PakFlow 8 dtk dipotong 4 dtk.
 17. **Kecepatan narasi 1.3×.**
 18. Kredit tidak masalah (PakFlow ±60/klip, ±2.700–3.600 per video).
+
+## Revisi 8 Des (2): variasi shot & riset TikTok
+19. Shot tidak selalu tokoh utama: campur suasana/dunia, tokoh pendukung, POV, detail, utama (±40–50% utama). Storyboard memberi `jenis` per shot.
+20. Riset gaya akun TikTok terdaftar: Action **Riset gaya TikTok** (`riset.yml`) → `riset/<akun>/<id>/` (potongan.jpg, transkrip, durasi potongan). Ringkasan pelajaran di **`riset/panduan.md`**, otomatis dimasukkan ke prompt ide, naskah, dan storyboard ChatGPT. Perbarui panduan ini bila akun referensi bertambah.
