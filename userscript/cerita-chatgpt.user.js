@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.5.0
+// @version      1.6.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -27,10 +27,19 @@
       (t.visual_en ? ` (penampilan avatar ${t.nama}: ${t.visual_en})` : '') + `. Tokoh lain boleh ditambahkan dengan nama orisinal.`;
   }
 
-  function promptIde(job, ref, tokoh, meta) {
+  const ACAK = a => a[Math.floor(Math.random() * a.length)];
+  const BUMBU_GENRE = ["misteri detektif", "komedi absurd", "fantasi petualangan", "fiksi ilmiah luar angkasa", "drama keluarga hangat", "horor ringan", "persahabatan", "survival", "time loop", "dunia paralel", "olahraga & kompetisi", "sekolah & persaingan", "makhluk ajaib", "perjalanan waktu", "heist / pencurian cerdik", "romansa cinta monyet yang lucu"];
+  const BUMBU_TEMPAT = ["kota bawah laut", "stasiun luar angkasa", "pasar malam", "sekolah asrama", "pulau terpencil", "kereta malam", "kota masa depan", "hutan raksasa", "taman hiburan tutup", "gurun pasir", "kota salju", "mal tengah malam", "kapal bajak laut", "laboratorium rahasia", "kampung tepi sungai", "gedung pencakar langit"];
+  const BUMBU_EMOSI = ["haru", "tegang", "lucu", "kagum", "penasaran", "puas karena balas dendam yang cerdik", "hangat"];
+
+  function promptIde(job, ref, tokoh, meta, hindari) {
     let p = `Kamu penulis cerita video pendek TikTok berbahasa Indonesia dengan gaya animasi 3D karakter avatar blok (seperti avatar game blok). Buat 5 ide cerita BARU yang orisinal`;
     if (job.tema) p += ` dengan tema/arah: "${job.tema}"`;
     p += '.\n' + tokohText(tokoh) + '\n\n';
+    if (!ref && job.tema) p += `Tetap sesuai tema, tapi supaya segar variasikan tempatnya (mis. ${ACAK(BUMBU_TEMPAT)}, ${ACAK(BUMBU_TEMPAT)}, ${ACAK(BUMBU_TEMPAT)}) dan buat tiap ide punya premis yang benar-benar berbeda.\n`;
+    else if (!ref) p += `Supaya segar, minimal 3 dari 5 ide memakai bumbu acak ini (boleh digabung dengan tema): genre ${ACAK(BUMBU_GENRE)}, ${ACAK(BUMBU_GENRE)}, ${ACAK(BUMBU_GENRE)}; tempat ${ACAK(BUMBU_TEMPAT)}, ${ACAK(BUMBU_TEMPAT)}, ${ACAK(BUMBU_TEMPAT)}; emosi akhir ${ACAK(BUMBU_EMOSI)}.\n`;
+    if (hindari && hindari.length) p += `JANGAN mengulang atau memakai premis, objek kunci, judul, atau twist yang mirip dengan ide-ide lama ini: ${hindari.join(' | ')}. Hindari juga pola klise yang sama (foto/cermin/bayangan misterius, ternyata sudah meninggal, ternyata kembar, ternyata mimpi).\n`;
+    p += '\n';
     if (ref) {
       if (meta && meta.sumber === 'tiktok') p += `Referensi berasal dari video TikTok @${meta.akun} (${meta.views || '?'} tayangan). Keterangan videonya: "${String(meta.deskripsi || '').slice(0, 400)}".\n`;
       p += `Sebagai REFERENSI GAYA, ini analisis sebuah video (gambar terlampir berisi cuplikan frame berurutan dari kiri-atas ke kanan-bawah):\n` +
@@ -134,7 +143,7 @@
     onload: r => res({ ok: r.status >= 200 && r.status < 300, status: r.status,
       blob: async () => r.response, text: async () => await r.response.text(), json: async () => JSON.parse(await r.response.text()) }),
     onerror: () => rej(new Error('jaringan (cek @connect / koneksi)')), ontimeout: () => rej(new Error('timeout')) }));
-  const HOME = 'https://chatgpt.com/?cerita';
+  const HOME = 'https://chatgpt.com/?cerita&temporary-chat=true'; // obrolan sementara: tanpa memori / riwayat obrolan lama
   const POLL_MS = 30000, HEARTBEAT_MS = 15 * 60000, ANSWER_TIMEOUT_MS = 6 * 60000;
   const cfg = { repo: GM_getValue('repo', ''), branch: GM_getValue('branch', 'main'), token: GM_getValue('token', '') };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -331,7 +340,15 @@
       ref = (await readJSON(`refs/${job.ref}/analisis.json`)).data;
       if (!ref) throw new Error('Analisis referensi belum ada');
     }
-    const res = await step(p, 'ide', promptIde(job, ref, tokoh, meta), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); },
+    let hindari = [];
+    try {
+      const ls = (await gh(`/contents/ideas?ref=${cfg.branch}&t=${Date.now()}`)) || [];
+      for (const f of ls.filter(x => /\.json$/.test(x.name)).sort((a, b) => b.name.localeCompare(a.name)).slice(0, 6)) {
+        const d = (await readJSON(f.path)).data; (d && d.ideas || []).forEach(i => hindari.push(String(i.judul || '').slice(0, 70)));
+      }
+    } catch (e) { log('daftar ide lama tidak terbaca: ' + e.message); }
+    hindari = [...new Set(hindari.filter(Boolean))].slice(0, 30);
+    const res = await step(p, 'ide', promptIde(job, ref, tokoh, meta, hindari), j => { if (!Array.isArray(j.ideas) || j.ideas.length < 3) throw new Error('ideas kurang dari 3'); },
       async () => {
         if (!ref) return;
         const files = [];

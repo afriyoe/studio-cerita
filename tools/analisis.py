@@ -56,9 +56,23 @@ def transcript(v):
         from faster_whisper import WhisperModel
     except ImportError:
         return "", ""
-    m = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, info = m.transcribe(v, vad_filter=True)
-    return " ".join(s.text.strip() for s in segs), info.language
+    import numpy as np
+    # audio diurai sendiri dengan ffmpeg (PyAV di faster-whisper sering tidak cocok versinya)
+    try:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+    except Exception:
+        return "", ""
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    if not len(audio):
+        return "", ""
+    try:
+        m = WhisperModel("small", device="cpu", compute_type="int8")
+        segs, info = m.transcribe(audio, vad_filter=True)
+        return " ".join(s.text.strip() for s in segs), info.language
+    except Exception as e:
+        print("transkrip gagal:", e)
+        return "", ""
 
 
 def analyse(ref_dir):
