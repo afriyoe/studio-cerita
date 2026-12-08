@@ -24,3 +24,11 @@
 - Warna cerah jenuh, siang hari, langit biru berawan; kilas balik memakai warna sepia/kecoklatan.
 - Karakter blocky dengan wajah ekspresif (mata besar, mulut menganga, menangis lebay) karena ekspresi adalah humornya.
 - Video referensi memakai teks satu kata di layar. **Kita TIDAK** (teks/subtitle dilarang di klip).
+
+## Tambahan dari video "semua bapak bernama Agus" (referensi kiriman pengguna)
+- **Narasi**: 3,2 kata/detik (3,65 saat bicara), jeda antar kalimat ±0,3 dtk (maks 0,7), naik-turun nada lebar (±17 semitone), banyak seruan ("Hah,", "Nah,"), onomatope ("Cit, cit!"), dan dialog warga yang diteriakkan. Tidak ada kalimat datar panjang.
+- **Musik latar selalu ada**, kira-kira 9 dB di bawah suara narator, ditambah efek suara (hujan, sorakan, bunyi benda).
+- **Motif berulang + callback**: satu benda/bunyi lucu dikenalkan di awal sebagai hal memalukan (sandal bebek berbunyi "cit, cit"), lalu di klimaks benda itu yang menyelamatkan. Pasang benda ini di beberapa shot.
+- **Dunia ramai**: banyak warga/figuran di latar (pasar, sekolah, taman), tokoh pendukung punya ciri khas visual yang lucu (kumis melengkung, centong di saku).
+- **Perubahan suasana mengikuti plot**: siang cerah → badai/hujan saat konflik → malam tenang di akhir. Cerita berpindah ke 4–6 lokasi berbeda.
+- **Kamera hampir selalu bergerak** di dalam shot (dorong maju, mengikuti, berputar pelan), jadi shot 3–5 detik pun terasa hidup.
