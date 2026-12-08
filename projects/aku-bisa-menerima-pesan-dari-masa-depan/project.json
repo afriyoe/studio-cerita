@@ -541,10 +541,10 @@
      "jenis": "suasana",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Could not open Flow's generation settings popover."
+     "keyframe": "media/keyframes/s10c.jpg",
+     "clip": "media/clips/s10c.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     }
    ]
   },
