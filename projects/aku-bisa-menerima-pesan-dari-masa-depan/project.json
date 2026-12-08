@@ -615,10 +615,10 @@
      "jenis": "pendukung",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Could not open Flow's generation settings popover."
+     "keyframe": "media/keyframes/s12a.jpg",
+     "clip": "media/clips/s12a.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     },
     {
      "id": "s12b",
