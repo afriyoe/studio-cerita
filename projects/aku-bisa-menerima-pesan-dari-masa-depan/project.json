@@ -312,7 +312,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Signed in, but no project is open. Call flow_open_project with one of: Dec 08 - 17:06  edit  delete | Dec 08 - 17:36  edit  delete | Dec 08 - 17:03  edit  delete | Dec 08 - 15:54  edit  delete | Dec 0"
+     "note": "Flow did not finish processing the upload \"fm-5a24afd1-ref1.jpg\" within 90s."
     },
     {
      "id": "s06b",
