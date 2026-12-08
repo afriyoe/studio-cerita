@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.7.1
+// @version      1.7.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -60,7 +60,8 @@
       `Aturan:\n- ${tokohText(tokoh)}\n- 14–16 kalimat narasi orang pertama dalam bahasa Indonesia lisan yang emosional, total ±220 kata (±90 detik dibacakan).\n` +
       `- Kalimat pertama adalah hook. Akhiri dengan twist/kalimat penutup yang membekas.\n` +
       (PANDUAN ? `- Jadikan REFERENSI (bukan cetakan, jangan meniru kalimat/struktur) gaya video TikTok populer ini; pertahankan keunikan ide cerita ini:\n${PANDUAN}\n` : '') +
-      `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.3–1.5 detik (jeda sesudah kalimat).\n` +
+      `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.2–0.6 detik (jeda sesudah kalimat; umumnya 0.3).\n` +
+      `- Gaya bertutur narator TikTok: kalimat pendek dan bertenaga (4–12 kata), banyak kalimat seru dan tanya, sisipkan seruan spontan (\"Hah,\", \"Nah,\", \"Eh,\", \"Gila,\"), bunyi/onomatope, dialog singkat yang diteriakkan, humor kering. Hindari kalimat panjang yang datar.\n` +
       `- Boleh memakai tag suara di awal kalimat seperlunya (maksimal 3): [sigh], [laughter], [surprise-oh], [surprise-ah].\n` +
       `- "characters": SEMUA orang yang tampil walau sebentar atau hanya di dalam foto/lukisan/layar (mis. ayah, ibu, kakek, adik), masing-masing dengan "name" unik yang pendek (contoh: "Ayah", "Ibu", "Kakek Darma") dan "desc" berupa deskripsi visual avatar blok dalam bahasa Inggris yang sangat spesifik (umur, bentuk wajah, rambut, warna & model pakaian, aksesori). Deskripsi ini dipakai untuk membuat gambar referensi supaya tokoh selalu identik.\n\n` +
       'Balas HANYA satu blok ```json tanpa teks lain:\n' +

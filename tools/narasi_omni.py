@@ -88,7 +88,8 @@ def main(pdir):
         dur = len(a) / SR
         st, se = T, T + dur
         parts.append(a)
-        pause = float(sc.get("pause", 0.5))
+        # jeda pendek ala narator TikTok (median ±0,3 dtk); kalimat terakhir boleh lebih lama
+        pause = min(max(float(sc.get("pause", 0.5)) * 0.5, 0.2), 0.6)
         parts.append(np.zeros(int(pause * SR), dtype=np.float32))
         T = se + pause
         spans.append((round(st, 3), round(se, 3), round(T, 3)))
