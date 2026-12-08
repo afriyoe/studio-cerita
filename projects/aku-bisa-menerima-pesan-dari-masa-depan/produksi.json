@@ -1,14 +1,17 @@
 {
  "tahap": "klip",
- "pesan": "17/52 klip selesai",
- "updated": "2026-12-08T14:29:56.253Z",
+ "pesan": "18/52 klip selesai",
+ "updated": "2026-12-08T14:39:24.266Z",
  "total": 52,
- "selesai": 17,
+ "selesai": 18,
  "gagal": [
   "s04a",
   "s06a",
   "s07b",
   "s08a",
-  "s09a"
+  "s09a",
+  "s09c",
+  "s10a",
+  "s10b"
  ]
 }
