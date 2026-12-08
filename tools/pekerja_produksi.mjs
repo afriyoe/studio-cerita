@@ -132,7 +132,7 @@ async function produksi(slug, req) {
       await ghPut(`projects/${slug}/audio/narasi.request.json`, JSON.stringify({ voice: req.suara || "omnivoice", requested: now() }), `Minta narasi ${slug} (produksi)`);
   }
   // perkiraan durasi dari panjang teks (±0,056 dtk/huruf di kecepatan 1.2) bila narasi belum ada
-  const kira = () => p.scenes.map((sc) => { const d = sc.text.length * 0.056 * 1.2 / (Number(p.voice?.kecepatan) || Number(conf.suara?.kecepatan) || 1.3) + (sc.pause ?? 0.4); return [0, d, d]; });
+  const kira = () => p.scenes.map((sc) => { const d = sc.text.length * 0.056 * 1.2 / (Number(p.voice?.kecepatan) || Number(conf.suara?.kecepatan) || 1.5) + Math.min(Math.max((sc.pause ?? 0.5) * 0.5, 0.2), 0.6); return [0, d, d]; });
 
   // 2. atur shot: jumlah & durasi mengikuti panjang kalimat (klip tidak boleh diulang)
   //    tambahSaja=true: hanya menambah shot di akhir kalimat yang kurang, shot lain tidak diubah

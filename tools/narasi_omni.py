@@ -37,7 +37,7 @@ def main(pdir):
         sys.exit("Belum ada suara narator. Pilih dulu di dashboard → Suara.")
     # suara contoh sudah direkam dengan kecepatan tertentu (kandidat: 1.2); kloning meniru tempo itu,
     # jadi kecepatan tambahan = target / kecepatan rekaman contoh
-    target = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.3)
+    target = float(vcfg.get("kecepatan") or su.get("kecepatan") or 1.5)
     ref_kec = float(vcfg.get("ref_kecepatan") or su.get("ref_kecepatan") or 1.0)
     speed = target / ref_kec
     out_wav = os.path.join(pdir, vcfg.get("audio", "audio/vo.wav"))
@@ -68,6 +68,29 @@ def main(pdir):
         got = asr.transcribe(x16, language="id", fp16=False)["text"]
         return difflib.SequenceMatcher(None, norm(text), norm(got)).ratio()
 
+    # intonasi ala narator TikTok: rentang naik-turun nada diperlebar (OmniVoice cenderung datar)
+    into = float(su.get("intonasi", 2.2) if isinstance(su, dict) else 2.2)
+    def hidupkan(a, mood):
+        k = into + {"tegang": 0.3, "sedih": -0.4}.get(mood, 0.0)
+        if k <= 1.01:
+            return a
+        try:
+            import pyworld as pw
+            x = np.asarray(a, dtype=np.float64)
+            f0, t = pw.harvest(x, SR, f0_floor=70, f0_ceil=500)
+            sp, ap = pw.cheaptrick(x, f0, t, SR), pw.d4c(x, f0, t, SR)
+            v = f0 > 0
+            if v.sum() < 10:
+                return a
+            med = np.median(f0[v])
+            f2 = f0.copy()
+            f2[v] = np.clip(med * 1.06 * (f0[v] / med) ** k, 60, 600)
+            y = pw.synthesize(f2, sp, ap, SR).astype(np.float32)
+            return y / (np.max(np.abs(y)) + 1e-9) * min(0.95, float(np.max(np.abs(a))) + 1e-3)
+        except Exception as e:  # noqa: BLE001
+            print("intonasi dilewati:", e, flush=True)
+            return a
+
     parts, spans, words, T = [], [], [], 0.0
     for sc in proj["scenes"]:
         text = clean(sc.get("text", ""))
@@ -83,6 +106,7 @@ def main(pdir):
             if sk >= 0.8:
                 break
         sk, a = best
+        a = trim(hidupkan(a, sc.get("mood", "tenang")))
         if sk < 0.6:
             print(f"PERINGATAN {sc['id']}: ucapan kurang jelas (skor {sk:.2f})", flush=True)
         dur = len(a) / SR
