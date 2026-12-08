@@ -1,7 +1,8 @@
 {
  "tahap": "klip",
- "pesan": "49 klip (narasi menyusul) di Google Flow (±2940 kredit)",
- "updated": "2026-12-08T01:16:07.300Z",
+ "pesan": "1/49 klip (narasi menyusul) selesai",
+ "updated": "2026-12-08T01:19:54.817Z",
  "total": 49,
- "selesai": 0
+ "selesai": 1,
+ "gagal": []
 }
