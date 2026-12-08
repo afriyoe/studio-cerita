@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Studio Cerita – pekerja ChatGPT
 // @namespace    studio-cerita
-// @version      1.6.0
+// @version      1.7.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/studio-cerita/main/userscript/cerita-chatgpt.user.js
 // @description  Mengambil tugas dari repo Studio Cerita (5 ide cerita, naskah + storyboard), mengerjakannya di ChatGPT, lalu menyimpan hasilnya ke repo. Hanya aktif di https://chatgpt.com/?cerita
@@ -27,6 +27,7 @@
       (t.visual_en ? ` (penampilan avatar ${t.nama}: ${t.visual_en})` : '') + `. Tokoh lain boleh ditambahkan dengan nama orisinal.`;
   }
 
+  let PANDUAN = ''; // isi riset/panduan.md (dibaca tiap tugas)
   const ACAK = a => a[Math.floor(Math.random() * a.length)];
   const BUMBU_GENRE = ["misteri detektif", "komedi absurd", "fantasi petualangan", "fiksi ilmiah luar angkasa", "drama keluarga hangat", "horor ringan", "persahabatan", "survival", "time loop", "dunia paralel", "olahraga & kompetisi", "sekolah & persaingan", "makhluk ajaib", "perjalanan waktu", "heist / pencurian cerdik", "romansa cinta monyet yang lucu"];
   const BUMBU_TEMPAT = ["kota bawah laut", "stasiun luar angkasa", "pasar malam", "sekolah asrama", "pulau terpencil", "kereta malam", "kota masa depan", "hutan raksasa", "taman hiburan tutup", "gurun pasir", "kota salju", "mal tengah malam", "kapal bajak laut", "laboratorium rahasia", "kampung tepi sungai", "gedung pencakar langit"];
@@ -57,6 +58,7 @@
     return `Tulis naskah lengkap untuk ide cerita ini:\n${JSON.stringify(idea, null, 1)}\n\n` +
       `Aturan:\n- ${tokohText(tokoh)}\n- 14–16 kalimat narasi orang pertama dalam bahasa Indonesia lisan yang emosional, total ±220 kata (±90 detik dibacakan).\n` +
       `- Kalimat pertama adalah hook. Akhiri dengan twist/kalimat penutup yang membekas.\n` +
+      (PANDUAN ? `- Ikuti PANDUAN GAYA hasil riset video TikTok populer ini (hook, tempo, struktur, penutup):\n${PANDUAN}\n` : '') +
       `- Tiap kalimat punya "mood": "tenang" | "sedih" | "tegang"; "speed" 0.85–1.12 (lebih cepat saat tegang); "pause" 0.3–1.5 detik (jeda sesudah kalimat).\n` +
       `- Boleh memakai tag suara di awal kalimat seperlunya (maksimal 3): [sigh], [laughter], [surprise-oh], [surprise-ah].\n` +
       `- "characters": SEMUA orang yang tampil walau sebentar atau hanya di dalam foto/lukisan/layar (mis. ayah, ibu, kakek, adik), masing-masing dengan "name" unik yang pendek (contoh: "Ayah", "Ibu", "Kakek Darma") dan "desc" berupa deskripsi visual avatar blok dalam bahasa Inggris yang sangat spesifik (umur, bentuk wajah, rambut, warna & model pakaian, aksesori). Deskripsi ini dipakai untuk membuat gambar referensi supaya tokoh selalu identik.\n\n` +
@@ -74,9 +76,12 @@
       `- "aksi": true hanya untuk shot dengan aksi atau efek besar (maksimal 8 shot), selain itu false.\n` +
       `- "seconds": 4.\n` +
       `- Setiap orang yang tampil (termasuk di dalam foto, bingkai, lukisan, layar HP) WAJIB disebut dengan "name" persis seperti di "characters", jangan pakai sebutan umum seperti "family members" atau "a man".\n` +
-      `Tiap shot dalam satu kalimat harus beda jelas: sudut kamera (wide, medium, close-up wajah, detail tangan/benda, low angle, over-the-shoulder, top-down), subjek, atau aksi — seperti potongan film.\n\n` +
+      `Tiap shot dalam satu kalimat harus beda jelas: sudut kamera (wide, medium, close-up wajah, detail tangan/benda, low angle, over-the-shoulder, top-down), subjek, atau aksi — seperti potongan film.\n` +
+      `JANGAN semua shot tentang tokoh utama. Campur jenis shot seperti film: (1) suasana/establishing (tempat, langit, cuaca, kota, ruangan kosong, tanpa tokoh), (2) tokoh pendukung dan reaksi mereka, (3) POV: apa yang dilihat tokoh utama (benda, pintu, layar, orang di kejauhan; tokoh utama tidak tampil), (4) detail benda penting (insert), (5) tokoh utama. Kira-kira hanya 40–50% shot yang menampilkan tokoh utama. Untuk shot tanpa tokoh, jangan sebut nama tokoh di prompt.\n` +
+      `Tambahkan "jenis" pada tiap shot: "suasana" | "pendukung" | "pov" | "detail" | "utama".\n` +
+      (PANDUAN ? `\nPANDUAN GAYA dari riset video TikTok populer (ikuti):\n${PANDUAN}\n` : '') + `\n` +
       'Balas HANYA satu blok ```json tanpa teks lain:\n' +
-      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","aksi":false,"seconds":4}]}]}`;
+      `{"storyboard":[{"scene":"s01","shots":[{"image_prompt":"","motion_prompt":"","aksi":false,"seconds":4,"jenis":"suasana"}]}]}`;
   }
 
   function extractJSON(text) {
@@ -107,7 +112,7 @@
           // model OpenArt: shot aksi pakai MiniMax H3 Swift, lainnya Vivix W1 (bisa diganti di dashboard)
           const model = (s.aksi === true || s.model === 'omni') ? 'minimax-h3-swift' : 'vivix-w1';
           const sec = Math.min(8, Math.max(3, Math.round(Number(s.seconds) || 4)));
-          return { id: id + 'abcdefgh'[k], image_prompt: String(s.image_prompt || ''), motion_prompt: String(s.motion_prompt || ''), model, seconds: sec, start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' };
+          return { id: id + 'abcdefgh'[k], image_prompt: String(s.image_prompt || ''), motion_prompt: String(s.motion_prompt || ''), model, seconds: sec, jenis: String(s.jenis || ''), start: 0, weight: 1, keyframe: '', clip: '', status: 'menunggu', note: '' };
         });
       return { id, mood: MOODS.includes(sc.mood) ? sc.mood : 'tenang', speed: Math.min(1.2, Math.max(0.8, Number(sc.speed) || 1)),
         pause: Math.min(2, Math.max(0.2, Number(sc.pause) || 0.5)), text: String(sc.text || ''), shots };
@@ -389,6 +394,7 @@
   async function runJob(p) {
     log('Tugas ' + p.job.id + ' (' + p.job.type + ')');
     await heartbeat('mengerjakan', p.job.id);
+    try { const g = await gh(`/contents/riset/panduan.md?ref=${cfg.branch}&t=${Date.now()}`); PANDUAN = g ? b64d(g.content).slice(0, 6000) : ''; } catch { PANDUAN = ''; }
     try {
       const result = p.job.type === 'naskah' ? await doNaskah(p) : await doIde(p);
       log('Selesai: ' + result); await finish(p, 'selesai', result, '');

@@ -92,7 +92,7 @@ async function flow(method, args = {}) {
 
 // ---------- prompt ----------
 const GAYA = "Clean blocky 3D animated film look, smooth plastic surfaces, soft cinematic light; only characters and place in the picture. Every person anywhere in the shot, including people shown inside photographs, picture frames, paintings, mirrors and phone screens, is a blocky toy-like character in this same style; never realistic humans.";
-const SUDUT = ["extreme close-up on the face reaction", "wide establishing shot of the whole place", "over-the-shoulder shot", "low angle shot looking up", "detail insert shot of the hands and the object", "high angle shot from above", "side profile tracking shot", "slow dolly-in medium shot"];
+const SUDUT = ["atmospheric establishing shot of the place with no characters in it", "point-of-view shot of what the main character is looking at, main character not visible", "extreme close-up on the face reaction", "wide establishing shot of the whole place", "over-the-shoulder shot", "low angle shot looking up", "detail insert shot of the hands and the object", "high angle shot from above", "side profile tracking shot", "slow dolly-in medium shot"];
 const TANPA_DIALOG = "No dialogue: nobody speaks, every character keeps the mouth closed, no voices; only quiet ambient sound.";
 function bersih(t) {
   t = t.replace(/^Vertical 9:16[^.]*\.\s*/i, "").replace(/Roblox-style 3D game render\.?/gi, "")
