@@ -1,0 +1,90 @@
+{
+ "slug": "orna-store-update-natal-roblox",
+ "title": "ORNA STORE: Update Natal Roblox",
+ "aspect": "9:16",
+ "language": "id",
+ "voice": {
+  "engine": "omnivoice",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "characters": [
+  {
+   "name": "Orna",
+   "ref": "refs/orna.jpg"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Gila sih, update Natal Roblox udah di depan mata nih cuy!",
+   "shots": []
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Tapi sebelum itu, kalau kamu lagi cari Robux, langsung aja mampir ke ORNA STORE, link-nya ada di bio ya!",
+   "shots": []
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Balik lagi ke pembahasannya.",
+   "shots": []
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Yang pertama, RIVALS bakal buka Festive Event tanggal dua belas Desember, jam sembilan pagi waktu Indonesia barat.",
+   "shots": []
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Biasanya event Natal kayak gini bawa item dan skin spesial yang cuma ada sebentar.",
+   "shots": []
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Yang kedua, Ninety Nine Nights in the Forest juga dapet update Natal pertamanya tanggal tiga belas Desember, jam satu dini hari.",
+   "shots": []
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Dan update-nya jalan seminggu penuh, sampai tanggal sembilan belas Desember.",
+   "shots": []
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Belum lagi game-game lain yang juga mulai bawa konten Natal sampai awal Januari nanti.",
+   "shots": []
+  },
+  {
+   "id": "s09",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Pertanyaanku cuma satu, Robux kamu udah siap belum buat borong item Natal?",
+   "shots": []
+  },
+  {
+   "id": "s10",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Top up Robux-nya di ORNA STORE ya. Jangan lupa follow, see you next time!",
+   "shots": []
+  }
+ ],
+ "outputs": []
+}
