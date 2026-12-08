@@ -785,7 +785,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Could not open Flow's generation settings popover."
+     "note": "Flow refused this generation on policy grounds: \"This prompt might violate our policies about generating prominent people. Please try a different prompt or send feedback.\" Nothing was charged. Flow th"
     },
     {
      "id": "s15c",
