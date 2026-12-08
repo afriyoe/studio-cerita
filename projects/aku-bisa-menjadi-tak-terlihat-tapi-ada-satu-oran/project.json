@@ -1,0 +1,763 @@
+{
+ "slug": "aku-bisa-menjadi-tak-terlihat-tapi-ada-satu-oran",
+ "title": "AKU BISA MENJADI TAK TERLIHAT, TAPI ADA SATU ORANG YANG SELALU BISA MELIHATKU",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": "refs/orna.jpg"
+  },
+  {
+   "id": "sera",
+   "name": "Sera",
+   "desc": "Roblox-style blocky teenage girl avatar, approximately 16 years old, classic blocky body, softly rounded square face, short wavy chestnut brown hair with a tiny yellow hair clip on the left side, large gentle dark brown cartoon eyes, oversized mint green hoodie, pleated navy blue skirt, white knee-high socks, pastel pink and cream sneakers, holding a small worn blue diary with slightly faded corners, warm and gentle expression.",
+   "ref": ""
+  },
+  {
+   "id": "bram",
+   "name": "Bram",
+   "desc": "Roblox-style blocky teenage boy avatar, approximately 16 years old, classic blocky body, square face, fluffy dark black hair, thick expressive cartoon eyebrows, energetic expressive face, red varsity jacket with white sleeve stripes, plain black T-shirt, black trousers, chunky grey sneakers, playful and comedic personality.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-20261208000626.json",
+  "idea_index": 3,
+  "judul": "AKU BISA MENJADI TAK TERLIHAT, TAPI ADA SATU ORANG YANG SELALU BISA MELIHATKU"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Aku punya kekuatan menghilang, tapi anehnya, ada satu gadis yang selalu berhasil menemukanku.",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna, a Roblox-style blocky teenage boy with a classic square head, messy dark brown hair with one strand sticking up, bright cartoon eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and thin silver chain necklace, standing alone in a dark school hallway. His body is partially transparent, glowing faintly blue, while lockers stretch into the background. Dramatic wide shot, mysterious blue rim lighting, soft volumetric glow, cinematic depth of field, smooth plastic materials, no text.",
+     "motion_prompt": "Orna slowly fades from visible to almost completely invisible. The camera slowly pushes forward through the empty hallway.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of Orna's surprised blocky face, messy dark brown hair with one strand sticking up, bright confident cartoon eyes suddenly widened, black hoodie collar and silver chain visible. School corridor blurred behind him, cool blue lighting reflecting in his eyes, cinematic extreme close-up.",
+     "motion_prompt": "Orna's eyes widen and his head turns slightly toward the camera. Subtle handheld camera movement creates suspense.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D game render. Orna standing invisibly in the middle of a crowded-looking but empty school corridor, represented by a faint shimmering transparent silhouette. Sera, a Roblox-style blocky teenage girl with short wavy chestnut hair, tiny yellow hair clip, gentle cartoon eyes, oversized mint green hoodie, pleated navy skirt, white knee socks, pastel sneakers, and a small blue diary, stands at the far end looking directly toward him. Wide symmetrical composition, warm light surrounding Sera, cool blue atmosphere around Orna.",
+     "motion_prompt": "Sera slowly raises her head and looks directly toward Orna's invisible position. Camera gently zooms toward her eyes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 1.02,
+   "pause": 0.4,
+   "text": "Semuanya dimulai ketika suatu pagi tubuhku tiba-tiba lenyap saat aku sedang bercermin di kamar mandi sekolah.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing in front of a large bathroom mirror at school, wearing his oversized black hoodie with white four-point star, light grey cargo pants, white sneakers, and silver necklace. He looks at his reflection with a relaxed expression. Modern school bathroom with white sinks, grey tiles, fluorescent ceiling lights, medium-wide shot.",
+     "motion_prompt": "Orna casually adjusts his messy dark brown hair while looking into the mirror. Camera slowly tracks from behind his shoulder toward the reflection.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Over-the-shoulder close-up of Orna staring at the bathroom mirror as his reflection begins dissolving into tiny glowing blue particles. His real body remains visible in the foreground. Cold fluorescent lighting mixes with magical blue bloom, dramatic composition.",
+     "motion_prompt": "Orna's reflection gradually disappears from the mirror. Camera quickly pushes toward the empty reflection.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style render. Empty bathroom mirror with no reflection of Orna. Only Orna's chunky white sneakers and a faint transparent outline are visible below the mirror. A single water droplet hangs from the sink faucet. Suspenseful low-angle shot, cool blue lighting, realistic plastic reflections.",
+     "motion_prompt": "The camera tilts downward from the empty mirror toward Orna's fading sneakers. A faint magical shimmer ripples through the air.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "speed": 1.05,
+   "pause": 0.4,
+   "text": "Awalnya aku panik, tapi setelah tahu caranya, aku malah ketagihan menggunakan kekuatan itu.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing in the school bathroom, looking down at his own hands as they become transparent. His black hoodie sleeves and silver chain are partially fading. Medium close-up, glowing blue magical particles, surprised expression, soft cinematic lighting.",
+     "motion_prompt": "Orna raises both hands in front of his face and slowly waves them, testing his invisible power. Camera makes a subtle semicircle around him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna completely invisible except for a circular ripple of blue light where his body should be. A school bathroom sink and mirror remain clearly visible. Low-angle composition, magical bloom, deep cinematic shadows.",
+     "motion_prompt": "A blue energy ripple expands outward from Orna's invisible position. Camera pulls backward to reveal the empty bathroom.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna reappears suddenly in front of the mirror, laughing with an excited expression, one hand raised triumphantly. His messy dark brown hair, black star hoodie, grey cargo pants, chunky white sneakers, and silver necklace are clearly visible. Medium shot, bright warm lighting.",
+     "motion_prompt": "Orna snaps his fingers and his body instantly reappears. He laughs and gives himself a confident thumbs-up. Camera gently pushes closer.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "speed": 1.08,
+   "pause": 0.4,
+   "text": "Aku sering menghilang untuk kabur dari guru, mencuri makanan Bram, bahkan membuatnya ketakutan dengan suara misterius.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna disappearing behind a row of school lockers while Bram, a Roblox-style blocky teenage boy with fluffy dark hair, expressive eyebrows, red varsity jacket with white sleeve stripes, black T-shirt, black trousers, and chunky grey sneakers, stands nearby looking confused. School corridor, wide shot, vivid colors.",
+     "motion_prompt": "Orna fades out behind the lockers while Bram turns around looking for him. Camera pans from Orna's position toward Bram.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Bram sitting at a school cafeteria table, looking shocked as a sandwich mysteriously floats in front of him. Orna is invisible, with only a faint transparent hand holding the sandwich visible. Bright cafeteria background, medium shot, playful atmosphere.",
+     "motion_prompt": "The sandwich slowly rises from Bram's tray and moves sideways. Bram's eyebrows shoot upward as the camera tracks the floating sandwich.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Bram jumping backward in surprise in an empty school classroom as an invisible Orna creates a mysterious floating pencil and knocks a chair slightly sideways. Bram's red varsity jacket and expressive cartoon face are prominent. Dynamic low-angle medium shot, colorful classroom lighting.",
+     "motion_prompt": "Bram suddenly jumps backward while the pencil spins in the air. Camera makes a quick comedic whip-pan toward him.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "speed": 1.02,
+   "pause": 0.5,
+   "text": "Tapi ada satu hal yang nggak masuk akal, setiap aku bersembunyi, Sera selalu tahu di mana aku berada.",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna hiding behind a school staircase pillar, his black hoodie and messy dark brown hair barely visible. Sera stands several meters away in her mint green hoodie, navy pleated skirt, white knee socks, pastel sneakers, and yellow hair clip, calmly looking toward his hiding spot. Wide shot, warm afternoon light.",
+     "motion_prompt": "Sera slowly turns her head toward the pillar. Orna freezes behind it. Camera slowly slides sideways to reveal both characters.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Close-up of Sera's gentle cartoon eyes and small knowing smile. Her short wavy chestnut hair and tiny yellow hair clip are clearly visible. Blurred school hallway in the background, warm golden lighting, shallow depth of field.",
+     "motion_prompt": "Sera blinks once and gives a tiny knowing smile. Camera slowly pushes toward her face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna peeking from behind the staircase pillar with a confused expression, one hand gripping the wall. His oversized black hoodie with white star logo and silver chain are visible. Sera is standing in the distant background. Over-the-shoulder composition, cinematic lighting.",
+     "motion_prompt": "Orna slowly leans farther out from behind the pillar, then quickly pulls back. Camera follows his movement with a short sideways slide.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.4,
+   "text": "Aku pernah bersembunyi di lorong rahasia belakang perpustakaan, tapi tiba-tiba dia muncul sambil memanggil namaku.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing inside a narrow hidden passage behind the school library, surrounded by old brick walls, exposed pipes, dusty shelves, and a dim ceiling lamp. He is completely invisible except for his chunky white sneakers faintly shimmering. Wide establishing shot, mysterious atmosphere, cool lighting.",
+     "motion_prompt": "The camera slowly travels through the narrow passage toward Orna's invisible hiding place. Dust particles float in the light.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Sera entering the secret hallway behind the library, holding her small blue diary against her mint green hoodie. Her chestnut wavy hair and yellow hair clip are visible. She looks toward the dark end of the passage with a calm expression. Low-angle medium shot, soft warm light from the entrance.",
+     "motion_prompt": "Sera walks slowly into the passage and stops, turning her head toward Orna's hiding place. Camera tracks backward in front of her.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Close-up of Sera pointing gently toward an apparently empty dark corner of the secret passage, with a small smile. Orna remains invisible in the shadows. Strong contrast between warm light on Sera and cool shadows behind her, dramatic close-up.",
+     "motion_prompt": "Sera raises one finger and points toward the corner, speaking softly. Camera slowly zooms toward the empty corner.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.5,
+   "text": "Besoknya, aku mencoba bersembunyi di atap gedung sekolah, dan lagi-lagi dia menemukanku tanpa kesulitan.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D game render. Orna crouching behind a large rooftop ventilation unit on top of a modern school building. His messy dark brown hair, black hoodie, grey cargo pants, and white sneakers are visible despite his partially transparent body. Wide aerial establishing composition, bright blue sky, warm afternoon sunlight.",
+     "motion_prompt": "Orna quietly lowers himself behind the ventilation unit. Camera cranes downward from the open rooftop toward his hiding spot.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Sera standing alone on the school rooftop near a chain-link safety fence, mint green hoodie moving slightly in the breeze, blue diary held in one hand. She looks directly toward Orna's hidden position. Medium-wide shot, cinematic sunset light.",
+     "motion_prompt": "Sera walks toward the ventilation unit with a calm expression. Camera tracks beside her as the wind gently moves her hair.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of Orna peeking around the rooftop ventilation unit, eyes widened in disbelief. His messy dark brown hair and one sticking-up strand are prominent. In the blurred background Sera stands looking toward him. Dramatic shallow depth of field, sunset rim lighting.",
+     "motion_prompt": "Orna slowly peeks around the corner, then pulls his head back in shock. Camera quickly zooms toward his eyes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.5,
+   "text": "Aku mulai curiga kalau Sera punya kekuatan yang sama, atau mungkin kemampuan untuk melihat orang tak terlihat.",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing in an empty classroom, leaning against a desk with arms crossed, looking suspicious and thoughtful. Black hoodie, grey cargo pants, silver chain, messy dark brown hair. Medium shot, dramatic window light and cinematic depth of field.",
+     "motion_prompt": "Orna slowly crosses his arms and looks toward the classroom door. Camera makes a slow push-in.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of Orna's hands holding a small glowing blue magical orb, symbolizing his invisibility ability. His black hoodie sleeves and silver chain edge appear in frame. Dark classroom background, luminous blue reflections, macro detail shot.",
+     "motion_prompt": "The blue orb pulses gently in Orna's hands. Camera rotates slowly around the glowing energy.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08c",
+     "image_prompt": "Vertical 9:16 Roblox-style cinematic render. Orna looking through a classroom window toward Sera standing in the school courtyard, wondering how she finds him. Orna's reflection appears faintly in the glass. Over-the-shoulder shot, warm sunlight outside and cool shadows inside.",
+     "motion_prompt": "Orna leans closer to the window while Sera walks across the courtyard. Camera slowly shifts focus from Orna's reflection to Sera.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.6,
+   "text": "Akhirnya, aku menunggunya di taman bermain lama dan langsung bertanya, bagaimana kamu bisa selalu melihatku?",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Wide establishing shot of an abandoned old school playground with rusty swings, faded slides, cracked pavement, overgrown grass, and a large old tree. Orna stands alone near the swings wearing his black star hoodie, grey cargo pants, white sneakers, and silver necklace. Late afternoon golden light, nostalgic cinematic atmosphere.",
+     "motion_prompt": "The camera slowly glides across the empty playground toward Orna. The rusty swing moves gently in the breeze.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna standing face-to-face with Sera beside an old playground slide. Orna looks serious and confused while Sera holds her small blue diary. Both full characters clearly visible, medium two-shot, warm sunset lighting, soft shadows.",
+     "motion_prompt": "Orna takes one step toward Sera and raises his hand as if asking a question. Sera remains still. Camera slowly moves closer between them.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style render. Over-the-shoulder shot from behind Orna, showing Sera's gentle face as he confronts her about always finding him. Her short chestnut hair, yellow hair clip, mint green hoodie, and blue diary are clearly visible. Golden backlight, emotional atmosphere.",
+     "motion_prompt": "Sera looks up at Orna while holding the diary closer to her chest. Camera slowly pushes toward her expression.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "sedih",
+   "speed": 0.95,
+   "pause": 0.7,
+   "text": "Sera hanya tersenyum kecil, lalu mengeluarkan sebuah buku harian biru yang sudah terlihat sangat tua.",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Sera standing beside the old playground slide, looking down with a small emotional smile while holding a worn blue diary with faded corners. Mint green hoodie, navy pleated skirt, white knee socks, pastel sneakers, chestnut wavy hair with yellow hair clip. Medium close-up, warm sunset lighting.",
+     "motion_prompt": "Sera lowers her gaze and gently runs her fingers over the diary cover. Camera tilts down with her hands.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Vertical 9:16 Roblox-style cinematic render. Extreme close-up of Sera's hands carefully opening an old blue diary. The faded blue cover, slightly yellowed pages, and small handwritten-looking decorative marks are visible but no readable text. Golden sunlight illuminates the paper, macro shot.",
+     "motion_prompt": "Sera slowly opens the diary. The old pages flutter slightly in the breeze. Camera pushes toward the first page.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Orna watching Sera open the diary, his confident expression slowly changing into confusion and curiosity. His black hoodie, silver chain, and messy dark brown hair remain consistent. Close-up profile shot, warm soft lighting, shallow depth of field.",
+     "motion_prompt": "Orna tilts his head and leans forward slightly to see the diary. Camera shifts focus from his face to the diary.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "sedih",
+   "speed": 0.92,
+   "pause": 0.8,
+   "text": "Dia membuka salah satu halaman dan menunjukkan foto dua anak kecil yang sedang bermain bersama, salah satunya adalah aku.",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Top-down close-up of an old photograph placed inside Sera's open blue diary. The photograph depicts young Orna, a Roblox-style blocky boy with messy dark brown hair, black hoodie with a small white four-point star, grey pants, and white sneakers, sitting beside young Sera, a Roblox-style blocky girl with short chestnut hair, yellow hair clip, mint green hoodie, and navy skirt. They are smiling together on a playground swing. Warm nostalgic lighting, no readable text.",
+     "motion_prompt": "The camera slowly zooms into the photograph as Sera's hand gently touches its corner.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Nostalgic flashback at an old playground. Young Orna, approximately 8 years old, with messy dark brown hair, black hoodie with white four-point star, grey pants, and white sneakers, happily offers a hand to young Sera, approximately 8 years old, with short chestnut hair, yellow hair clip, mint green hoodie, navy skirt, and pastel sneakers. Both sit beside a colorful swing set. Wide shot, dreamy golden sunlight.",
+     "motion_prompt": "Young Orna reaches out to help young Sera stand up. Sera accepts his hand and smiles. Camera gently circles around them.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11c",
+     "image_prompt": "Vertical 9:16 Roblox-style cinematic render. Close-up of present-day Orna looking at the photograph with wide emotional eyes and a slightly open mouth. His messy dark brown hair, black hoodie collar, and silver necklace are visible. Sera is softly blurred beside him holding the diary. Warm golden lighting, emotional depth of field.",
+     "motion_prompt": "Orna's expression changes from confusion to recognition. He slowly lowers his head. Camera pushes closer to his eyes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Ternyata dulu, sebelum aku pindah sekolah, aku pernah berteman dengannya saat dia merasa sendirian dan nggak punya siapa-siapa.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Flashback to a quiet old playground under cloudy afternoon skies. Young Sera, an 8-year-old blocky girl with short wavy chestnut hair, tiny yellow hair clip, mint green hoodie, navy pleated skirt, white socks, and pastel sneakers, sits alone on a swing looking sad. Wide lonely composition, muted colors, soft cinematic shadows.",
+     "motion_prompt": "Young Sera slowly swings back and forth alone while looking down at her shoes. Camera slowly pulls away to emphasize the empty playground.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Young Orna, an 8-year-old blocky boy with messy dark brown hair, black hoodie with a white four-point star, grey pants, and white sneakers, approaches young Sera at the playground and offers her a small colorful toy. Young Sera looks up in surprise. Medium two-shot, gentle warm sunlight.",
+     "motion_prompt": "Young Orna extends the toy toward young Sera. She slowly looks up and reaches out to accept it. Camera tracks gently toward their hands.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Flashback wide shot of young Orna and young Sera happily running together across the old playground, laughing beside colorful swings and a slide. Both characters maintain their established childhood outfits and hairstyles. Bright golden sunlight, dreamy atmosphere, vibrant colors.",
+     "motion_prompt": "Young Orna and young Sera run together toward the swings. Camera follows them from behind before gently rising into a wider view.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.8,
+   "text": "Sera kemudian berkata pelan bahwa dia sebenarnya nggak pernah bisa melihat tubuhku saat menghilang, tapi dia masih ingat kebiasaanku mengetuk tiga kali sebelum bersembunyi.",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Present-day Sera standing beside Orna at the old playground, holding the open blue diary close to her chest. She looks gently at Orna with a sincere expression. Orna stands opposite her in his black hoodie and grey cargo pants. Medium two-shot, sunset lighting, emotional cinematic composition.",
+     "motion_prompt": "Sera slowly shakes her head and gives Orna a reassuring smile. Camera gently moves from her side toward Orna.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Extreme close-up of Sera's hand holding the old blue diary open to a page containing three small hand-drawn tapping marks beside a childhood photograph of Orna. Sera's mint green sleeve visible, warm sunlight on the aged paper, detailed macro composition, no readable text.",
+     "motion_prompt": "Sera's index finger gently taps three times on the diary page. Camera follows each tap with subtle close-up movements.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13c",
+     "image_prompt": "Vertical 9:16 Roblox-style cinematic 3D render. Flashback close-up of young Orna's hand tapping three times against an old playground tree before he hides behind it. His black hoodie sleeve is visible. The blurred background shows young Sera waiting nearby in her mint green hoodie and navy skirt. Warm nostalgic lighting, low-angle detail shot.",
+     "motion_prompt": "Young Orna's hand knocks against the tree three distinct times. Camera tracks the hand and then shifts focus toward young Sera.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 1,
+   "text": "[sigh] Saat itu aku terdiam, karena ternyata selama ini dia bukan sedang melihat kekuatanku, melainkan mengingat kebiasaan kecil dari seseorang yang pernah membuatnya merasa berharga.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of Orna standing motionless at the old playground, eyes slightly lowered and expression deeply emotional. His messy dark brown hair, black hoodie with white star, and silver necklace are clearly visible. Sera is softly blurred in the background. Warm sunset rim lighting, cinematic shallow depth of field.",
+     "motion_prompt": "Orna slowly blinks and lowers his gaze. Camera gradually pushes closer to his face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Vertical 9:16 Roblox-style cinematic render. Orna and Sera standing quietly facing each other beside the old playground swing. Sera holds her blue diary while Orna looks at her with a regretful and grateful expression. Medium-wide shot, soft orange sunset, gentle glowing bloom, peaceful emotional atmosphere.",
+     "motion_prompt": "Orna takes a hesitant step closer to Sera. Sera remains still and gives him a gentle smile. Camera slowly arcs around both characters.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14c",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up of Orna's hand gently reaching toward Sera's hand, with Sera's fingers still resting on the worn blue diary. Their hands nearly touch. The black hoodie sleeve and mint green hoodie sleeve are visible. Warm golden light, emotional macro composition.",
+     "motion_prompt": "Orna slowly extends his hand and Sera moves hers toward his. Camera gently pushes toward their almost-touching hands.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "sedih",
+   "speed": 0.85,
+   "pause": 1.5,
+   "text": "Aku memeluknya erat dan berjanji nggak akan melupakan persahabatan kami lagi, karena ternyata orang yang benar-benar mengenal kita nggak membutuhkan kekuatan untuk menemukan kita, bahkan saat seluruh dunia tak bisa melihat kita.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D cinematic render. Orna hugging Sera tightly beside the old playground swing. Orna wears his oversized black hoodie with white four-point star, light grey cargo pants, white sneakers, and silver chain. Sera wears her mint green hoodie, navy pleated skirt, white knee socks, pastel sneakers, and yellow hair clip. Her small blue diary rests safely in one hand. Medium shot, beautiful golden sunset, emotional warm atmosphere.",
+     "motion_prompt": "Orna gently wraps both arms around Sera. Sera returns the hug and closes her eyes. Camera slowly circles them with a gentle cinematic movement.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Vertical 9:16 Roblox-style 3D render. Close-up from behind Sera's shoulder showing Orna smiling softly with slightly emotional cartoon eyes while hugging her. His messy dark brown hair and thin silver chain are visible. The old playground is blurred behind them, golden sunlight and soft glowing bloom.",
+     "motion_prompt": "Orna slowly closes his eyes and smiles while holding Sera. Camera gently pushes closer to his expression.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15c",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render. Final wide shot of Orna and Sera sitting side by side on the old playground swing, looking toward the glowing sunset. Orna wears his consistent black hoodie, grey cargo pants, white sneakers, and silver necklace. Sera wears her mint green hoodie, navy skirt, white socks, pastel sneakers, and yellow hair clip, holding her blue diary on her lap. Long shadows across the playground, peaceful golden sky, nostalgic atmosphere, beautiful cinematic depth of field.",
+     "motion_prompt": "The swing moves gently as Orna and Sera sit together. Camera slowly pulls backward and rises, revealing the entire quiet playground under the sunset. End with a soft fade to black.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
