@@ -3,11 +3,20 @@
 // Pekerja ini lalu: narasi (Action) → atur jumlah/durasi shot sesuai narasi → klip Google Flow (flow-mcp)
 // → unggah klip + gambar kunci → rakit (Action) → selesai. Status ditulis ke projects/<slug>/produksi.json.
 // Jalankan: node pekerja_produksi.mjs   (atau 4-PEKERJA-PRODUKSI.cmd)
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import readline from "node:readline/promises";
+
+// koneksi internet/GitHub/flow-mcp kadang putus sesaat ("fetch failed"): coba ulang, jangan langsung gagal
+const _fetch = globalThis.fetch;
+globalThis.fetch = async (url, opt) => {
+  for (let i = 0; ; i++) {
+    try { return await _fetch(url, opt); }
+    catch (e) { if (i >= 5) throw e; console.log(`koneksi gagal (${e.message}), coba lagi ${i + 1}/5`); await new Promise((r) => setTimeout(r, 5000 * (i + 1))); }
+  }
+};
 
 const HOME = join(homedir(), ".studio-cerita");
 mkdirSync(join(HOME, "refs"), { recursive: true });
@@ -216,7 +225,10 @@ async function produksi(slug, req) {
     const jobs = [];
     try {
       const st = await flow("status", { detailed: false });
-      const aktif = (st.jobs || []).filter((j) => String(j.project || "").endsWith(slug) && !["done", "failed", "cancelled", "canceled"].includes(j.status));
+      const baru = (j) => (j.files || []).some((x) => { try { return existsSync(x) && Date.now() - statSync(x).mtimeMs < 12 * 3600e3; } catch { return false; } });
+      // job yang masih antre/jalan, atau sudah jadi tapi belum sempat diunggah (pekerja sempat mati)
+      const aktif = (st.jobs || []).filter((j) => String(j.project || "").endsWith(slug) &&
+        (j.status === "done" ? baru(j) : !["failed", "cancelled", "canceled"].includes(j.status)));
       for (const j of aktif) {
         const i = todo.findIndex((s, k) => scenes[k] && j.prompt && j.prompt.includes(s.motion_prompt.slice(0, 80)));
         if (i >= 0) { jobs.push({ id: j.id, shot: todo[i].id, done: false }); log(`pakai job yang sudah antre: ${todo[i].id}`); todo.splice(i, 1); scenes.splice(i, 1); }
