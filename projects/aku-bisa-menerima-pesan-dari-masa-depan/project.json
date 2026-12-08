@@ -1,0 +1,1114 @@
+{
+ "slug": "aku-bisa-menerima-pesan-dari-masa-depan",
+ "title": "AKU BISA MENERIMA PESAN DARI MASA DEPAN",
+ "aspect": "9:16",
+ "language": "id",
+ "style_prefix": "Roblox-style 3D game render, blocky avatar characters with simple flat faces, smooth plastic materials, soft global illumination and gentle shadows, glowing bloom effects, vivid saturated colors, cinematic depth of field, vertical 9:16 composition, no text, no logos.",
+ "image_model": "byte-plus-seedream-5-5",
+ "default_model": "vivix-w1",
+ "characters": [
+  {
+   "id": "orna",
+   "name": "Orna",
+   "desc": "Roblox-style blocky boy avatar with a classic blocky body (square head, rectangular torso, block arms and legs), teenage look, messy dark brown hair with one strand sticking up, simple flat cartoon face with bright confident eyes and a small smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace",
+   "ref": "refs/orna.jpg"
+  },
+  {
+   "id": "naren",
+   "name": "Naren",
+   "desc": "Roblox-style blocky teenage boy avatar, classic square head and rectangular blocky body, short neatly styled dark blue hair, round black glasses, expressive worried cartoon eyes, navy blue jacket over a white shirt, black pants, white sneakers, carrying a smartphone with a small yellow rubber duck keychain attached to its case.",
+   "ref": ""
+  },
+  {
+   "id": "naren-dewasa",
+   "name": "Naren Dewasa",
+   "desc": "Roblox-style blocky adult male avatar, mature square face with subtle facial lines, slightly messy dark blue hair, tired expressive eyes behind round glasses, dark futuristic long coat over a black shirt, black trousers, dark boots, glowing technological wrist device, holding a smartphone identical to Naren's childhood phone, worn and emotional expression.",
+   "ref": ""
+  }
+ ],
+ "voice": {
+  "engine": "omnivoice",
+  "instruct": "male, young adult, low pitch",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "source": {
+  "idea_file": "ide-tt-tikanblok-7715611567185759506.json",
+  "idea_index": 0,
+  "judul": "AKU BISA MENERIMA PESAN DARI MASA DEPAN"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.3,
+   "text": "Bayangkan, ponselku bisa menerima pesan dari dua puluh tahun mendatang!",
+   "shots": [
+    {
+     "id": "s01a",
+     "image_prompt": "Vertical 9:16 cinematic Roblox-style 3D render, extreme close-up of a smartphone floating above a dark bedroom desk, mysterious glowing blue notification illuminating the screen, futuristic digital particles emerging from the display, blurred modern city skyline outside the window, dramatic blue lighting, no readable text, no logos.",
+     "motion_prompt": "Camera rapidly dollies toward the smartphone as its screen flashes and blue particles spiral outward. Distant city traffic moves outside the window.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01b",
+     "image_prompt": "Orna, Roblox-style blocky teenage boy with classic square head, messy dark brown hair with one strand sticking up, bright cartoon eyes, oversized black hoodie with small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles and thin silver chain, standing in a dark blue bedroom staring at a glowing smartphone with a shocked expression, cinematic low angle.",
+     "motion_prompt": "Camera slowly cranes upward from Orna's sneakers toward his astonished face as he raises the glowing phone. Blue light pulses across his hoodie while city lights flicker outside.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s01c",
+     "image_prompt": "Wide aerial view of a futuristic Roblox-style modern city at midnight, skyscrapers covered in colorful neon lights, countless apartment windows glowing, elevated roads filled with tiny moving vehicles, deep blue night sky, mysterious luminous blue streak stretching between buildings.",
+     "motion_prompt": "Camera flies between skyscrapers and gradually tilts toward a mysterious blue glow above the city. Tiny pedestrians and vehicles continue moving below.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "speed": 1,
+   "pause": 0.3,
+   "text": "Awalnya kupikir cuma prank, sampai pesannya benar-benar terbukti.",
+   "shots": [
+    {
+     "id": "s02a",
+     "image_prompt": "Orna sitting on the edge of his bedroom bed, holding a smartphone with one eyebrow raised and a skeptical cartoon expression, blue LED lighting, messy desk and gaming accessories, vertical cinematic medium shot.",
+     "motion_prompt": "Camera slowly pushes toward Orna as he tilts the phone and shrugs. Blue ambient lighting flickers and distant apartment silhouettes move behind the window.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02b",
+     "image_prompt": "Extreme close-up of Orna's smartphone displaying an ominous incoming message notification with a glowing blue interface, his blocky fingers gripping the device, reflections of his surprised eyes on the glass, no readable text.",
+     "motion_prompt": "Camera makes a slow macro orbit around the smartphone while the notification pulses. Orna's thumb hesitates above the screen.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s02c",
+     "image_prompt": "Bright modern school intersection in a colorful Roblox city during daytime, large delivery truck approaching a busy crossing, pedestrians waiting at the sidewalk, traffic lights and tall buildings, cinematic wide shot.",
+     "motion_prompt": "Camera tracks alongside the truck as it passes the busy intersection. Pedestrians cross naturally and distant vehicles move through the city.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "speed": 1.02,
+   "pause": 0.3,
+   "text": "Setiap pukul dua belas malam, notifikasi itu selalu berbunyi.",
+   "shots": [
+    {
+     "id": "s03a",
+     "image_prompt": "Dark modern bedroom at midnight, smartphone resting on a wooden desk beside a small yellow rubber duck keychain, digital clock showing midnight through illuminated clock hands without readable lettering, blue moonlight entering the window, no characters.",
+     "motion_prompt": "Camera slides across the desk toward the phone as its notification light flashes. The rubber duck keychain vibrates slightly and city lights shimmer outside.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03b",
+     "image_prompt": "Orna lying in bed in his oversized black star hoodie, messy brown hair on a pillow, reaching toward a glowing smartphone, dim blue bedroom lighting, close-up overhead composition.",
+     "motion_prompt": "Camera descends slowly from above as Orna wakes up and reaches for the phone. Curtains sway gently and faint city silhouettes move outside.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s03c",
+     "image_prompt": "Extreme close-up of smartphone notification light flashing in a completely dark bedroom, small yellow rubber duck keychain attached to the phone case, blue glowing reflections and cinematic shallow depth of field.",
+     "motion_prompt": "Camera slowly zooms into the flashing notification while the yellow duck swings back and forth. Blue light briefly illuminates the surrounding desk.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.3,
+   "text": "Pesan pertama menyuruhku jangan melewati jalan depan sekolah besok.",
+   "shots": [
+    {
+     "id": "s04a",
+     "image_prompt": "Orna standing outside a modern Roblox-style school entrance in bright daylight, checking his smartphone with a confused expression, students with colorful blocky outfits walking behind him, cinematic medium shot.",
+     "motion_prompt": "Camera tracks sideways as Orna reads his phone and looks toward the nearby road. Students walk past and school gates swing slightly.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04b",
+     "image_prompt": "POV view of a busy city road in front of a modern school, a large delivery truck visible far down the street, pedestrians crossing, colorful traffic lights, sunny blue sky, realistic Roblox-style 3D environment.",
+     "motion_prompt": "Camera slowly pushes toward the distant truck as traffic flows and pedestrians cross. The truck grows larger in the frame.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pov",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s04c",
+     "image_prompt": "Close-up of a smartphone held in a blocky hand, ominous blue notification glowing on screen, yellow rubber duck keychain hanging from the case, modern school buildings blurred behind, cinematic daylight.",
+     "motion_prompt": "Camera tilts from the dangling duck toward the glowing notification. The keychain swings as the hand trembles slightly.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "speed": 0.98,
+   "pause": 0.3,
+   "text": "Besoknya, sebuah truk kehilangan kendali tepat di sana!",
+   "shots": [
+    {
+     "id": "s05a",
+     "image_prompt": "Large delivery truck skidding dangerously across a modern Roblox-style school intersection, tires smoking, pedestrians jumping backward in shock, bright daytime city environment, dramatic low-angle action composition.",
+     "motion_prompt": "Camera rapidly tracks beside the truck as it loses control and slides across the road. Pedestrians scatter in different directions and dust bursts from the tires.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05b",
+     "image_prompt": "Orna standing safely behind a school bus stop shelter, eyes wide and mouth open in disbelief, oversized black star hoodie, truck blurred in the background, students running away, dramatic close-up.",
+     "motion_prompt": "Camera rapidly dollies toward Orna's shocked face as he turns toward the accident. Students rush past behind him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s05c",
+     "image_prompt": "Wide elevated view of a chaotic school intersection after a delivery truck stops diagonally across the road, traffic halted, startled students and pedestrians gathering at a safe distance, modern skyscrapers in the background.",
+     "motion_prompt": "Camera cranes upward revealing the entire intersection as vehicles stop and pedestrians point toward the truck. Emergency lights begin flashing in the distance.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "speed": 1,
+   "pause": 0.3,
+   "text": "Pesan berikutnya menyuruhku membawa payung, padahal langit cerah.",
+   "shots": [
+    {
+     "id": "s06a",
+     "image_prompt": "Orna standing outside a modern convenience store under a clear blue sky, holding a smartphone and looking skeptically upward, black hoodie and silver necklace, colorful storefront and pedestrians behind him, medium cinematic shot.",
+     "motion_prompt": "Camera circles slowly around Orna as he checks the weather and looks at the completely clear sky. Shoppers walk past the store.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06b",
+     "image_prompt": "Close-up of a smartphone in Orna's hand showing a blue glowing weather-related notification, yellow rubber duck keychain attached to the case, sunlit pavement reflected on the glass, shallow depth of field.",
+     "motion_prompt": "Camera moves from the yellow duck toward the screen as Orna's thumb taps the notification. Sunlight glints across the glass.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s06c",
+     "image_prompt": "A busy Roblox-style city shopping district under an unusually clear sky, pedestrians carrying shopping bags, cyclists passing storefronts, tall glass buildings reflecting bright sunlight, wide establishing shot.",
+     "motion_prompt": "Camera glides above the shopping district and descends toward the busy sidewalk. Pedestrians walk, bicycles roll past, and storefront lights flicker.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "mood": "tegang",
+   "speed": 1.08,
+   "pause": 0.3,
+   "text": "Lima menit kemudian, hujan badai mengguyur seluruh kota.",
+   "shots": [
+    {
+     "id": "s07a",
+     "image_prompt": "A sudden violent rainstorm sweeping across a futuristic Roblox-style city, enormous dark clouds covering skyscrapers, neon street signs reflecting on flooded pavement, pedestrians running for shelter, dramatic wide shot.",
+     "motion_prompt": "Camera sweeps rapidly across the city as heavy rain pours and wind pushes umbrellas sideways. Pedestrians sprint into nearby buildings.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07b",
+     "image_prompt": "Orna standing beneath a small transparent umbrella on a rain-soaked city sidewalk, wearing his black star hoodie and grey cargo pants, looking amazed at the sudden downpour, colorful neon reflections, cinematic medium shot.",
+     "motion_prompt": "Camera tracks backward in front of Orna as he opens the umbrella and looks around in disbelief. Rain splashes around his sneakers and commuters hurry past.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s07c",
+     "image_prompt": "Close-up of rainwater splashing onto a smartphone protected beneath a transparent umbrella, small yellow rubber duck keychain swinging beside the phone, neon blue and pink reflections, cinematic macro composition.",
+     "motion_prompt": "Camera slowly orbits the smartphone as raindrops slide over the umbrella and the duck swings gently. Neon reflections ripple across puddles.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "speed": 0.95,
+   "pause": 0.4,
+   "text": "Gila, orang misterius itu bahkan tahu kebiasaan kecilku!",
+   "shots": [
+    {
+     "id": "s08a",
+     "image_prompt": "Orna sitting alone at a modern rooftop cafe during late afternoon, studying his smartphone with a suspicious expression, black hoodie with white star, grey cargo pants, colorful city skyline and customers behind him.",
+     "motion_prompt": "Camera makes a gentle semicircle around Orna as he scrolls through previous notifications. Cafe customers chat and waiters move between tables.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08b",
+     "image_prompt": "POV close-up of a smartphone displaying several mysterious blue notification bubbles without readable text, reflections of skyscrapers on the screen, small yellow rubber duck keychain attached, warm afternoon light.",
+     "motion_prompt": "Camera pushes closer to the phone as notifications illuminate one after another. The duck keychain gently taps against the phone case.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pov",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s08c",
+     "image_prompt": "Wide rooftop view of the modern city at sunset, elevated train moving between buildings, pedestrians crossing a distant skybridge, colorful sunset reflected on glass skyscrapers, mysterious atmosphere.",
+     "motion_prompt": "Camera cranes upward from the rooftop cafe toward the skyline as the train glides across the frame. Tiny pedestrians continue moving on the skybridge.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.3,
+   "text": "Sampai suatu malam, pesannya berbeda dan membuatku gemetar.",
+   "shots": [
+    {
+     "id": "s09a",
+     "image_prompt": "Orna alone in his bedroom at midnight, sitting upright on his bed as his smartphone suddenly glows bright red-blue, worried cartoon eyes, deep shadows, cinematic close-up.",
+     "motion_prompt": "Camera slowly pushes toward Orna's face as the sudden notification lights up his eyes. Curtains move gently and distant apartment windows flicker.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09b",
+     "image_prompt": "Extreme close-up of a smartphone on a dark wooden desk, one unusual ominous notification illuminating the entire screen, yellow rubber duck keychain beside it, deep blue and red lighting, no readable text.",
+     "motion_prompt": "Camera quickly zooms toward the screen as the notification pulses three times. The rubber duck swings slightly and the screen flickers.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s09c",
+     "image_prompt": "Wide view of a futuristic bedroom at midnight, Orna's silhouette sitting motionless on the bed, glowing phone illuminating the room, huge city skyline visible through a rain-streaked window, suspenseful cinematic composition.",
+     "motion_prompt": "Camera slowly dollies backward from the glowing bedroom toward the window as distant lightning illuminates the skyscrapers. Orna remains frozen.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.3,
+   "text": "Jangan selamatkan Naren besok, apa pun yang terjadi!",
+   "shots": [
+    {
+     "id": "s10a",
+     "image_prompt": "Extreme close-up of a smartphone displaying a frightening blue notification with a warning symbol, Orna's fingers gripping the edges tightly, yellow rubber duck keychain visible, dark bedroom lighting, no readable text.",
+     "motion_prompt": "Camera shakes subtly while pushing toward the warning symbol. Orna's fingers tighten around the phone and the notification flashes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10b",
+     "image_prompt": "Orna standing frozen beside his bedroom desk, face pale with fear, bright cartoon eyes wide open, black star hoodie, phone glowing in his hand, dark blue cinematic lighting.",
+     "motion_prompt": "Camera slowly orbits Orna as he lowers the phone and stares ahead in disbelief. Blue light pulses across his face.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s10c",
+     "image_prompt": "Dramatic imaginary view of a deserted city intersection at night under heavy rain, a lonely pedestrian crossing beneath flickering streetlights, distant vehicle headlights approaching through mist, cinematic wide composition.",
+     "motion_prompt": "Camera tracks low across the wet empty crossing as headlights grow brighter and rain splashes across the asphalt. Distant pedestrians hurry beneath awnings.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "mood": "sedih",
+   "speed": 0.94,
+   "pause": 0.5,
+   "text": "Hah? Naren sahabatku sejak kecil, mana mungkin kutinggalkan!",
+   "shots": [
+    {
+     "id": "s11a",
+     "image_prompt": "Orna standing in his bedroom holding a smartphone close to his chest, deeply conflicted expression, messy brown hair and black hoodie, blue light on one side of his face, dramatic close-up.",
+     "motion_prompt": "Camera slowly dollies toward Orna as his eyebrows tighten and he shakes his head in disbelief. His phone vibrates in his trembling hand.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11b",
+     "image_prompt": "Naren, Roblox-style teenage boy with short dark blue hair, round glasses, worried cartoon eyes, navy blue jacket, white shirt, black pants and white sneakers, smiling warmly beside Orna in a bright school courtyard, nostalgic cinematic lighting.",
+     "motion_prompt": "Camera gently tracks past Naren as he laughs and adjusts his round glasses. Other students walk through the courtyard and chat.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s11c",
+     "image_prompt": "Naren and Orna sitting together on a school rooftop bench, Naren wearing his navy jacket and round glasses, Orna in his black star hoodie, sharing snacks and laughing, bright sunny school environment, medium-wide composition.",
+     "motion_prompt": "Camera slowly orbits the two friends as they laugh and exchange snacks. Students play basketball in the distant schoolyard.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.3,
+   "text": "Besoknya, Naren hampir tertabrak saat menyeberangi jalan.",
+   "shots": [
+    {
+     "id": "s12a",
+     "image_prompt": "Busy city pedestrian crossing during a dark cloudy afternoon, Naren with short dark blue hair, round glasses, navy jacket, white shirt and black pants stepping onto the road while distracted, traffic approaching in the background, cinematic wide shot.",
+     "motion_prompt": "Camera tracks alongside Naren as he walks onto the crossing. Vehicles approach and pedestrians on the sidewalk react with alarm.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12b",
+     "image_prompt": "Close-up of Naren's worried cartoon face behind round glasses as bright vehicle headlights reflect across his lenses, dark blue hair slightly disheveled, rainy urban street blurred behind him.",
+     "motion_prompt": "Camera rapidly pushes toward Naren's eyes as he notices the approaching vehicle and freezes. Rain streaks past the lens.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s12c",
+     "image_prompt": "POV view of a large vehicle's bright headlights approaching Naren at a city intersection, wet asphalt reflecting red traffic lights, pedestrians recoiling on both sidewalks, dramatic low perspective, no graphic violence.",
+     "motion_prompt": "Camera rushes forward slightly toward the approaching headlights and then jolts sideways as the vehicle brakes. Rainwater sprays across the road.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "pov",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "mood": "tegang",
+   "speed": 1.1,
+   "pause": 0.3,
+   "text": "Aku langsung berlari menyelamatkannya, mengabaikan semua peringatan!",
+   "shots": [
+    {
+     "id": "s13a",
+     "image_prompt": "Orna sprinting desperately across a rainy city intersection toward Naren, black hoodie with white star fluttering, light grey cargo pants and white sneakers splashing through puddles, dramatic low-angle action shot.",
+     "motion_prompt": "Camera tracks rapidly alongside Orna as he accelerates toward Naren. His sneakers splash through water while pedestrians run toward the sidewalks.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13b",
+     "image_prompt": "Orna grabbing Naren's navy jacket and pulling him backward away from the approaching vehicle, Naren's round glasses tilted, both blocky avatars displaying terrified expressions, rainy neon city intersection, dynamic cinematic composition.",
+     "motion_prompt": "Camera rapidly dollies toward the two friends as Orna pulls Naren backward. Their bodies stumble and the vehicle brakes hard in the background.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s13c",
+     "image_prompt": "Close-up of Orna and Naren sitting on the wet pavement after escaping danger, Orna breathing heavily while Naren looks at him in shock, their clothing soaked by rain, dramatic reflections from neon signs.",
+     "motion_prompt": "Camera slowly circles the two friends as Orna steadies Naren by the shoulder. Rain continues falling and pedestrians gather at a distance.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "mood": "tegang",
+   "speed": 1.12,
+   "pause": 0.3,
+   "text": "Tiba-tiba ponselku menyala, menampilkan pesan yang membuatku membeku.",
+   "shots": [
+    {
+     "id": "s14a",
+     "image_prompt": "Smartphone glowing intensely in Orna's wet hand, blue holographic light spreading across the rain-soaked pavement, small yellow rubber duck keychain dangling from the case, cinematic macro shot.",
+     "motion_prompt": "Camera rapidly tilts down toward the smartphone as its screen suddenly illuminates. The rubber duck swings violently and blue particles rise from the display.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14b",
+     "image_prompt": "Orna standing in the middle of the rainy intersection, staring at his glowing phone with a completely frozen expression, black hoodie soaked, Naren blurred behind him, dramatic close-up with neon reflections.",
+     "motion_prompt": "Camera slowly dollies toward Orna's face as his pupils widen and his breathing stops. Rain falls heavily around him while distant pedestrians move.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s14c",
+     "image_prompt": "POV perspective from Orna looking down at a smartphone projecting a mysterious blue holographic silhouette of an adult blocky man, glowing particles surrounding the screen, wet pavement and blurred city lights behind, no readable text.",
+     "motion_prompt": "Camera slowly zooms into the holographic silhouette as it flickers and becomes more detailed. Blue energy ripples outward from the phone.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pov",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.5,
+   "text": "Aku bukan dirimu, Orna. Aku Naren, dua puluh tahun kemudian.",
+   "shots": [
+    {
+     "id": "s15a",
+     "image_prompt": "Naren Dewasa, Roblox-style blocky adult male with slightly messy dark blue hair, tired eyes behind round glasses, subtle facial lines, dark futuristic coat, black trousers, dark boots and glowing wrist device, appearing as a blue hologram above Orna's smartphone, mysterious rainy background.",
+     "motion_prompt": "Camera slowly orbits the holographic Naren Dewasa as his mouth moves and his tired eyes look directly toward Orna. Digital particles flicker around his body.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15b",
+     "image_prompt": "Extreme close-up of Naren Dewasa's tired expressive eyes behind round glasses, subtle facial lines, dark blue hair and cold blue holographic illumination, cinematic shallow depth of field.",
+     "motion_prompt": "Camera slowly pushes closer to Naren Dewasa's eyes as his expression changes from fear to sadness. Holographic light ripples across his glasses.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s15c",
+     "image_prompt": "Orna looking down at his smartphone in disbelief, while the holographic Naren Dewasa appears reflected across his wide cartoon eyes, rainy city intersection behind him, emotional over-the-shoulder composition.",
+     "motion_prompt": "Camera moves over Orna's shoulder toward the reflected hologram as he slowly raises his head. Rain and distant traffic continue moving.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "mood": "sedih",
+   "speed": 0.9,
+   "pause": 0.5,
+   "text": "Di masa depanku, kau mengorbankan nyawamu demi menyelamatkanku.",
+   "shots": [
+    {
+     "id": "s16a",
+     "image_prompt": "Sepia-toned futuristic flashback, adult Orna wearing his recognizable black hoodie with white star, light grey cargo pants and silver chain, standing protectively in front of adult Naren in a dark futuristic coat, dramatic vehicle headlights illuminating a rainy road, emotional cinematic wide shot, no graphic violence.",
+     "motion_prompt": "Camera tracks slowly toward adult Orna as he moves in front of Naren Dewasa. Rain falls in slow motion and headlights intensify behind them.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pov",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s16b",
+     "image_prompt": "Naren Dewasa kneeling on a rain-soaked futuristic road, wearing dark coat and glowing wrist device, holding the motionless hand of adult Orna whose recognizable black hoodie and silver necklace are visible, sepia cinematic lighting, non-graphic emotional scene.",
+     "motion_prompt": "Camera slowly descends toward Naren Dewasa as he bends forward in grief and clutches Orna's hand. Rain splashes around them and distant vehicles stop.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s16c",
+     "image_prompt": "Close-up of Naren Dewasa crying behind round glasses, tears running down his blocky cheeks, dark futuristic coat wet from rain, faint reflection of Orna's black hoodie visible in his lenses, sepia color grading.",
+     "motion_prompt": "Camera slowly pushes toward Naren Dewasa's trembling face as he closes his eyes and lowers his head. Rain trickles down his glasses.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "mood": "tegang",
+   "speed": 1.05,
+   "pause": 0.4,
+   "text": "Aku mengirim semua pesan itu agar sejarah tidak terulang.",
+   "shots": [
+    {
+     "id": "s17a",
+     "image_prompt": "Naren Dewasa standing inside a mysterious futuristic time laboratory, dark blue coat, glowing wrist device, round glasses, surrounded by enormous circular holographic rings and floating clocks, blue energy illuminating the room, cinematic wide shot.",
+     "motion_prompt": "Camera circles Naren Dewasa as he raises his glowing wrist device. Circular holographic rings rotate and distant technicians move between futuristic consoles.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s17b",
+     "image_prompt": "Close-up of Naren Dewasa's glowing wrist device displaying a blue holographic timeline with branching luminous paths, his blocky fingers manipulating floating controls, dark futuristic laboratory, macro cinematic angle.",
+     "motion_prompt": "Camera pushes toward the wrist device as Naren Dewasa swipes through several holographic timelines. Light particles travel rapidly across the interface.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s17c",
+     "image_prompt": "Orna and holographic Naren Dewasa facing each other across a glowing smartphone, rainy intersection surrounding them, Orna visibly emotional while Naren Dewasa looks exhausted, dramatic symmetrical composition.",
+     "motion_prompt": "Camera slowly dollies sideways between Orna and Naren Dewasa as the hologram flickers. Rain continues while blue energy particles float between them.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "mood": "sedih",
+   "speed": 0.88,
+   "pause": 0.6,
+   "text": "Pesan terakhirnya berbunyi, Kali ini biarkan aku yang menyelamatkanmu.",
+   "shots": [
+    {
+     "id": "s18a",
+     "image_prompt": "Extreme close-up of a smartphone displaying a final glowing blue message bubble, yellow rubber duck keychain hanging from the case, rain droplets on the glass, emotional blue lighting, no readable text.",
+     "motion_prompt": "Camera slowly pushes toward the final notification as the screen glows brighter. The yellow duck swings gently and gradually comes to rest.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s18b",
+     "image_prompt": "Naren Dewasa hologram looking directly toward the viewer with tired but loving eyes, slightly messy dark blue hair, round glasses, dark futuristic coat, one hand extended toward the camera, dark blue cinematic background.",
+     "motion_prompt": "Camera slowly moves closer to Naren Dewasa's outstretched hand as his expression softens into a faint smile. His holographic outline flickers.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s18c",
+     "image_prompt": "Orna looking at his smartphone with tears forming in his bright cartoon eyes, wet black star hoodie, dark rainy intersection reflected in the phone glass, intimate emotional close-up.",
+     "motion_prompt": "Camera slowly pushes toward Orna as he lowers the phone and blinks back tears. Rain falls softly behind him.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "mood": "tegang",
+   "speed": 1,
+   "pause": 0.4,
+   "text": "Tiba-tiba terdengar suara cit-cit dari luar rumahku.",
+   "shots": [
+    {
+     "id": "s19a",
+     "image_prompt": "Quiet exterior of Orna's modern suburban house at midnight, warm porch light illuminating wet pavement, small garden decorations, a yellow rubber duck ornament near the front steps, distant neon city skyline, cinematic wide shot.",
+     "motion_prompt": "Camera slowly glides toward the front door as the porch light flickers and rainwater drips from the roof. Distant neighbors move behind illuminated windows.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "suasana",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s19b",
+     "image_prompt": "Close-up of a small yellow rubber duck keychain hanging from a smartphone near an open doorway, warm porch light and cool moonlight mixing across the plastic surface, shallow cinematic depth of field.",
+     "motion_prompt": "Camera slowly pans toward the rubber duck as it swings and taps against the phone case. The open door moves slightly in the breeze.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s19c",
+     "image_prompt": "POV view from inside a modern house toward a dimly lit front porch, mysterious small silhouette standing near the entrance, warm yellow porch lamp contrasting with cool blue night, wet garden path.",
+     "motion_prompt": "Camera slowly dollies toward the doorway as the silhouette shifts its weight. Porch light flickers and distant city traffic passes.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pov",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "mood": "sedih",
+   "speed": 0.88,
+   "pause": 0.6,
+   "text": "Saat menoleh, Naren kecil berdiri sambil menggenggam ponsel yang sama.",
+   "shots": [
+    {
+     "id": "s20a",
+     "image_prompt": "Naren, Roblox-style teenage boy with short dark blue hair, round black glasses, navy blue jacket, white shirt, black pants and white sneakers, standing quietly outside Orna's house holding an identical smartphone with yellow rubber duck keychain, warm porch light, emotional medium shot.",
+     "motion_prompt": "Camera slowly pushes toward Naren as he raises the smartphone and looks toward the doorway. His jacket moves slightly in the night breeze.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s20b",
+     "image_prompt": "Orna standing inside his open front doorway, wearing his black hoodie with white star, grey cargo pants and silver chain, staring at Naren with a stunned expression, warm golden porch light illuminating his face, over-the-shoulder composition.",
+     "motion_prompt": "Camera slowly moves over Orna's shoulder toward Naren as Orna takes a hesitant step forward. Warm porch light flickers softly.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s20c",
+     "image_prompt": "Extreme close-up of Naren's smartphone showing an identical blue futuristic interface, small yellow rubber duck keychain clearly visible, Naren's round glasses and worried eyes reflected on the glass, warm cinematic lighting.",
+     "motion_prompt": "Camera makes a slow macro orbit around the phone as Naren tilts it toward Orna. The yellow duck swings and catches the porch light.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "mood": "sedih",
+   "speed": 0.85,
+   "pause": 0.6,
+   "text": "Dan anehnya, dia tersenyum sambil berkata, Kali ini giliranku!",
+   "shots": [
+    {
+     "id": "s21a",
+     "image_prompt": "Naren standing on Orna's front porch with a gentle smile, short dark blue hair, round glasses, navy jacket, white shirt and black pants, holding the mysterious smartphone with yellow duck keychain, warm golden light, emotional close-up.",
+     "motion_prompt": "Camera slowly dollies toward Naren's smiling face as he raises the phone slightly. The duck keychain swings while soft wind moves his jacket.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "pendukung",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s21b",
+     "image_prompt": "Orna and Naren facing each other in the doorway of a modern suburban house, Orna wearing his black star hoodie and Naren wearing his navy jacket, both holding identical glowing smartphones, warm amber lighting, emotional cinematic wide composition.",
+     "motion_prompt": "Camera slowly orbits both friends as Orna lowers his phone and Naren takes a small step forward. Warm light spills across the wet pavement.",
+     "model": "vivix-w1",
+     "seconds": 4,
+     "jenis": "utama",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    },
+    {
+     "id": "s21c",
+     "image_prompt": "Extreme close-up of the two identical smartphones held side by side, matching blue glowing interfaces and identical yellow rubber duck keychains, warm porch light and subtle mysterious blue energy connecting both devices, cinematic macro shot.",
+     "motion_prompt": "Camera slowly pushes between the two phones as their screens glow in perfect synchronization. Both rubber ducks swing simultaneously and a faint blue light connects the devices.",
+     "model": "minimax-h3-swift",
+     "seconds": 4,
+     "jenis": "detail",
+     "start": 0,
+     "weight": 1,
+     "keyframe": "",
+     "clip": "",
+     "status": "menunggu",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "outputs": []
+}
