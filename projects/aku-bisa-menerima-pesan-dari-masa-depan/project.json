@@ -476,10 +476,10 @@
      "jenis": "detail",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Could not open Flow's generation settings popover."
+     "keyframe": "media/keyframes/s09b.jpg",
+     "clip": "media/clips/s09b.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     },
     {
      "id": "s09c",
