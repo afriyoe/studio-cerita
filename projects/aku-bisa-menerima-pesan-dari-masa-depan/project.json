@@ -646,7 +646,7 @@
      "keyframe": "",
      "clip": "",
      "status": "gagal",
-     "note": "Could not open Flow's generation settings popover."
+     "note": "Flow failed this generation 2 time(s) (\"The video failed to load.\"). Nothing was charged. Try again later or reword the prompt."
     }
    ]
   },
