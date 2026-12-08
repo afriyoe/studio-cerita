@@ -286,10 +286,10 @@
      "jenis": "suasana",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Signed in, but no project is open. Call flow_open_project with one of: Dec 08 - 17:06  edit  delete | Dec 08 - 17:36  edit  delete | Dec 08 - 17:03  edit  delete | Dec 08 - 15:54  edit  delete | Dec 0"
+     "keyframe": "media/keyframes/s05c.jpg",
+     "clip": "media/clips/s05c.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     }
    ]
   },
