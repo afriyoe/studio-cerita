@@ -1000,10 +1000,10 @@
      "jenis": "pov",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Stopped because Flow reported \"unusual activity\" on the job before this. Resolve it in the Flow window, then use flow_retry."
+     "keyframe": "media/keyframes/s19c.jpg",
+     "clip": "media/clips/s19c.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     }
    ]
   },
