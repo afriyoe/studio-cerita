@@ -137,8 +137,11 @@ def main():
     # 3) gabung: latar + kartu (pop-in) + caption + narasi
     ins = ["-i", latar, "-i", vo]
     fc, last, j = [], "[0:v]", 2
+    def rentang(k):
+        a1, _, b1 = str(k).partition("-")
+        return batas[int(a1)][0], batas[int(b1 or a1)][1]
     for si, png in cfg.get("kartu", {}).items():
-        a, b = batas[int(si)]
+        a, b = rentang(si)
         ins += ["-loop", "1", "-t", f"{T:.2f}", "-i", png]
         fc.append(f"[{j}:v]scale=860:-1,format=rgba,fade=t=in:st={a:.2f}:d=0.18:alpha=1,fade=t=out:st={b - 0.15:.2f}:d=0.15:alpha=1[c{j}]")
         fc.append(f"{last}[c{j}]overlay=(W-w)/2:140:enable='between(t,{a:.2f},{b:.2f})'[v{j}]")
@@ -147,7 +150,7 @@ def main():
     fc.append(f"{last}ass={ass}:fontsdir=/usr/share/fonts/truetype/google-fonts/ofl/anton[vout]")
     ins += ["-i", whoosh]
     wi = j
-    ks = [batas[int(si)][0] for si in cfg.get("kartu", {})]
+    ks = [rentang(si)[0] for si in cfg.get("kartu", {})]
     if ks:
         fc.append(f"[{wi}:a]asplit={len(ks)}" + "".join(f"[w{k}]" for k in range(len(ks))))
         for k, a in enumerate(ks):
