@@ -68,10 +68,10 @@
      "jenis": "utama",
      "start": 0,
      "weight": 1,
-     "keyframe": "",
-     "clip": "",
-     "status": "gagal",
-     "note": "Flow refused this generation: \"We noticed some unusual activity\" (nothing was charged). The rest of the queue was stopped. Let Flow rest for a while, make one generation by hand in the Flow window, an"
+     "keyframe": "media/keyframes/s01b.jpg",
+     "clip": "media/clips/s01b.mp4",
+     "status": "klip_siap",
+     "note": "Flow PakFlow"
     },
     {
      "id": "s01c",
