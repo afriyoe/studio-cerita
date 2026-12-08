@@ -73,7 +73,14 @@ const status = async (slug, tahap, pesan, extra = {}) => {
   log(`[${slug}] ${tahap}: ${pesan}`);
   try { await ghPut(`projects/${slug}/produksi.json`, JSON.stringify({ tahap, pesan, updated: now(), ...extra }, null, 1), `Produksi ${slug}: ${tahap}`); } catch (e) { log("status gagal:", e.message); }
 };
-const detak = (pesan) => ghPut("worker/produksi.json", JSON.stringify({ last_seen: now(), pesan }, null, 1), "Detak pekerja produksi").catch(() => {});
+let detakTerakhir = 0, detakPesan = "";
+// detak paling sering tiap 10 menit (pesan sama) / 3 menit (pesan baru): setiap commit membuat build GitHub Pages diulang
+const detak = (pesan) => {
+  const t = Date.now();
+  if (t - detakTerakhir < (pesan === detakPesan ? 10 : 3) * 60e3) return Promise.resolve();
+  detakTerakhir = t; detakPesan = pesan;
+  return ghPut("worker/produksi.json", JSON.stringify({ last_seen: now(), pesan }, null, 1), "Detak pekerja produksi").catch(() => {});
+};
 
 // ---------- flow-mcp (API lokal Flow Studio) ----------
 const FLOW_HOME = process.env.FLOW_MCP_HOME || join(homedir(), ".flow-mcp");

@@ -182,7 +182,8 @@ async function writeText(path, text, sha, msg) {
   return j.content.sha;
 }
 /* media: kalau repo publik lewat Pages, path relatif; kalau tidak, raw.githubusercontent */
-const mediaURL = p => p ? (isUrl(p) ? p : location.hostname.endsWith('github.io') || !cfg.repo ? p : `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${p}`) : '';
+// media selalu dari raw GitHub: langsung tersedia setelah commit (GitHub Pages sering tertinggal/batal build karena commit beruntun)
+const mediaURL = p => p ? (isUrl(p) ? p : `https://raw.githubusercontent.com/${cfg.repo || 'afriyoe/studio-cerita'}/${cfg.branch || 'main'}/${p}`) : '';
 /* path media milik proyek: URL OpenArt (belum disalin Action) dipakai apa adanya */
 const projMedia = (slug, p) => p ? mediaURL(isUrl(p) ? p : `projects/${slug}/${p}`) : '';
 
@@ -239,7 +240,7 @@ function render() {
 /* ---------- produksi otomatis (1 klik): narasi → klip Flow → rakit, dikerjakan pekerja di laptop ---------- */
 function produksiCard(p, all) {
   const pr = state.prod || {}, st = pr.st, req = pr.req, w = pr.w;
-  const hidup = w && (Date.now() - Date.parse(w.last_seen)) < 5 * 60e3;
+  const hidup = w && (Date.now() - Date.parse(w.last_seen)) < 25 * 60e3;
   const siapNaskah = p.scenes.length && p.scenes.every(sc => (sc.text || '').trim());
   const sisa = all.filter(s => s.status !== 'dilewati' && !s.clip);
   const detik = sisa.reduce((t, s) => t + (s.seconds || 4), 0);
