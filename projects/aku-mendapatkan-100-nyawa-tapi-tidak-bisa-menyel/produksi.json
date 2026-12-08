@@ -1,5 +1,10 @@
 {
- "tahap": "rakit",
- "pesan": "merakit video (GitHub Action)",
- "updated": "2026-12-08T04:00:44.565Z"
+ "tahap": "selesai",
+ "pesan": "video jadi",
+ "updated": "2026-12-08T04:03:09.713Z",
+ "video": {
+  "file": "output/video-20261208-0402.mp4",
+  "label": "Rakitan otomatis (49/49 shot berupa klip)",
+  "date": "2026-12-08"
+ }
 }
