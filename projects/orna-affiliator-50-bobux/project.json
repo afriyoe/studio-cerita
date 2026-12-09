@@ -1,0 +1,90 @@
+{
+ "slug": "orna-affiliator-50-bobux",
+ "title": "ORNA STORE: Cara Jadi Affiliator",
+ "aspect": "9:16",
+ "language": "id",
+ "voice": {
+  "engine": "omnivoice",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "characters": [
+  {
+   "name": "Orna",
+   "ref": "refs/orna.jpg"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Mau dapet Bobux gratis cuma modal bagiin kode? Gini caranya!",
+   "shots": []
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kamu bisa jadi affiliator ORNA STORE, dan dapet lima puluh Bobux tiap seribu Bobux yang dibeli pakai kodemu.",
+   "shots": []
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Pertama, buka web ORNA STORE, cus link-nya ada di biyo.",
+   "shots": []
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Terus pilih menu beli Bobux, dan tekan tombol jadi affiliator ORNA.",
+   "shots": []
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Masuk pakai akun Discord, Google, atau Facebook, bebas pilih yang mana.",
+   "shots": []
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Abis itu, ketik username Roblox kamu, terus bikin kode yang gampang diinget.",
+   "shots": []
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Tekan daftar dan dapatkan kode, dan boom, kode kamu langsung jadi!",
+   "shots": []
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Sekarang tinggal tekan salin ajakan, terus share ke grup, Discord, atau bio kamu.",
+   "shots": []
+  },
+  {
+   "id": "s09",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Temen yang pakai kodemu dapet diskon sampai dua ribu rupiah, dan pembeliannya digabung, jadi dua ratus tambah delapan ratus juga udah dapet lima puluh Bobux!",
+   "shots": []
+  },
+  {
+   "id": "s10",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Gampang kan? Langsung daftar di ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  }
+ ],
+ "outputs": []
+}
