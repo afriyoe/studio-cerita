@@ -1,0 +1,90 @@
+{
+ "slug": "korblox-deathwalker-balik",
+ "title": "ORNA STORE: Korblox Deathwalker Balik",
+ "aspect": "9:16",
+ "language": "id",
+ "voice": {
+  "engine": "omnivoice",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "characters": [
+  {
+   "name": "Orna",
+   "ref": "refs/orna.jpg"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Gila sih, Korblox Deathwalker beneran balik lagi cuy!",
+   "shots": []
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Tapi sebelum itu, jadi kalo kamu lagi cari Bobux murce, langsung mampir ke ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Jadi di voting terakhir Plus Days, Korblox Deathwalker menang tipis banget, tiga puluh tujuh persen lawan tiga puluh enam koma dua persen!",
+   "shots": []
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Dan langsung dijual lagi tanggal tujuh Desember, harganya dua puluh sembilan ribu Bobux, cuma dua puluh empat jam.",
+   "shots": []
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Nah, kalau kamu udah langganan Plus sembilan puluh hari, kamu dapet diskon dua puluh persen, jadi harganya cuma dua puluh tiga ribu dua ratus Bobux!",
+   "shots": []
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Ini udah kedua kalinya dia balik, terakhir bulan Maret kemarin, dan dua-duanya cuma sebentar.",
+   "shots": []
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kabar baiknya, Plus Days diperpanjang sampai sembilan Desember, jadi Plus gratisnya masih bisa dipakai hari ini.",
+   "shots": []
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Pelajarannya satu, item langka kayak gini datangnya mendadak dan perginya cepat.",
+   "shots": []
+  },
+  {
+   "id": "s09",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Pertanyaanku cuma satu, kalau dia balik lagi besok, Bobux kamu udah cukup belum?",
+   "shots": []
+  },
+  {
+   "id": "s10",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Nabung Bobux-nya dari sekarang di ORNA STORE ya. Jangan lupa follow, see you!",
+   "shots": []
+  }
+ ],
+ "outputs": []
+}
