@@ -3,6 +3,7 @@
 python tools/video_info_fx.py fx.json
 fx.json: {
   "latar": ".../latar.mp4", "vo": ".../vo.wav", "ass": ".../caption.ass", "out": "hasil.mp4",
+  "vo_gain": 4, "musik": {"file": "aset/info/beat_trap_gelap.wav", "vol": 0.22},
   "orna": ["klipA.mp4", ...],      # sumber PiP saat B-roll
   "events": [
     {"tipe":"broll","img":"a.png","t0":8.5,"t1":10.3,"pip":[0,6.0]},   # gambar layar penuh + Orna kecil di pojok
@@ -118,7 +119,21 @@ def main():
 
     # audio: narasi + efek suara
     sf = [e for e in ev if e["tipe"] == "sfx"]
-    amix = ["[1:a]"]
+    # narasi dikeraskan (vo_gain dB) + kompresor biar rata dan jelas
+    fc.append(f"[1:a]aformat=channel_layouts=stereo,volume={c.get('vo_gain', 0)}dB,"
+              f"acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.5,asplit=2[vo][vokey]")
+    amix = ["[vo]"]
+    if c.get("musik"):
+        m = c["musik"]
+        ins += ["-stream_loop", "-1", "-i", m["file"]]
+        # backsound otomatis mengecil saat narasi bicara (ducking)
+        fc.append(f"[{n}:a]aformat=channel_layouts=stereo,volume={m.get('vol', 0.25)},"
+                  f"afade=t=out:st={T - 1.2:.2f}:d=1.2[mus]")
+        fc.append("[mus][vokey]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[musd]")
+        amix.append("[musd]")
+        n += 1
+    else:
+        fc.append("[vokey]anullsink")
     for k, e in enumerate(sf):
         ins += ["-i", e["file"]]
         fc.append(f"[{n}:a]volume={e.get('vol', 1.0)},adelay={int(e['t'] * 1000)}:all=1[a{k}]")
