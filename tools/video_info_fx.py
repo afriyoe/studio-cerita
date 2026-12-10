@@ -3,7 +3,7 @@
 python tools/video_info_fx.py fx.json
 fx.json: {
   "latar": ".../latar.mp4", "vo": ".../vo.wav", "ass": ".../caption.ass", "out": "hasil.mp4",
-  "vo_gain": 4, "musik": {"file": "aset/info/beat_trap_gelap.wav", "vol": 0.22},
+  "vo_gain": 7, "loudness": -11, "musik": {"file": "aset/info/beat_trap_gelap.wav", "vol": 0.22},
   "orna": ["klipA.mp4", ...],      # sumber PiP saat B-roll
   "events": [
     {"tipe":"broll","img":"a.png","t0":8.5,"t1":10.3,"pip":[0,6.0]},   # gambar layar penuh + Orna kecil di pojok
@@ -129,7 +129,7 @@ def main():
     # audio: narasi + efek suara
     sf = [e for e in ev if e["tipe"] == "sfx"]
     # narasi dikeraskan (vo_gain dB) + kompresor biar rata dan jelas
-    fc.append(f"[1:a]aformat=channel_layouts=stereo,volume={c.get('vo_gain', 0)}dB,"
+    fc.append(f"[1:a]aformat=channel_layouts=stereo,volume={c.get('vo_gain', 7)}dB,"
               f"acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.5,asplit=2[vo][vokey]")
     amix = ["[vo]"]
     if c.get("musik"):
@@ -148,7 +148,8 @@ def main():
         fc.append(f"[{n}:a]volume={e.get('vol', 1.0)},adelay={int(e['t'] * 1000)}:all=1[a{k}]")
         amix.append(f"[a{k}]")
         n += 1
-    fc.append("".join(amix) + f"amix=inputs={len(amix)}:normalize=0,alimiter=limit=0.95[aout]")
+    fc.append("".join(amix) + f"amix=inputs={len(amix)}:normalize=0,"
+              f"loudnorm=I={c.get('loudness', -11)}:TP=-1:LRA=9,aresample=48000,alimiter=limit=0.85[aout]")
     run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
          "-t", f"{T:.2f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", c["out"]])
