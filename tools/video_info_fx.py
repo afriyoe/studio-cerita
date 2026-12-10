@@ -149,7 +149,7 @@ def main():
         amix.append(f"[a{k}]")
         n += 1
     fc.append("".join(amix) + f"amix=inputs={len(amix)}:normalize=0,"
-              f"loudnorm=I={c.get('loudness', -11)}:TP=-1:LRA=9,aresample=48000,alimiter=limit=0.85[aout]")
+              f"loudnorm=I={c.get('loudness', -11)}:TP=-1:LRA=9,aresample=48000,alimiter=limit=0.85:level=0[aout]")
     run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
          "-t", f"{T:.2f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", c["out"]])
