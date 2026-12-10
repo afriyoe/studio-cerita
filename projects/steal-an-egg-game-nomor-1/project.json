@@ -1,0 +1,83 @@
+{
+ "slug": "steal-an-egg-game-nomor-1",
+ "title": "ORNA STORE: Steal An Egg",
+ "aspect": "9:16",
+ "language": "id",
+ "voice": {
+  "engine": "omnivoice",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "characters": [
+  {
+   "name": "Orna",
+   "ref": "refs/orna.jpg"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Game paling rame di Roblox sekarang bukan Brookhaven, tapi Steal An Egg cuy!",
+   "shots": []
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kalau kamu lagi cari Bobux murce, langsung mampir ke ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Game ini baru rilis Juli kemarin, tapi udah dikunjungi hampir tiga belas miliar kali.",
+   "shots": []
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Bahkan sekarang, ada lebih dari lima ratus ribu pemain yang lagi main barengan.",
+   "shots": []
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Cara mainnya simpel, curi telur dari sarang hewan raksasa, kayak T-Rex, ular, sampai yeti.",
+   "shots": []
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Terus telurnya ditetasin jadi pet langka yang ngasilin uang buat upgrade markas kamu.",
+   "shots": []
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Tapi hati-hati, pemain lain juga bisa nyolong telur dari markas kamu!",
+   "shots": []
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kamu udah dapet telur paling langka belum? Tulis di komen!",
+   "shots": []
+  },
+  {
+   "id": "s09",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Mau upgrade lebih cepet? Top up Bobux dulu di ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  }
+ ],
+ "outputs": []
+}
