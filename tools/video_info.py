@@ -11,7 +11,14 @@ config: {
 }
 Butuh: ffmpeg, faster-whisper (timing kata dari vo.wav).
 """
-import json, os, random, subprocess, sys
+import json, os, random, subprocess, sys, tempfile
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "aset", "fonts")
+
+
+def ffp(p):
+    """Path untuk filter ffmpeg (aman di Windows: C:\\x -> C\\:/x)."""
+    return os.path.abspath(p).replace("\\", "/").replace(":", "\\:")
+
 
 W, H = 1080, 1920
 
@@ -94,7 +101,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def main():
     cfg = json.load(open(sys.argv[1]))
-    tmp = cfg.get("tmp", "/tmp/video_info")
+    tmp = cfg.get("tmp", os.path.join(tempfile.gettempdir(), "video_info"))
     os.makedirs(tmp, exist_ok=True)
     vo = cfg["vo"]
     T = durasi(vo) + 0.6
@@ -147,7 +154,8 @@ def main():
             t += d
             i += 1
     lst = f"{tmp}/list.txt"
-    open(lst, "w").write("".join(f"file '{p}'\n" for p in pot))
+    garis = [os.path.abspath(p).replace("\\", "/") for p in pot]
+    open(lst, "w").write("".join(f"file '{g}'\n" for g in garis))
     latar = f"{tmp}/latar.mp4"
     sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", latar)
 
@@ -170,7 +178,7 @@ def main():
         fc.append(f"{last}[c{j}]overlay=(W-w)/2:140:enable='between(t,{a:.2f},{b:.2f})'[v{j}]")
         last = f"[v{j}]"
         j += 1
-    fc.append(f"{last}ass={ass}:fontsdir=/usr/share/fonts/truetype/google-fonts/ofl/anton[vout]")
+    fc.append(f"{last}ass=filename='{ffp(ass)}':fontsdir='{ffp(cfg.get('fontsdir', FONTS))}'[vout]")
     ins += ["-i", whoosh]
     wi = j
     ks = [rentang(si)[0] for si in cfg.get("kartu", {})]

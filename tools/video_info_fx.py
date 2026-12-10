@@ -16,7 +16,16 @@ fx.json: {
   ]
 }
 """
-import json, subprocess, sys
+import json, os, subprocess, sys
+ASET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "aset")
+INFO = os.path.join(ASET, "info")
+FONTS = os.path.join(ASET, "fonts")
+
+
+def ffp(p):
+    """Path untuk filter ffmpeg (aman di Windows: C:\\x -> C\\:/x)."""
+    return os.path.abspath(p).replace("\\", "/").replace(":", "\\:")
+
 
 W, H = 1080, 1920
 
@@ -57,7 +66,7 @@ def main():
     for e in ev:
         t = e["tipe"]
         if t == "snow":
-            ins += ["-stream_loop", "-1", "-t", f"{T:.2f}", "-i", c.get("snow", "/tmp/os/ex/snow.mov")]
+            ins += ["-stream_loop", "-1", "-t", f"{T:.2f}", "-i", c.get("snow", os.path.join(INFO, "snow.mov"))]
             fc.append(f"[{n}:v]scale={W}:{H},format=rgba,colorchannelmixer=aa=0.85[s{n}]")
             lapis(f"[s{n}]", f"between(t,{e['t0']},{e['t1']})")
             n += 1
@@ -74,7 +83,7 @@ def main():
             n += 1
             if e.get("pip") is not None:
                 ki, ss = e["pip"]
-                ins += ["-ss", f"{ss:.2f}", "-t", f"{d + 0.1:.2f}", "-i", c["orna"][ki], "-i", c.get("mask", "/tmp/os/ex/pipmask.png")]
+                ins += ["-ss", f"{ss:.2f}", "-t", f"{d + 0.1:.2f}", "-i", c["orna"][ki], "-i", c.get("mask", os.path.join(INFO, "pipmask.png"))]
                 fc.append(f"[{n}:v]scale=380:676,setsar=1,format=rgba[pv{n}];[pv{n}][{n + 1}:v]alphamerge,"
                           f"setpts=PTS-STARTPTS+{e['t0']:.2f}/TB[p{n}]")
                 lapis(f"[p{n}]", f"between(t,{e['t0']},{e['t1']})", x="660", y="1200")
@@ -84,7 +93,7 @@ def main():
             ins += ["-f", "lavfi", "-t", f"{T:.2f}", "-i", f"color=c=black@0.55:s={W}x{H}:r=30,format=rgba"]
             lapis(f"[{n}:v]", f"between(t,{e['t0']},{e['t1']})")
             n += 1
-            ins += ["-framerate", "30", "-loop", "1", "-t", f"{T:.2f}", "-i", e["site"], "-i", c.get("screenmask", "/tmp/os/ex/screenmask.png")]
+            ins += ["-framerate", "30", "-loop", "1", "-t", f"{T:.2f}", "-i", e["site"], "-i", c.get("screenmask", os.path.join(INFO, "screenmask.png"))]
             sp = e.get("scroll", 320)
             fc.append(f"[{n}:v]crop=648:1368:0:'min(ih-1368,max(0,(t-{e['t0'] + 0.4:.2f})*{sp}))',format=rgba[sc{n}];"
                       f"[sc{n}][{n + 1}:v]alphamerge[sm{n}]")
@@ -115,7 +124,7 @@ def main():
             fc.append(f"[{n}:v]fade=t=out:st={a:.2f}:d=0.18:alpha=1[f{n}]")
             lapis(f"[f{n}]", f"between(t,{a},{a + 0.18})")
             n += 1
-    fc.append(f"{cur}ass={c['ass']}:fontsdir=/usr/share/fonts/truetype/google-fonts/ofl/anton[vout]")
+    fc.append(f"{cur}ass=filename='{ffp(c['ass'])}':fontsdir='{ffp(c.get('fontsdir', FONTS))}'[vout]")
 
     # audio: narasi + efek suara
     sf = [e for e in ev if e["tipe"] == "sfx"]
