@@ -1,0 +1,83 @@
+{
+ "slug": "fragmented-robloxian-dijual",
+ "title": "ORNA STORE: Fragmented Robloxian Dijual Lagi",
+ "aspect": "9:16",
+ "language": "id",
+ "voice": {
+  "engine": "omnivoice",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "characters": [
+  {
+   "name": "Orna",
+   "ref": "refs/orna.jpg"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Plot twist! Fragmented Robloxian yang kalah voting, sekarang malah dijual lagi cuy!",
+   "shots": []
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kalau kamu lagi cari Bobux murce, langsung mampir ke ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Inget kan, di voting Plus Days dia kalah tipis banget, tiga puluh enam koma dua persen lawan Korblox Deathwalker.",
+   "shots": []
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Banyak pemain protes, soalnya kodenya udah sempat dibagiin ke kreator, tapi itemnya nggak pernah dijual.",
+   "shots": []
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Dan sekarang, dia muncul lagi di Marketplace, harganya dua belas ribu Bobux.",
+   "shots": []
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Isinya badan Robloxian jadul yang retak-retak kayak glitch, plus kepala dinamis wajah senyum legendaris yang bisa gerak.",
+   "shots": []
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Item ini dulu cuma dijual sebentar waktu event The Hunt tahun dua ribu dua puluh lima, jadi jarang banget balik.",
+   "shots": []
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Belum ada info kapan dia offsale lagi, jadi kalau mau, jangan kelamaan mikir.",
+   "shots": []
+  },
+  {
+   "id": "s09",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Bobux kamu udah cukup belum? Top up dulu di ORNA STORE, cus ke biyo, see you!",
+   "shots": []
+  }
+ ],
+ "outputs": []
+}
