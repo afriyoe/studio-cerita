@@ -49,3 +49,6 @@ Pakai **Google Flow asli** lewat flow-mcp: Omni 1.2 Flash, 9:16, referensi Orna 
 ## Revisi 8 Des (2): variasi shot & riset TikTok
 19. Shot tidak selalu tokoh utama: campur suasana/dunia, tokoh pendukung, POV, detail, utama (±40–50% utama). Storyboard memberi `jenis` per shot.
 20. Riset gaya akun TikTok terdaftar: Action **Riset gaya TikTok** (`riset.yml`) → `riset/<akun>/<id>/` (potongan.jpg, transkrip, durasi potongan). Ringkasan pelajaran di **`riset/panduan.md`**, otomatis dimasukkan ke prompt ide, naskah, dan storyboard ChatGPT. Perbarui panduan ini bila akun referensi bertambah.
+
+## 21. Aturan nomor 1 video info ORNA STORE (10 Des 2026)
+Setiap membahas item, map, game, atau apa pun yang ada aslinya di Roblox (contoh: Fragmented Robloxian, Korblox Deathwalker, RIVALS), ambil dulu gambar resminya (thumbnail katalog / ikon & thumbnail game dari API Roblox) dan jadikan bahan utama video, baik sebagai latar/B-roll maupun overlay kartu. Gambar AI hanya pelengkap.
