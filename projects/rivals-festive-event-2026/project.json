@@ -1,0 +1,76 @@
+{
+ "slug": "rivals-festive-event-2026",
+ "title": "ORNA STORE: Event Natal RIVALS",
+ "aspect": "9:16",
+ "language": "id",
+ "voice": {
+  "engine": "omnivoice",
+  "audio": "audio/vo.wav",
+  "timing": "audio/timing.json"
+ },
+ "characters": [
+  {
+   "name": "Orna",
+   "ref": "refs/orna.jpg"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "RIVALS mau kedatangan event Natal, dan mulainya besok pagi cuy!",
+   "shots": []
+  },
+  {
+   "id": "s02",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kalau kamu lagi cari Bobux murce, langsung mampir ke ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  },
+  {
+   "id": "s03",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Event Festive RIVALS udah resmi masuk kalender Roblox, mulai Sabtu dua belas Desember, jam sembilan pagi waktu Indonesia.",
+   "shots": []
+  },
+  {
+   "id": "s04",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Dan event-nya jalan hampir sebulan, sampai awal Januari.",
+   "shots": []
+  },
+  {
+   "id": "s05",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kalau ngikutin tahun-tahun sebelumnya, biasanya ada mata uang event, kalender hadiah harian, sama peti skin senjata edisi Natal.",
+   "shots": []
+  },
+  {
+   "id": "s06",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Tapi hadiah tahun ini belum diumumin, jadi siap-siap kejutan.",
+   "shots": []
+  },
+  {
+   "id": "s07",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Kamu paling nunggu skin senjata yang mana nih? Tulis di komen!",
+   "shots": []
+  },
+  {
+   "id": "s08",
+   "mood": "tenang",
+   "pause": 0.4,
+   "text": "Biar nggak ketinggalan skin langka, siapin Bobux dari sekarang di ORNA STORE, cus ke biyo ya!",
+   "shots": []
+  }
+ ],
+ "outputs": []
+}
