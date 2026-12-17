@@ -1,0 +1,139 @@
+{
+ "id": "ide-tt-tikanblok-7716377801854700808",
+ "tema": "",
+ "ref": "tt-tikanblok-7716377801854700808",
+ "sumber": "@tikanblok",
+ "created": "2026-12-17T07:30:13.152Z",
+ "ideas": [
+  {
+   "judul": "DI KOTA INI, LAMPU LALU LINTAS BISA MENILAI KEBAIKAN HATI",
+   "logline": "Di kota ini, lampu lalu lintas tidak berubah berdasarkan waktu, tetapi berdasarkan seberapa baik seseorang memperlakukan orang lain. Awalnya semua orang berlomba melakukan kebaikan agar perjalanan mereka lancar, sampai aku menemukan seorang anak yang selalu membuat semua lampu berubah merah meskipun dia tidak pernah berbuat jahat.",
+   "twist": "Anak itu ternyata sengaja membuat semua lampu merah karena setiap kali kendaraan berhenti, dia punya waktu untuk menyeberangkan seorang nenek yang sudah tidak bisa berjalan cepat. Yang mengejutkan, sistem lampu itu sebenarnya dibuat oleh nenek tersebut ketika masih menjadi insinyur kota. Dia menciptakan sistem yang bisa mengenali kebaikan kecil yang sering tidak diperhatikan orang. Pada akhirnya, lampu lalu lintas memberikan seluruh kota lampu hijau bukan karena semua orang sempurna, tetapi karena mereka akhirnya belajar saling membantu.",
+   "nada": "Hangat / Fantasi / Mengharukan",
+   "setting": "Kota modern yang penuh kendaraan warna-warni, persimpangan besar, halte bus, pasar, dan jalanan dengan lampu lalu lintas ajaib. Awalnya cerah dan ramai, kemudian berubah menjadi suasana hujan saat Orna menyelidiki anak misterius tersebut.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Tokoh utama sekaligus narator yang awalnya hanya ingin mendapatkan lampu hijau setiap kali bepergian.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, expressive bright eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Niko",
+     "peran": "Anak kecil yang selalu membuat lampu lalu lintas berubah merah.",
+     "visual_en": "Small blocky boy avatar with curly light brown hair, oversized yellow raincoat, green shorts, tiny white sneakers, large innocent eyes, and a small red backpack."
+    },
+    {
+     "nama": "Nenek Arumi",
+     "peran": "Nenek yang sering dibantu Niko dan menyimpan rahasia tentang sistem lampu lalu lintas.",
+     "visual_en": "Elderly blocky woman with silver hair in a neat bun, round glasses, lavender cardigan, long beige skirt, wooden walking cane, and a gentle smiling face."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENEMUKAN HOTEL YANG SETIAP KAMARNYA MEMILIKI MUSIM BERBEDA",
+   "logline": "Aku menerima pekerjaan sebagai petugas hotel di sebuah bangunan aneh yang setiap kamarnya memiliki musim sendiri, mulai dari musim dingin bersalju sampai musim panas dengan matahari terik. Semuanya berjalan normal sampai seorang tamu kecil memesan kamar yang tidak memiliki musim sama sekali.",
+   "twist": "Aku akhirnya mengetahui bahwa kamar kosong itu sebenarnya merupakan kamar yang sengaja disediakan oleh pemilik hotel untuk anaknya sendiri. Anak tersebut dahulu sangat menyukai semua musim, tetapi tidak pernah bisa menikmati satu musim penuh karena keluarganya selalu berpindah kota mengikuti pekerjaan. Ayahnya membangun hotel ajaib itu agar anaknya bisa menikmati semua musim kapan saja. Namun, anak itu justru hanya ingin satu hal: menghabiskan waktu bersama ayahnya tanpa harus berpindah-pindah. Pada akhir cerita, sang ayah memutuskan berhenti membangun kamar baru dan mulai tinggal bersama anaknya.",
+   "nada": "Fantasi / Haru / Petualangan",
+   "setting": "Hotel bertingkat dengan lorong panjang, kamar bersalju, taman musim semi, pantai musim panas, hutan musim gugur, dan sebuah kamar putih sederhana tanpa dekorasi. Visual penuh warna dengan perubahan suasana ekstrem antarkamar.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Petugas hotel baru yang bertugas mengantar tamu dan menjaga seluruh kamar.",
+     "visual_en": "Roblox-style blocky teenage boy with a classic square head and rectangular body, messy dark brown hair with one strand sticking up, oversized black hoodie featuring a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace, and expressive cartoon eyes."
+    },
+    {
+     "nama": "Mika",
+     "peran": "Tamu kecil yang memesan kamar tanpa musim dan menjadi pusat misteri hotel.",
+     "visual_en": "Cute blocky little girl with short peach-colored hair, oversized mint green sweater, white skirt, pink boots, bright curious eyes, and a small plush rabbit held in her arms."
+    },
+    {
+     "nama": "Pak Elio",
+     "peran": "Pemilik hotel yang terus membangun kamar-kamar baru demi membahagiakan anaknya.",
+     "visual_en": "Tall blocky middle-aged man with neatly combed dark grey hair, round spectacles, navy blue formal suit, burgundy tie, polished black shoes, and a tired but kind expression."
+    }
+   ]
+  },
+  {
+   "judul": "DI DESA INI, SETIAP ORANG HARUS MEMILIKI PROFESI YANG TIDAK BIASA",
+   "logline": "Di sebuah desa, tidak ada pekerjaan biasa karena setiap penduduk memiliki profesi aneh yang hanya bisa dilakukan oleh satu orang, seperti pengumpul suara petir, pelukis aroma, dan penjaga suhu sup. Aku mendapatkan pekerjaan sebagai pengganti seorang pria tua yang bertugas menjaga semua pintu agar tidak lupa cara dibuka.",
+   "twist": "Aku awalnya menganggap pekerjaanku paling tidak berguna sampai semua pintu di desa tiba-tiba tidak bisa dibuka, termasuk pintu rumah, sekolah, dan rumah sakit. Aku menemukan bahwa pria tua yang kugantikan selama ini tidak menjaga pintu secara harfiah, melainkan mengajarkan setiap pintu untuk tetap bisa terbuka bagi siapa pun yang membutuhkan bantuan. Ketika dia pensiun, semua pintu kehilangan kemampuan itu. Aku akhirnya mengerti bahwa profesi aneh tersebut bukan sekadar pekerjaan, melainkan cara setiap orang menjaga kehidupan desa. Aku kemudian mengajak seluruh warga bekerja sama menghidupkan kembali pintu-pintu itu.",
+   "nada": "Komedi / Fantasi / Petualangan",
+   "setting": "Desa fantasi yang penuh bangunan unik, bengkel pengumpul suara petir, toko aroma, dapur raksasa, rumah sakit, dan alun-alun dengan banyak warga yang memiliki pekerjaan absurd.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Pendatang baru yang mendapatkan pekerjaan sebagai penjaga pintu desa.",
+     "visual_en": "Roblox-style blocky teenage boy avatar, square head, rectangular torso, blocky limbs, messy dark brown hair with one strand sticking up, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, silver chain necklace, and expressive cartoon face."
+    },
+    {
+     "nama": "Pak Banu",
+     "peran": "Penjaga pintu senior yang mewariskan pekerjaannya kepada Orna.",
+     "visual_en": "Elderly blocky man with a huge white mustache, bald head with a few grey hairs, orange vest, striped shirt, brown trousers, oversized tool belt filled with unusual keys, and thick round glasses."
+    },
+    {
+     "nama": "Tavi",
+     "peran": "Penduduk desa yang bekerja sebagai pengumpul suara petir dan menjadi teman Orna.",
+     "visual_en": "Energetic blocky teenage girl with spiky purple hair, oversized yellow jacket, dark green trousers, orange sneakers, headphones, and a metal backpack containing small sound collection devices."
+    },
+    {
+     "nama": "Momo",
+     "peran": "Anak kecil yang selalu kesulitan membuka pintu rumahnya dan membantu Orna menemukan penyebab masalah.",
+     "visual_en": "Short blocky child with fluffy white hair, oversized red sweater, blue shorts, black boots, round cheeks, and large expressive eyes."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENJADI PENJAGA KARNAVAL YANG HANYA MUNCUL KETIKA ORANG TERTAWA",
+   "logline": "Suatu malam, aku menemukan karnaval raksasa di tengah lapangan kosong, tetapi seluruh wahana hanya muncul ketika seseorang tertawa dengan tulus. Aku mendapat pekerjaan sebagai penjaga karnaval dan harus mencari cara menghidupkan kembali tempat itu setelah semua pengunjung mendadak kehilangan semangat.",
+   "twist": "Aku akhirnya bertemu seorang badut tua yang selalu berusaha membuat semua orang tertawa tetapi tidak pernah ikut tertawa sendiri. Ternyata dia adalah pencipta karnaval tersebut dan dahulu membangun semua wahana untuk menghibur putrinya yang sedang mengalami masa sulit. Setelah putrinya tumbuh dewasa dan pergi, dia terus mengadakan karnaval karena takut kehilangan satu-satunya kenangan mereka. Saat aku mengajaknya naik komidi putar, dia akhirnya tertawa untuk pertama kalinya setelah bertahun-tahun. Seluruh karnaval menyala kembali, tetapi kali ini bukan karena dia sedang menghibur orang lain, melainkan karena dia akhirnya bisa bahagia juga.",
+   "nada": "Lucu / Fantasi / Mengharukan",
+   "setting": "Lapangan luas yang berubah menjadi karnaval ajaib, lengkap dengan bianglala raksasa, rumah balon, wahana kereta mini, permainan lempar gelang, dan tenda badut. Warna cerah dan meriah berubah menjadi gelap ketika karnaval kehilangan pengunjung.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Penjaga karnaval baru yang harus membuat pengunjung tertawa agar semua wahana tetap hidup.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with square head, rectangular body, messy dark brown hair with one strand sticking up, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace, and a playful expressive face."
+    },
+    {
+     "nama": "Bimo",
+     "peran": "Badut tua pencipta karnaval yang selalu menghibur orang lain tetapi menyembunyikan kesedihannya sendiri.",
+     "visual_en": "Blocky elderly clown with faded rainbow hair, oversized colorful patchwork suit, large red shoes, white face paint, a small red nose, and tired expressive eyes."
+    },
+    {
+     "nama": "Luna",
+     "peran": "Putri Bimo yang sudah dewasa dan ternyata masih menyimpan kenangan indah tentang karnaval ayahnya.",
+     "visual_en": "Blocky young woman with shoulder-length auburn hair, soft green eyes, cream cardigan, pastel pink trousers, white sneakers, and a gentle smile."
+    }
+   ]
+  },
+  {
+   "judul": "AKU TERJEBAK DALAM KOMPETISI MEMBANGUN KOTA TANPA MENGGUNAKAN TANGAN",
+   "logline": "Di sebuah kota futuristik, setiap tahun diadakan kompetisi membangun kota dengan aturan bahwa semua peserta dilarang menggunakan tangan mereka. Aku ikut hanya karena ingin memenangkan hadiah besar, tetapi ternyata pesaingku adalah seorang anak kecil yang membangun gedung-gedung paling indah hanya dengan bantuan kaki dan mulutnya.",
+   "twist": "Aku terus mencoba mengalahkan anak itu dengan teknologi canggih, tetapi semua bangunanku selalu runtuh karena aku hanya memikirkan kemenangan. Setelah mengetahui bahwa anak tersebut membangun kota untuk warga yang kehilangan tempat tinggal akibat banjir, aku memutuskan berhenti berkompetisi dan membantunya. Ternyata kompetisi itu sejak awal dibuat oleh seorang arsitek tua untuk menemukan orang yang mampu membangun sesuatu demi orang lain, bukan demi hadiah. Anak kecil itu adalah cucunya yang selama ini belajar membangun bersamanya. Aku akhirnya mendapatkan hadiah yang tidak pernah diumumkan: kesempatan menjadi arsitek utama kota baru bersama mereka.",
+   "nada": "Komedi / Kompetisi / Inspiratif",
+   "setting": "Kota futuristik dengan arena kompetisi raksasa, bangunan modular warna-warni, robot konstruksi, jembatan mekanis, dan kawasan pemukiman yang rusak akibat banjir. Banyak shot wide untuk memperlihatkan perkembangan kota dari tanah kosong menjadi kota penuh warna.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Peserta kompetisi yang ambisius dan mengandalkan alat teknologi untuk membangun kota.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a square head, rectangular torso, blocky arms and legs, messy dark brown hair with one strand sticking up, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, silver chain necklace, and confident cartoon eyes."
+    },
+    {
+     "nama": "Kiro",
+     "peran": "Anak kecil jenius yang menjadi pesaing Orna dan membangun kota untuk membantu warga.",
+     "visual_en": "Small blocky boy with messy golden blond hair, bright blue eyes, oversized turquoise shirt, orange shorts, white sneakers, a small construction helmet, and a cheerful determined expression."
+    },
+    {
+     "nama": "Arsitek Damar",
+     "peran": "Pencipta kompetisi yang menguji niat para peserta, bukan sekadar kemampuan membangun.",
+     "visual_en": "Blocky elderly architect with silver swept-back hair, thick black glasses, dark green coat, beige trousers, brown boots, and a wooden measuring ruler attached to his belt."
+    },
+    {
+     "nama": "Bu Sera",
+     "peran": "Warga yang kehilangan rumah akibat banjir dan menjadi salah satu alasan Kiro mengikuti kompetisi.",
+     "visual_en": "Blocky middle-aged woman with short dark brown hair, warm brown eyes, simple yellow blouse, long navy skirt, flat shoes, and a kind but worried expression."
+    }
+   ]
+  }
+ ]
+}
