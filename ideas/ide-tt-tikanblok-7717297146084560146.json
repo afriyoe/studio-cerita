@@ -1,0 +1,134 @@
+{
+ "id": "ide-tt-tikanblok-7717297146084560146",
+ "tema": "",
+ "ref": "tt-tikanblok-7717297146084560146",
+ "sumber": "@tikanblok",
+ "created": "2026-12-19T06:24:19.748Z",
+ "ideas": [
+  {
+   "judul": "AKU MENJADI PENJAGA KOTA YANG GRAVITASINYA BERUBAH SETIAP KALI ORANG BERSIN",
+   "logline": "Di kota ini, setiap kali seseorang bersin, gravitasi langsung berubah selama 30 detik, membuat semua orang dan benda melayang atau jatuh ke arah yang berbeda. Awalnya aku menganggapnya lucu, sampai seorang anak kecil bersin tanpa henti dan seluruh kota mulai terangkat menuju langit.",
+   "twist": "Aku akhirnya menemukan bahwa anak itu bukan sedang sakit, melainkan alergi terhadap debu dari bangunan tua yang sedang dihancurkan. Bangunan itu ternyata sekolah tempat ibunya dulu mengajar, dan anak tersebut hanya ingin menyelamatkan satu-satunya tempat yang menyimpan kenangan tentang ibunya. Aku berhasil menghentikan penghancuran sekolah, tetapi harus rela menjadi orang yang membersihkan seluruh kota dari debu setiap hari.",
+   "nada": "Komedi absurd, petualangan, haru",
+   "setting": "Kota futuristik penuh gedung warna-warni, kendaraan terbang, taman melayang, dan jalanan dengan gravitasi yang berubah-ubah. Klimaks berlangsung di atas kota ketika seluruh bangunan mulai terangkat.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Tokoh utama sekaligus narator. Penjaga keseimbangan gravitasi kota yang awalnya tidak pernah menganggap pekerjaannya serius.",
+     "visual_en": "Roblox-style blocky teenage boy avatar, classic square head and rectangular body, messy dark brown hair with one strand sticking up, expressive bright eyes and small confident smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace."
+    },
+    {
+     "nama": "Bimo",
+     "peran": "Anak kecil yang bersinnya menyebabkan gravitasi kota berubah. Sangat polos dan selalu membawa sapu kecil.",
+     "visual_en": "Small Roblox-style blocky boy avatar, round expressive eyes, messy pale yellow hair, oversized mint green sweater, short brown pants, tiny white sneakers, holding a miniature broom, exaggerated sneezing expression."
+    },
+    {
+     "nama": "Pak Darto",
+     "peran": "Petugas penghancur bangunan yang awalnya menjadi sumber konflik, tetapi ternyata mengenal ibu Bimo.",
+     "visual_en": "Older Roblox-style blocky man, thick grey mustache, bald head with a few white hairs, orange construction helmet, bright yellow safety vest, dark work trousers, oversized boots, carrying a clipboard."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENEMUKAN DESA DI MANA TANAMAN BISA MEMBACA PIKIRAN MANUSIA",
+   "logline": "Aku tersesat di sebuah desa tempat tanaman tumbuh dengan bentuk sesuai pikiran orang yang berada di dekatnya. Ada yang menghasilkan pohon cokelat karena terus memikirkan makanan, ada yang menumbuhkan bunga raksasa karena sedang jatuh cinta, tetapi satu taman di tengah desa justru selalu kosong. Aku penasaran siapa pemilik taman yang tidak pernah bisa menumbuhkan apa pun.",
+   "twist": "Pemilik taman itu ternyata seorang nenek yang setiap hari memikirkan kebahagiaan orang lain, bukan dirinya sendiri. Tanamannya tidak pernah tumbuh karena ia tidak pernah memikirkan keinginannya sendiri. Aku mengajaknya menanam sesuatu yang benar-benar ia sukai, dan untuk pertama kalinya taman itu dipenuhi bunga berwarna-warni. Ternyata selama puluhan tahun, seluruh desa menikmati kebahagiaan dari tanaman yang diam-diam dirawatnya.",
+   "nada": "Fantasi, misteri ringan, mengharukan",
+   "setting": "Desa pertanian fantasi dengan ladang warna-warni, pohon berbentuk makanan, tanaman raksasa, rumah jamur, sungai kecil, dan taman misterius di pusat desa. Suasana berubah dari cerah menjadi senja hangat.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator yang sedang mencari jalan pulang dan akhirnya membantu seorang nenek menemukan keinginannya sendiri.",
+     "visual_en": "Roblox-style blocky teenage boy avatar, classic square head and rectangular body, messy dark brown hair with one strand sticking up, expressive bright eyes and small confident smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace."
+    },
+    {
+     "nama": "Nenek Rumi",
+     "peran": "Pemilik taman kosong yang selama ini selalu mendahulukan kebahagiaan orang lain.",
+     "visual_en": "Elderly Roblox-style blocky woman, gentle wrinkled cartoon face, silver hair tied in a bun, round glasses, lavender cardigan, long cream skirt, brown shoes, carrying a tiny watering can."
+    },
+    {
+     "nama": "Tiko",
+     "peran": "Anak desa yang selalu memikirkan makanan sehingga memiliki kebun tanaman berbentuk makanan.",
+     "visual_en": "Cheerful Roblox-style blocky little boy, fluffy orange hair, oversized yellow hoodie, green shorts, white sneakers, excited wide eyes, holding a giant strawberry-shaped plant."
+    }
+   ]
+  },
+  {
+   "judul": "SELURUH MESIN DI KOTA INI TIBA-TIBA BERHENTI, KECUALI SATU MESIN TUA",
+   "logline": "Pagi itu, semua teknologi di kota mendadak mati, mulai dari kendaraan otomatis, robot pelayan, sampai mesin pembuat makanan. Anehnya, sebuah mesin tua di bengkel kecil milik seorang kakek masih menyala, padahal mesin itu bahkan tidak memiliki layar atau tombol modern. Aku memutuskan mencari tahu rahasianya sebelum seluruh kota kehabisan persediaan.",
+   "twist": "Mesin itu ternyata bukan mesin canggih, melainkan alat mekanis sederhana yang dibuat sendiri oleh anak sang kakek puluhan tahun lalu. Kakek itu terus merawatnya karena anaknya pernah berjanji akan kembali untuk memperbaikinya bersama. Anak tersebut kini menjadi insinyur yang sedang memimpin tim pemulihan teknologi kota, tetapi tidak pernah tahu bahwa ayahnya masih menyimpan mesin pertama buatan mereka. Ketika mereka bertemu kembali, mesin itu akhirnya berhenti bekerja, tetapi kali ini keduanya memperbaikinya bersama.",
+   "nada": "Petualangan, misteri teknologi, haru keluarga",
+   "setting": "Kota metropolitan futuristik dengan gedung pencakar langit, robot layanan, kendaraan otomatis, pusat kendali teknologi, dan bengkel tua di gang kecil. Warna awal cerah berubah menjadi suasana kota gelap, kemudian hangat di akhir.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator yang berusaha mencari sumber satu-satunya mesin yang masih bekerja untuk menyelamatkan kota.",
+     "visual_en": "Roblox-style blocky teenage boy avatar, classic square head and rectangular body, messy dark brown hair with one strand sticking up, expressive bright eyes and small confident smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace."
+    },
+    {
+     "nama": "Kakek Ardan",
+     "peran": "Pemilik bengkel tua yang menyimpan mesin peninggalan anaknya.",
+     "visual_en": "Roblox-style elderly blocky man, thick white eyebrows, grey hair, large curled mustache, round spectacles, faded brown work overalls, cream shirt, leather boots, grease-stained hands, warm gentle expression."
+    },
+    {
+     "nama": "Raka",
+     "peran": "Anak Kakek Ardan yang kini menjadi insinyur utama dalam pemulihan kota.",
+     "visual_en": "Roblox-style blocky young adult male engineer, neat black hair, rectangular glasses, dark blue technical jacket, white undershirt, utility trousers, black boots, carrying a glowing digital tablet."
+    }
+   ]
+  },
+  {
+   "judul": "AKU IKUT LOMBA MEMBUAT HUJAN PALING INDAH DI DUNIA",
+   "logline": "Di kerajaan ini, hujan bukan berasal dari awan, melainkan dibuat oleh para seniman menggunakan alat-alat aneh. Ada yang menciptakan hujan berbentuk gelembung, hujan bunga, bahkan hujan permen yang membuat seluruh kota lengket. Aku ikut kompetisi terbesar kerajaan, tetapi alat buatanku hanya menghasilkan tetesan air biasa.",
+   "twist": "Ketika kompetisi mencapai puncaknya, hujan buatan para peserta justru membuat seluruh taman kerajaan rusak karena terlalu banyak benda jatuh dari langit. Aku memilih menghentikan perlombaan dan mengajak semua orang melihat hujan sederhanaku. Ternyata hujan biasa itulah yang dibutuhkan oleh tanaman dan ladang kerajaan yang sudah lama kekeringan. Sang ratu mengungkapkan bahwa kompetisi sebenarnya dibuat untuk menemukan seseorang yang bisa mengembalikan hujan alami, bukan menciptakan pertunjukan paling meriah.",
+   "nada": "Fantasi, komedi, petualangan inspiratif",
+   "setting": "Kerajaan fantasi dengan arena kompetisi raksasa, taman bunga, ladang kering, menara pengendali awan, dan kastil berwarna cerah. Klimaks berlangsung ketika hujan pertama turun di seluruh kerajaan.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator dan peserta lomba yang dianggap paling tidak berbakat karena hanya mampu membuat hujan biasa.",
+     "visual_en": "Roblox-style blocky teenage boy avatar, classic square head and rectangular body, messy dark brown hair with one strand sticking up, expressive bright eyes and small confident smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace."
+    },
+    {
+     "nama": "Lulu",
+     "peran": "Peserta lomba yang terkenal karena bisa membuat hujan berbentuk bunga dan selalu percaya diri.",
+     "visual_en": "Roblox-style blocky teenage girl avatar, long pastel pink hair in twin ponytails, oversized sky blue jacket, white skirt, pink boots, colorful umbrella accessory, cheerful expressive face."
+    },
+    {
+     "nama": "Ratu Elvara",
+     "peran": "Pemimpin kerajaan sekaligus penyelenggara kompetisi yang menyimpan tujuan sebenarnya.",
+     "visual_en": "Elegant Roblox-style blocky queen, long silver hair, golden crown decorated with tiny blue gems, royal white and turquoise gown, gold shoulder ornaments, graceful posture, expressive blue eyes."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENJADI PENJAGA PERPUSTAKAAN YANG BUKUNYA BISA MENGUBAH NASIB PEMBACANYA",
+   "logline": "Aku mendapat pekerjaan di perpustakaan paling aneh di dunia, tempat setiap buku bisa memberikan satu pengalaman nyata kepada siapa pun yang membacanya. Membaca buku tentang terbang membuatmu bisa terbang, membaca kisah petualangan membuatmu menjelajahi hutan sungguhan, tetapi ada satu buku yang selalu dikembalikan tanpa pernah selesai dibaca. Judulnya adalah 'Satu Hari Bersama Keluarga'.",
+   "twist": "Aku menemukan seorang anak bernama Nara yang terus datang untuk membaca buku itu, tetapi selalu berhenti sebelum halaman terakhir. Ternyata ia takut menyelesaikannya karena pengalaman dalam buku tersebut memperlihatkan satu hari sempurna bersama ayahnya yang bekerja jauh dari rumah. Aku akhirnya menemukan cara menghubungkan buku itu dengan ayah Nara melalui halaman kosong terakhir. Namun, yang muncul bukan pengalaman ajaib, melainkan sebuah pesan tulisan tangan dari ayahnya yang telah disimpan oleh penjaga perpustakaan selama bertahun-tahun. Buku itu ternyata dibuat khusus oleh ayah Nara sebelum ia pergi bekerja jauh, agar putrinya selalu punya tempat untuk kembali saat merindukannya. Pada kunjungan berikutnya, Nara datang bersama ayahnya untuk menulis halaman terakhir mereka sendiri.",
+   "nada": "Fantasi misterius, emosional, hangat",
+   "setting": "Perpustakaan raksasa dengan rak buku menjulang, tangga bergerak manual, ruang baca terapung, lorong berisi pintu menuju pengalaman dalam buku, dan ruang arsip rahasia yang diterangi cahaya keemasan.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator dan penjaga baru perpustakaan yang bertugas merawat buku-buku ajaib serta membantu pengunjung.",
+     "visual_en": "Roblox-style blocky teenage boy avatar, classic square head and rectangular body, messy dark brown hair with one strand sticking up, expressive bright eyes and small confident smile, oversized black hoodie with a small white four-point star logo on the chest, light grey cargo pants, chunky white sneakers with black soles, thin silver chain necklace."
+    },
+    {
+     "nama": "Nara",
+     "peran": "Anak perempuan yang selalu membaca buku tentang satu hari bersama keluarganya, tetapi tidak pernah berani menyelesaikannya.",
+     "visual_en": "Roblox-style blocky young girl, shoulder-length dark purple hair with a small yellow hair clip, large curious eyes, oversized peach cardigan, white blouse, dark blue skirt, white socks, brown shoes, carrying a worn little notebook."
+    },
+    {
+     "nama": "Pak Sagara",
+     "peran": "Penjaga perpustakaan senior yang mengetahui rahasia buku milik keluarga Nara.",
+     "visual_en": "Roblox-style blocky elderly librarian, neatly combed silver hair, rectangular spectacles, long dark green coat, beige vest, dark trousers, polished brown shoes, carrying an old brass key and a stack of books."
+    },
+    {
+     "nama": "Davin",
+     "peran": "Ayah Nara yang bekerja jauh dan diam-diam menyiapkan hadiah untuk putrinya.",
+     "visual_en": "Roblox-style blocky adult man, short dark brown hair, gentle tired eyes, navy blue travel jacket, grey trousers, brown boots, carrying a small suitcase and an old handwritten letter."
+    }
+   ]
+  }
+ ]
+}
