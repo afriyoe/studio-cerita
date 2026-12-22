@@ -449,9 +449,12 @@
    "tema": "",
    "sumber": "TikTok @tikanblok",
    "url": "https://www.tiktok.com/@tikanblok/video/7721289467356613906",
-   "status": "dikerjakan",
+   "status": "selesai",
    "created": "2026-12-22T07:36:31Z",
-   "started": "2026-12-22T07:36:52.849Z"
+   "started": "2026-12-22T07:36:52.849Z",
+   "result": "ideas/ide-tt-tikanblok-7721289467356613906.json",
+   "note": "",
+   "finished": "2026-12-22T07:42:41.743Z"
   }
  ]
 }
