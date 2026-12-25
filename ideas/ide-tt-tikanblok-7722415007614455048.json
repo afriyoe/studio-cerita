@@ -1,0 +1,154 @@
+{
+ "id": "ide-tt-tikanblok-7722415007614455048",
+ "tema": "",
+ "ref": "tt-tikanblok-7722415007614455048",
+ "sumber": "@tikanblok",
+ "created": "2026-12-25T07:48:40.031Z",
+ "ideas": [
+  {
+   "judul": "DI KOTA INI, SETIAP ORANG PUNYA SATU HARI UNTUK MENJADI PROFESI YANG SALAH",
+   "logline": "Setiap tanggal 25, semua penduduk kota wajib menjalani pekerjaan yang dipilih secara acak oleh mesin raksasa, tanpa peduli kemampuan mereka. Ada tukang cukur yang menjadi pilot, dokter gigi yang menjaga kebun binatang, bahkan wali kota yang harus berjualan es krim keliling.",
+   "twist": "Aku akhirnya menemukan bahwa mesin itu sengaja memilih pekerjaan yang paling tidak disukai setiap orang. Namun, ternyata mesin tersebut sedang mencari seseorang yang bersedia menggantikan pekerjaan paling berat: menjadi penjaga mesin itu sendiri. Ketika aku menerimanya, aku menemukan rekaman bahwa penjaga sebelumnya adalah ibuku yang selama ini dikira pindah kota. Ia sengaja memilih pekerjaan itu agar seluruh penduduk bisa menikmati hidup tanpa takut kehilangan pekerjaan mereka.",
+   "nada": "Komedi absurd, petualangan, haru",
+   "setting": "Kota futuristik penuh gedung warna-warni, pasar pekerjaan, kantor pemerintahan, dan menara mesin pengacak profesi.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator dan pemuda yang mendapat pekerjaan sebagai penjaga mesin.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, expressive bright eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Pak Jabrik",
+     "peran": "Penjual es krim yang selalu mendapat pekerjaan berbeda dan menjadi sumber humor.",
+     "visual_en": "Funny elderly blocky man with a huge curled grey mustache, orange construction helmet, mint green suit, mismatched shoes, and a cheerful exaggerated facial expression."
+    },
+    {
+     "nama": "Mira",
+     "peran": "Teknisi muda yang membantu Orna mengungkap rahasia mesin.",
+     "visual_en": "Blocky teenage girl with short copper-red hair, round glasses, yellow utility jacket, dark blue trousers, tool belt, and curious expressive eyes."
+    },
+    {
+     "nama": "Ibu Orna",
+     "peran": "Penjaga mesin terdahulu yang meninggalkan pesan rahasia.",
+     "visual_en": "Warm-looking blocky woman with shoulder-length dark brown hair, cream cardigan, navy trousers, gentle eyes, and a small silver mechanical badge."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENJADI PENJAGA PERPUSTAKAAN YANG BUKUNYA BISA MENOLAK PEMBACA",
+   "logline": "Di perpustakaan paling aneh di dunia, buku bisa memilih siapa yang boleh membacanya dan akan kabur kalau tidak menyukai pembacanya. Aku diterima sebagai penjaga baru, tetapi setiap buku justru menutup halaman saat aku mendekat, termasuk buku cerita anak yang biasanya paling ramah.",
+   "twist": "Setelah berhari-hari mencoba membuat buku-buku itu menyukaiku, aku menemukan satu ruangan rahasia berisi buku-buku kosong. Ternyata buku-buku tersebut bukan sedang menolak pembaca, melainkan menunggu seseorang menuliskan cerita mereka sendiri. Aku mulai menulis kisah para penghuni perpustakaan, dan halaman-halaman kosong itu perlahan terisi. Buku terakhir ternyata adalah kisah seorang penjaga tua yang selama ini menyimpan semua cerita orang lain, tetapi tidak pernah punya kesempatan menceritakan hidupnya sendiri.",
+   "nada": "Fantasi, misteri ringan, mengharukan",
+   "setting": "Perpustakaan raksasa dengan rak melayang, tangga bergerak, lorong buku berwarna-warni, dan ruang arsip tersembunyi.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator dan penjaga perpustakaan baru.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, expressive bright eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Bimo",
+     "peran": "Buku ensiklopedia yang bisa berjalan dan sangat sombong.",
+     "visual_en": "Small floating anthropomorphic blocky encyclopedia with thick green covers, tiny square arms, expressive eyes on its front cover, and miniature golden boots."
+    },
+    {
+     "nama": "Nara",
+     "peran": "Asisten perpustakaan yang mengetahui kebiasaan aneh buku-buku.",
+     "visual_en": "Blocky teenage girl with long lavender hair, oversized round glasses, pastel blue sweater, pleated white skirt, and a stack of colorful books in her arms."
+    },
+    {
+     "nama": "Pak Ranu",
+     "peran": "Penjaga perpustakaan lama yang menyimpan kisah hidupnya dalam sebuah buku kosong.",
+     "visual_en": "Elderly blocky librarian with silver hair, thick eyebrows, burgundy vest, cream shirt, brown trousers, and a gentle tired smile."
+    }
+   ]
+  },
+  {
+   "judul": "KENAPA LANGIT DI ATAS KOTA INI PUNYA JADWAL PIKET?",
+   "logline": "Di kota ini, langit dibagi menjadi beberapa wilayah yang harus dijaga oleh para petugas awan, dan setiap wilayah punya cuaca berbeda sesuai jadwal piketnya. Aku mendapat tugas menjaga satu wilayah kecil, tetapi setiap kali aku meninggalkan pos, langit langsung berubah menjadi kacau: hujan es krim, angin beraroma stroberi, dan awan berbentuk ayam raksasa.",
+   "twist": "Aku akhirnya mengetahui bahwa wilayah langitku sebenarnya adalah satu-satunya tempat yang tidak pernah mendapatkan petugas tetap selama puluhan tahun. Semua petugas sebelumnya menyerah karena awannya selalu gagal mengikuti perintah. Namun, saat aku berhenti memaksanya dan membiarkan awan bergerak sesuka hati, terbentuklah hujan pertama yang merata di seluruh kota setelah bertahun-tahun. Ternyata awan-awan itu bukan nakal, mereka hanya ingin bekerja bersama, bukan diperintah sendirian.",
+   "nada": "Fantasi komedi, petualangan, inspiratif",
+   "setting": "Kota terapung di atas bukit, kantor pengatur cuaca, jembatan awan, menara langit, dan padang rumput luas.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator dan petugas cuaca pemula.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, expressive bright eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Puffo",
+     "peran": "Awan kecil yang selalu membuat kekacauan tetapi punya hati baik.",
+     "visual_en": "Cute floating fluffy white block-shaped cloud creature with tiny blue arms, oversized sparkling eyes, rosy cheeks, and a permanently mischievous smile."
+    },
+    {
+     "nama": "Kapten Guntur",
+     "peran": "Kepala petugas cuaca yang sangat disiplin dan mudah panik.",
+     "visual_en": "Tall blocky middle-aged man with a lightning-shaped yellow hairstyle, navy uniform, enormous silver whistle, thick eyebrows, and polished black boots."
+    },
+    {
+     "nama": "Lili",
+     "peran": "Petugas hujan yang membantu Orna memahami perilaku awan.",
+     "visual_en": "Blocky young woman with turquoise twin-tail hair, transparent raincoat, bright orange boots, blue eyes, and a tiny umbrella backpack."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENEMUKAN KOMPETISI YANG HADIAHNYA BISA MENGUBAH HUKUM FISIKA",
+   "logline": "Setiap tahun, sebuah kota mengadakan kompetisi aneh yang menguji kemampuan melakukan hal-hal mustahil: berlari tanpa bergerak, melompat melewati garis finis yang terus menjauh, dan membawa benda yang lebih berat daripada seluruh gedung. Aku ikut hanya karena ingin memenangkan sepeda, tetapi tanpa sengaja berhasil masuk ke babak final.",
+   "twist": "Pada babak terakhir, aku harus memenangkan lomba membawa sesuatu yang tidak terlihat, dan ternyata benda itu adalah rasa takut seluruh peserta. Semakin banyak peserta yang berani mengakui ketakutan mereka, semakin ringan beban yang harus kubawa. Aku memenangkan kompetisi dengan mengajak semua peserta mengakui kelemahan mereka bersama-sama. Hadiahnya bukan sepeda, melainkan satu permintaan untuk mengubah hukum fisika. Aku meminta agar tidak ada seorang pun yang harus berpura-pura kuat hanya untuk dianggap hebat.",
+   "nada": "Komedi absurd, kompetitif, emosional",
+   "setting": "Arena kompetisi futuristik, stadion melayang, lintasan gravitasi terbalik, dan lapangan final dengan langit penuh balon.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator dan peserta kompetisi yang awalnya hanya mengincar hadiah kecil.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, expressive bright eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Dargo",
+     "peran": "Juara bertahan yang sangat percaya diri tetapi takut gagal.",
+     "visual_en": "Muscular blocky teenage boy with spiky orange hair, red athletic jacket, black sports shorts, oversized sneakers, confident grin, and exaggerated competitive expressions."
+    },
+    {
+     "nama": "Pipin",
+     "peran": "Peserta mungil yang selalu salah memahami instruksi lomba.",
+     "visual_en": "Tiny blocky character with a giant round yellow head, green overalls, oversized purple glasses, short legs, and a goofy smile."
+    },
+    {
+     "nama": "Rexa",
+     "peran": "Wasit kompetisi yang menyimpan rahasia hadiah utama.",
+     "visual_en": "Elegant blocky female referee with silver braided hair, white futuristic blazer, black trousers, glowing blue wristwatch, and a serious expression."
+    }
+   ]
+  },
+  {
+   "judul": "SELURUH PENDUDUK KOTA INI TIBA-TIBA TIDAK BISA BERHENTI MENCIPTAKAN SESUATU",
+   "logline": "Suatu pagi, semua orang di kota mendadak memiliki kemampuan menciptakan benda baru setiap kali mereka memikirkan sesuatu, tanpa bisa mengendalikan hasilnya. Tukang bakso menciptakan sendok sebesar bus, bayi menciptakan gunung permen, dan seorang kakek yang ingin membuat kursi malah menciptakan 300 kursi yang terus beranak-pinak.",
+   "twist": "Saat kota hampir tenggelam oleh benda-benda ciptaan, aku menemukan bahwa kekuatan itu berasal dari sebuah pusat kreativitas yang selama ini menyerap ide-ide orang dan mengubahnya menjadi benda. Aku berhasil menghentikan kekacauan dengan mengajak seluruh warga membayangkan satu hal yang sama: sebuah taman kosong. Namun, ketika taman itu muncul, aku menemukan ribuan ide yang belum pernah diwujudkan milik orang-orang yang selama ini takut mencoba. Aku menyadari bahwa kota ini tidak membutuhkan lebih banyak benda, tetapi tempat untuk memberi kesempatan pada ide-ide kecil tumbuh. Akhirnya, taman itu menjadi tempat warga mewujudkan ide mereka bersama-sama.",
+   "nada": "Fantasi komedi, kekacauan, hangat dan inspiratif",
+   "setting": "Kota modern yang dipenuhi benda-benda absurd, pasar yang berubah bentuk, pusat kreativitas bawah tanah, dan taman raksasa penuh instalasi unik.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Narator yang mencoba menyelamatkan kota dari kekacauan ciptaan massal.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, expressive bright eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Kakek Badu",
+     "peran": "Warga yang tanpa sengaja menciptakan ratusan kursi hidup.",
+     "visual_en": "Funny elderly blocky man with a bald square head, enormous white eyebrows, purple pajamas, green slippers, and a wooden ruler tucked behind his ear."
+    },
+    {
+     "nama": "Tessa",
+     "peran": "Seniman muda yang membantu Orna mengendalikan kekuatan kreativitas.",
+     "visual_en": "Blocky teenage girl with bright pink bob hair, colorful paint-splattered overalls, striped long-sleeve shirt, chunky white boots, and enthusiastic expressive eyes."
+    },
+    {
+     "nama": "Nol",
+     "peran": "Robot penjaga pusat kreativitas yang mulai kehabisan energi.",
+     "visual_en": "Friendly small blocky robot with a rounded square metallic body, glowing cyan eyes, short mechanical arms, mismatched wheels, and a tiny antenna shaped like a pencil."
+    }
+   ]
+  }
+ ]
+}
