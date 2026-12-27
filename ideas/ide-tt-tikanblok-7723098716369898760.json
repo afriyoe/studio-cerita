@@ -1,0 +1,129 @@
+{
+ "id": "ide-tt-tikanblok-7723098716369898760",
+ "tema": "",
+ "ref": "tt-tikanblok-7723098716369898760",
+ "sumber": "@tikanblok",
+ "created": "2026-12-27T07:23:46.526Z",
+ "ideas": [
+  {
+   "judul": "DI KOTA INI, SETIAP ORANG PUNYA SATU TANAMAN YANG TUMBUH SESUAI JUMLAH JANJINYA",
+   "logline": "Di kota ini, setiap janji yang ditepati membuat tanaman pribadi seseorang tumbuh, sementara janji yang dilanggar membuat daunnya rontok. Aku, Orna, punya tanaman paling kecil di seluruh kota, sampai suatu hari tanaman itu tiba-tiba tumbuh menjadi pohon raksasa meskipun aku merasa tidak pernah menepati janji apa pun.",
+   "twist": "Aku akhirnya menemukan bahwa selama ini ada seorang anak kecil bernama Nara yang diam-diam menepati semua janji yang pernah kubuat kepadanya, bahkan janji-janji kecil yang sudah kulupakan. Pohon raksasa itu bukan tumbuh karena aku hebat menepati janji, melainkan karena seseorang tidak pernah berhenti percaya kepadaku.",
+   "nada": "Haru, hangat, sedikit humor, emosional",
+   "setting": "Kota taman futuristik yang dipenuhi tanaman berbentuk unik, rumah-rumah dengan kebun pribadi, pasar bunga terapung, dan sebuah rumah kaca raksasa di pinggir kota.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Tokoh utama dan narator yang awalnya menganggap tanaman kecilnya sebagai tanaman paling tidak berguna.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, bright confident cartoon eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Nara",
+     "peran": "Anak kecil yang selalu percaya kepada Orna dan menjadi alasan sebenarnya pohon itu tumbuh.",
+     "visual_en": "Cute blocky little girl avatar with short fluffy orange hair, oversized mint green sweater, cream shorts, tiny white shoes, round expressive eyes, and a small yellow watering can."
+    },
+    {
+     "nama": "Pak Darto",
+     "peran": "Penjual tanaman yang selalu mengeluh karena tanamannya tumbuh terlalu cepat setiap kali ia berjanji berhenti bergosip.",
+     "visual_en": "Funny elderly blocky man with a huge curled grey mustache, bald square head, green gardening apron, brown sandals, and a watering hose hanging around his neck."
+    }
+   ]
+  },
+  {
+   "judul": "AKU MENJADI PENJAGA MUSEUM YANG MEMAMERKAN PENEMUAN YANG BELUM PERNAH ADA",
+   "logline": "Aku diterima bekerja di museum paling aneh di dunia, tempat setiap ruangan memamerkan benda dari penemuan manusia yang belum pernah ditemukan. Awalnya aku mengira semuanya cuma pajangan kosong, sampai satu benda di ruang terakhir mulai berubah bentuk mengikuti keputusan yang kuambil setiap hari.",
+   "twist": "Benda itu ternyata adalah penemuan terakhir seorang ilmuwan tua bernama Elio, yaitu sebuah mesin sederhana yang bisa mempertemukan orang-orang yang punya ide sama tetapi tidak pernah berani mewujudkannya. Museum tersebut sebenarnya dibangun untuk mempertemukan para calon pencipta, dan aku adalah orang pertama yang berhasil menyelesaikan benda yang selama ini hanya menjadi kemungkinan.",
+   "nada": "Misteri, petualangan, inspiratif",
+   "setting": "Museum futuristik dengan lorong berputar, ruangan berisi teknologi mustahil, galeri tanpa gravitasi, dan bengkel rahasia di bawah gedung utama.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Penjaga museum baru yang penasaran dengan benda-benda yang belum memiliki fungsi.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, bright confident cartoon eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Elio",
+     "peran": "Ilmuwan tua yang menciptakan museum untuk mempertemukan para pemilik ide yang belum terwujud.",
+     "visual_en": "Eccentric blocky elderly scientist with wild white hair, thick round glasses, a long cream laboratory coat, mismatched colorful gloves, dark trousers, and oversized brown boots."
+    },
+    {
+     "nama": "Mika",
+     "peran": "Pengunjung misterius yang selalu menggambar rancangan mesin di buku catatannya.",
+     "visual_en": "Blocky teenage girl avatar with short silver-blue hair, oversized yellow jacket, dark denim trousers, black sneakers, large curious eyes, and a sketchbook strapped to her backpack."
+    }
+   ]
+  },
+  {
+   "judul": "KENAPA SEMUA IKAN DI LAUT INI BISA MENJADI ARSITEK?",
+   "logline": "Suatu pagi aku menyelam ke laut dan menemukan bahwa semua ikan ternyata sedang membangun kota bawah laut dengan gedung, jembatan, bahkan pusat perbelanjaan. Aku direkrut menjadi satu-satunya manusia yang bertugas merancang sebuah bangunan besar, tetapi setiap desain yang kubuat selalu ditolak oleh para ikan karena mereka punya satu aturan aneh: tidak boleh ada bangunan yang membuat ikan kecil merasa tersesat.",
+   "twist": "Ketika badai bawah laut menghancurkan sebagian kota, aku sadar bahwa semua desain megahku justru tidak memiliki tempat aman untuk ikan-ikan kecil. Aku akhirnya membangun sebuah kota dengan lorong-lorong sederhana dan ruang berkumpul, lalu mengetahui bahwa arsitek senior yang selama ini mengkritikku adalah seekor ikan kecil yang pernah kehilangan keluarganya karena kota lama terlalu rumit untuk dijelajahi.",
+   "nada": "Komedi, petualangan, haru",
+   "setting": "Kerajaan bawah laut penuh gedung karang, jembatan rumput laut, pasar kerang, taman gelembung, dan pusat konstruksi di dasar samudra.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Manusia pertama yang direkrut menjadi arsitek kota bawah laut.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, bright confident cartoon eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Bimo",
+     "peran": "Ikan buntal mandor konstruksi yang sangat galak tetapi selalu takut pada gelembung sabun.",
+     "visual_en": "Adorable round blocky pufferfish character with bright orange spikes, tiny construction helmet, reflective safety vest, tiny fins, and exaggerated angry cartoon eyes."
+    },
+    {
+     "nama": "Lumi",
+     "peran": "Ikan kecil yang menjadi arsitek senior dan mengajarkan Orna arti desain yang benar-benar berguna.",
+     "visual_en": "Tiny elegant turquoise blocky fish with translucent pastel fins, oversized expressive blue eyes, a miniature architect hat, and a rolled-up architectural blueprint."
+    }
+   ]
+  },
+  {
+   "judul": "AKU TERJEBAK DI KOTA YANG SELURUH PENDUDUKNYA HARUS BERLOMBA SETIAP HARI",
+   "logline": "Di kota ini, tidak ada aktivitas yang dilakukan tanpa kompetisi, mulai dari menyikat gigi, menyeduh kopi, sampai berjalan menuju sekolah. Aku awalnya menikmati semuanya karena selalu menang, sampai seorang anak bernama Vero menantangku mengikuti perlombaan paling aneh: lomba menjadi orang yang paling lama tidak melakukan apa-apa.",
+   "twist": "Saat kompetisi dimulai, seluruh kota justru ikut berhenti dan untuk pertama kalinya warga saling berbicara tanpa memikirkan siapa yang menang. Aku menemukan bahwa Vero adalah anak dari pencipta sistem kompetisi yang dulu ingin membuat semua orang bahagia, tetapi lupa bahwa manusia juga membutuhkan waktu untuk menikmati hidup tanpa dibandingkan.",
+   "nada": "Komedi absurd, reflektif, mengharukan",
+   "setting": "Kota kompetisi penuh arena mini, papan skor raksasa, lintasan balap di trotoar, pusat perbelanjaan dengan lomba belanja, dan taman kota yang selalu ramai penonton.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Pendatang yang awalnya sangat menikmati budaya kompetisi karena merasa selalu unggul.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, bright confident cartoon eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Vero",
+     "peran": "Anak pendiam yang mengajak Orna mengikuti perlombaan tanpa pemenang.",
+     "visual_en": "Blocky teenage boy with fluffy lavender hair, oversized pale blue hoodie, loose navy shorts, white high-top sneakers, soft round cartoon eyes, and a tiny stopwatch necklace."
+    },
+    {
+     "nama": "Pak Ragus",
+     "peran": "Walikota yang sangat kompetitif dan selalu membawa tiga medali untuk aktivitas sehari-hari.",
+     "visual_en": "Comical blocky middle-aged man with slick golden hair, enormous curled mustache, bright red tracksuit, polished gold sneakers, and dozens of colorful medals around his neck."
+    }
+   ]
+  },
+  {
+   "judul": "SETIAP MALAM, SELURUH BANGUNAN DI KOTA INI PINDAH KE TEMPAT YANG BERBEDA",
+   "logline": "Aku tinggal di kota yang setiap malam seluruh bangunannya berpindah tempat, sehingga sekolah bisa berada di atas bukit dan rumah sakit tiba-tiba muncul di tengah danau. Aku mulai mencatat semua perpindahan itu untuk menemukan pola, tetapi suatu malam aku menemukan satu rumah kecil yang tidak pernah berpindah sekalipun seluruh kota sudah berubah.",
+   "twist": "Rumah itu milik seorang nenek bernama Suri yang selama puluhan tahun sengaja membangun taman kecil di tempat yang sama agar cucunya yang sedang berkeliling dunia selalu bisa menemukan jalan pulang. Ketika akhirnya aku mengetahui bahwa kota berpindah karena sistem otomatis yang dibuat untuk menghindari kebosanan, aku membantu warga mematikan sistem tersebut selama satu malam agar semua orang bisa pulang dan berkumpul di tempat yang mereka rindukan.",
+   "nada": "Fantasi, misteri, haru, sinematik",
+   "setting": "Kota fantasi dengan bangunan warna-warni, jembatan yang berubah arah, gedung bertingkat di atas bukit, danau dengan rumah sakit terapung, serta taman kecil dengan pohon berbunga putih.",
+   "karakter": [
+    {
+     "nama": "Orna",
+     "peran": "Pendatang yang terobsesi mencatat pola perpindahan bangunan setiap malam.",
+     "visual_en": "Roblox-style blocky teenage boy avatar with a classic square head, rectangular torso, block arms and legs, messy dark brown hair with one strand sticking up, bright confident cartoon eyes, oversized black hoodie with a small white four-point star logo, light grey cargo pants, chunky white sneakers with black soles, and a thin silver chain necklace."
+    },
+    {
+     "nama": "Nenek Suri",
+     "peran": "Pemilik rumah kecil yang tidak pernah berpindah dan selalu menunggu seseorang kembali.",
+     "visual_en": "Warm elderly blocky woman with silver braided hair, round glasses, a soft peach cardigan, long floral skirt, brown slippers, and a gentle smile while holding a small watering can."
+    },
+    {
+     "nama": "Timo",
+     "peran": "Cucu Nenek Suri yang sudah lama berkeliling kota dan tidak pernah berhasil menemukan jalan pulang.",
+     "visual_en": "Blocky young male traveler with messy sandy blond hair, oversized teal backpack, mustard yellow jacket, dark cargo pants, worn hiking boots, and large tired but hopeful eyes."
+    }
+   ]
+  }
+ ]
+}
